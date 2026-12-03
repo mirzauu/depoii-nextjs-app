@@ -166,29 +166,101 @@ export function LeadContactsCard({
   const hasDecisionMaker = Boolean(contact?.decisionMakerName);
   const hasDirectContact = hasDirectPhoneOrEmail || hasDecisionMaker;
 
-  const deduplicatedOfficers = useMemo(() => {
-    if (!officers || !officers.length) return [];
-    const map = new Map<string, { name: string; titles: Set<string>; address?: string }>();
+  const { deduplicatedOfficers, primaryExtraChannels } = useMemo(() => {
+    const emptyExtra = {
+      phones: [] as { number: string; label: string }[],
+      emails: [] as string[],
+    };
+    if (!officers || !officers.length) {
+      return { deduplicatedOfficers: [], primaryExtraChannels: emptyExtra };
+    }
+    const primaryNameKey = (contact?.decisionMakerName || "").trim().toLowerCase();
+    const primaryPhoneNorm = (contact?.phoneNumber || "").replace(/\D/g, "");
+    const primaryEmailNorm = (contact?.emailAddress || "").trim().toLowerCase();
+
+    const extraPhones = new Map<string, string>();
+    const extraEmails = new Set<string>();
+
+    const map = new Map<
+      string,
+      {
+        name: string;
+        titles: Set<string>;
+        emails: Set<string>;
+        phones: Map<string, string>;
+        source?: string;
+        address?: string;
+      }
+    >();
     for (const off of officers) {
       const cleanName = (off.name || "").trim();
       if (!cleanName) continue;
       const key = cleanName.toLowerCase();
+
+      // If this officer is already the Primary Contact, merge any extra channels into Primary Contact
+      if (primaryNameKey && key === primaryNameKey) {
+        if (off.phone) {
+          const pNum = off.phone.trim();
+          const pNorm = pNum.replace(/\D/g, "");
+          if (pNorm && pNorm !== primaryPhoneNorm) {
+            if (!extraPhones.has(pNum) || off.phoneType) {
+              extraPhones.set(pNum, (off.phoneType || "").trim() || extraPhones.get(pNum) || "Direct / Mobile");
+            }
+          }
+        }
+        if (off.email) {
+          const em = off.email.trim();
+          if (em.toLowerCase() !== primaryEmailNorm) {
+            extraEmails.add(em);
+          }
+        }
+        continue;
+      }
+
       const existing = map.get(key);
       if (existing) {
         if (off.title) existing.titles.add(off.title.trim());
+        if (off.email) existing.emails.add(off.email.trim());
+        if (off.phone) {
+          const pNum = off.phone.trim();
+          if (!existing.phones.has(pNum) || off.phoneType) {
+            existing.phones.set(pNum, (off.phoneType || "").trim() || existing.phones.get(pNum) || "Direct / Mobile");
+          }
+        }
+        if (!existing.source && off.source) existing.source = off.source;
         if (!existing.address && off.address) existing.address = off.address;
       } else {
         const titles = new Set<string>();
+        const emails = new Set<string>();
+        const phones = new Map<string, string>();
         if (off.title) titles.add(off.title.trim());
-        map.set(key, { name: cleanName, titles, address: off.address });
+        if (off.email) emails.add(off.email.trim());
+        if (off.phone) phones.set(off.phone.trim(), (off.phoneType || "").trim() || "Direct / Mobile");
+        map.set(key, {
+          name: cleanName,
+          titles,
+          emails,
+          phones,
+          source: off.source,
+          address: off.address,
+        });
       }
     }
-    return Array.from(map.values()).map((o) => ({
-      name: o.name,
-      title: Array.from(o.titles).join(" · "),
-      address: o.address,
-    }));
-  }, [officers]);
+    return {
+      deduplicatedOfficers: Array.from(map.values()).map((o) => ({
+        name: o.name,
+        title: Array.from(o.titles).join(" · "),
+        emails: Array.from(o.emails),
+        phones: Array.from(o.phones.entries()).map(([number, label]) => ({ number, label })),
+        source: o.source,
+        address: o.address,
+      })),
+      primaryExtraChannels: {
+        phones: Array.from(extraPhones.entries()).map(([number, label]) => ({ number, label })),
+        emails: Array.from(extraEmails),
+      },
+    };
+  }, [officers, contact?.decisionMakerName, contact?.phoneNumber, contact?.emailAddress]);
 
   const hasOfficers = deduplicatedOfficers.length > 0;
   const hasEntity = Boolean(entity && (entity.registeredAgentName || entity.legalName));
@@ -579,6 +651,75 @@ export function LeadContactsCard({
                     </a>
                   </div>
                 )}
+
+                {/* Additional merged channels for Primary Contact */}
+                {primaryExtraChannels.phones.map(({ number: phone, label }) => (
+                  <div
+                    key={`extra_phone_${phone}`}
+                    className="flex items-center justify-between rounded-lg border border-border bg-neutral-50 dark:bg-[#171714] px-3.5 py-2.5"
+                  >
+                    <div className="min-w-0 flex items-center gap-2.5">
+                      <Phone className="size-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                      <div className="min-w-0">
+                        <span className="text-[11px] text-muted-foreground block">{label}</span>
+                        <a
+                          href={`tel:${phone.replace(/[^\d+]/g, "")}`}
+                          className="text-xs font-semibold text-foreground hover:underline truncate block tabular-nums"
+                        >
+                          {phone}
+                        </a>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      className="size-7 rounded hover:bg-neutral-200 dark:hover:bg-[#232320] flex items-center justify-center text-muted-foreground hover:text-foreground cursor-pointer transition-colors"
+                      onClick={() => copy(phone, `extra_phone_${phone}`)}
+                      title="Copy phone number"
+                    >
+                      {copiedField === `extra_phone_${phone}` ? (
+                        <Check className="size-3 text-emerald-600 dark:text-emerald-400" />
+                      ) : (
+                        <Copy className="size-3" />
+                      )}
+                    </button>
+                  </div>
+                ))}
+                {primaryExtraChannels.emails.map((email) => {
+                  const isPersonal = /@(gmail|yahoo|hotmail|outlook|icloud|aol)\./i.test(email);
+                  return (
+                    <div
+                      key={`extra_email_${email}`}
+                      className="flex items-center justify-between rounded-lg border border-border bg-neutral-50 dark:bg-[#171714] px-3.5 py-2.5"
+                    >
+                      <div className="min-w-0 flex items-center gap-2.5">
+                        <Mail className="size-3.5 text-sky-600 dark:text-sky-400 shrink-0" />
+                        <div className="min-w-0">
+                          <span className="text-[11px] text-muted-foreground block">
+                            {isPersonal ? "Personal Email" : "Verified Email"}
+                          </span>
+                          <a
+                            href={`mailto:${email}`}
+                            className="text-xs font-semibold text-foreground hover:underline truncate block"
+                          >
+                            {email}
+                          </a>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        className="size-7 rounded hover:bg-neutral-200 dark:hover:bg-[#232320] flex items-center justify-center text-muted-foreground hover:text-foreground cursor-pointer transition-colors"
+                        onClick={() => copy(email, `extra_email_${email}`)}
+                        title="Copy email address"
+                      >
+                        {copiedField === `extra_email_${email}` ? (
+                          <Check className="size-3 text-emerald-600 dark:text-emerald-400" />
+                        ) : (
+                          <Copy className="size-3" />
+                        )}
+                      </button>
+                    </div>
+                  );
+                })}
               </div>
               {contactError && (
                 <div className="rounded-md border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-700 dark:text-amber-300">
@@ -1025,31 +1166,39 @@ export function LeadContactsCard({
           </div>
 
           {officersOpen && (
-            <div className="px-5 pb-5 pt-3 border-t border-border">
-              <div className="rounded-lg border border-border bg-neutral-50 dark:bg-[#171714] divide-y divide-border overflow-hidden">
-                {deduplicatedOfficers.map((officer, i) => {
-                  const officerLinkedIn = `https://www.linkedin.com/search/results/all/?keywords=${encodeURIComponent(
-                    officer.name + " " + (entity?.legalName || ownerName || "Dallas TX")
-                  )}`;
-                  const officerGoogle = `https://www.google.com/search?q=${encodeURIComponent(
-                    officer.name + " " + (entity?.legalName || ownerName || "Dallas")
-                  )}`;
-                  return (
-                    <div key={i} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-xs">
-                      <div className="min-w-0 flex items-center gap-2.5">
-                        <span className="font-semibold text-foreground">{officer.name}</span>
+            <div className="px-5 pb-5 pt-3 border-t border-border space-y-4">
+              {deduplicatedOfficers.map((officer, i) => {
+                const officerLinkedIn = `https://www.linkedin.com/search/results/all/?keywords=${encodeURIComponent(
+                  officer.name + " " + (entity?.legalName || ownerName || "Dallas TX")
+                )}`;
+                const officerGoogle = `https://www.google.com/search?q=${encodeURIComponent(
+                  officer.name + " " + (entity?.legalName || ownerName || "Dallas")
+                )}`;
+                const authority = officer.title ? getAuthorityClassification(officer.title) : null;
+                return (
+                  <div key={i} className="space-y-3">
+                    {/* Officer Bio Header (matches Primary Contact UI) */}
+                    <div className="rounded-lg border border-border bg-neutral-50 dark:bg-[#171714] p-3.5 flex flex-wrap items-start justify-between gap-3">
+                      <div className="space-y-1 min-w-0">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <h4 className="text-base font-semibold text-foreground">{officer.name}</h4>
+                          {authority && (
+                            <span className={cn("rounded border px-2 py-0.5 text-[10px] font-medium", authority.badgeClass)}>
+                              {authority.role}
+                            </span>
+                          )}
+                        </div>
                         {officer.title && (
-                          <span className="rounded bg-neutral-100 dark:bg-[#232320] border border-border px-1.5 py-0.5 text-[11px] font-medium text-muted-foreground">
-                            {officer.title}
-                          </span>
+                          <p className="text-xs text-muted-foreground">{officer.title}</p>
                         )}
                         {officer.address && (
-                          <span className="text-[11px] text-muted-foreground truncate hidden md:inline max-w-xs" title={officer.address}>
-                            · {officer.address}
-                          </span>
+                          <p className="text-[11px] text-muted-foreground pt-0.5 truncate max-w-md" title={officer.address}>
+                            {officer.address}
+                          </p>
                         )}
                       </div>
-                      <div className="flex items-center gap-3 text-[11px] shrink-0">
+
+                      <div className="flex items-center gap-3 text-[11px] shrink-0 pt-0.5">
                         <a
                           href={officerLinkedIn}
                           target="_blank"
@@ -1071,9 +1220,82 @@ export function LeadContactsCard({
                         </a>
                       </div>
                     </div>
-                  );
-                })}
-              </div>
+
+                    {/* Direct Channels (Phone & Email grid matching Primary Contact UI) */}
+                    {(officer.phones.length > 0 || officer.emails.length > 0) && (
+                      <div className="grid gap-3 sm:grid-cols-2">
+                        {officer.phones.map(({ number: phone, label }) => (
+                          <div
+                            key={phone}
+                            className="flex items-center justify-between rounded-lg border border-border bg-neutral-50 dark:bg-[#171714] px-3.5 py-2.5"
+                          >
+                            <div className="min-w-0 flex items-center gap-2.5">
+                              <Phone className="size-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                              <div className="min-w-0">
+                                <span className="text-[11px] text-muted-foreground block">{label}</span>
+                                <a
+                                  href={`tel:${phone.replace(/[^\d+]/g, "")}`}
+                                  className="text-xs font-semibold text-foreground hover:underline truncate block tabular-nums"
+                                >
+                                  {phone}
+                                </a>
+                              </div>
+                            </div>
+                            <button
+                              type="button"
+                              className="size-7 rounded hover:bg-neutral-200 dark:hover:bg-[#232320] flex items-center justify-center text-muted-foreground hover:text-foreground cursor-pointer transition-colors"
+                              onClick={() => copy(phone, `off_phone_${i}_${phone}`)}
+                              title="Copy phone number"
+                            >
+                              {copiedField === `off_phone_${i}_${phone}` ? (
+                                <Check className="size-3 text-emerald-600 dark:text-emerald-400" />
+                              ) : (
+                                <Copy className="size-3" />
+                              )}
+                            </button>
+                          </div>
+                        ))}
+                        {officer.emails.map((email) => {
+                          const isPersonal = /@(gmail|yahoo|hotmail|outlook|icloud|aol)\./i.test(email);
+                          return (
+                            <div
+                              key={email}
+                              className="flex items-center justify-between rounded-lg border border-border bg-neutral-50 dark:bg-[#171714] px-3.5 py-2.5"
+                            >
+                              <div className="min-w-0 flex items-center gap-2.5">
+                                <Mail className="size-3.5 text-sky-600 dark:text-sky-400 shrink-0" />
+                                <div className="min-w-0">
+                                  <span className="text-[11px] text-muted-foreground block">
+                                    {isPersonal ? "Personal Email" : "Verified Email"}
+                                  </span>
+                                  <a
+                                    href={`mailto:${email}`}
+                                    className="text-xs font-semibold text-foreground hover:underline truncate block"
+                                  >
+                                    {email}
+                                  </a>
+                                </div>
+                              </div>
+                              <button
+                                type="button"
+                                className="size-7 rounded hover:bg-neutral-200 dark:hover:bg-[#232320] flex items-center justify-center text-muted-foreground hover:text-foreground cursor-pointer transition-colors"
+                                onClick={() => copy(email, `off_email_${i}_${email}`)}
+                                title="Copy email address"
+                              >
+                                {copiedField === `off_email_${i}_${email}` ? (
+                                  <Check className="size-3 text-emerald-600 dark:text-emerald-400" />
+                                ) : (
+                                  <Copy className="size-3" />
+                                )}
+                              </button>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           )}
         </div>

@@ -81,12 +81,15 @@ function fallbackSvg(id: string, address?: string) {
   </svg>`;
 }
 
-export async function GET(_req: Request, { params }: { params: Promise<{ id: string }> }) {
+export async function GET(req: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id: raw } = await params;
   const id = decodeURIComponent(raw || "").trim();
   if (!id || id.includes("..") || id.includes("/") || id.includes("\\") || !/^[A-Za-z0-9_.-]+$/.test(id)) {
     return new Response("Bad id", { status: 400 });
   }
+
+  const url = new URL(req.url);
+  const shareToken = url.searchParams.get("share")?.trim() || "";
 
   try {
     const { requireUser } = await import("@/lib/auth");
@@ -102,10 +105,14 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
       }
     }
   } catch {
-    return new Response(fallbackSvg(id, "Sign In Required"), {
-      headers: { "Content-Type": "image/svg+xml" },
-      status: 401,
-    });
+    const { isValidShareTokenForParcel } = await import("@/lib/property-share");
+    const allowedByShare = shareToken ? await isValidShareTokenForParcel(shareToken, id) : false;
+    if (!allowedByShare) {
+      return new Response(fallbackSvg(id, "Sign In Required"), {
+        headers: { "Content-Type": "image/svg+xml" },
+        status: 401,
+      });
+    }
   }
 
   const stripped = id

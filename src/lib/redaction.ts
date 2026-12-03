@@ -226,7 +226,13 @@ export function redactParcelDetailPayload(
     cad_url: row.cad_url || cleanLinks.dcad || "",
     accelaUrl: row.accelaUrl || cleanLinks.accela || "",
     accela_url: row.accela_url || cleanLinks.accela || "",
-    officers: hasOwner ? rawOfficers : [],
+    officers: hasOwner
+      ? rawOfficers.map((o: any) => ({
+          ...o,
+          email: hasEmail ? o.email || "" : "",
+          phone: hasPhone ? o.phone || "" : "",
+        }))
+      : [],
     entity: hasOwner ? row.entity : null,
     contact: redactedContact,
     contacts: hasOwner ? redactedContacts : redactedContacts.filter((c) => c.role && !String(c.note || "").includes("Secretary of State")),

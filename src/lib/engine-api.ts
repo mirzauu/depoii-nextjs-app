@@ -860,6 +860,10 @@ export interface ParcelOfficer {
   title: string;
   role: string;
   address: string;
+  email?: string;
+  phone?: string;
+  phoneType?: string;
+  source?: string;
 }
 
 export interface ParcelEntity {
@@ -968,6 +972,10 @@ export function mapParcelDossier(body: unknown): ParcelDossier {
       title: str(o, ["title"]),
       role: str(o, ["role"]),
       address: str(o, ["address"]),
+      email: str(o, ["email"]) || undefined,
+      phone: str(o, ["phone"]) || undefined,
+      phoneType: str(o, ["phoneType", "phone_type"]) || undefined,
+      source: str(o, ["source"]) || undefined,
     })),
     entity: rawEntity ? {
       legalName: str(rawEntity, ["legalName"]),

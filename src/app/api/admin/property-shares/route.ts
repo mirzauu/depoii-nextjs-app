@@ -23,15 +23,43 @@ export async function GET(request: Request) {
 export async function POST(request: Request) {
   try {
     const actor = await requireSuperAdmin();
-    const body = (await request.json().catch(() => ({}))) as { parcelId?: string; label?: string };
+    const contentType = request.headers.get("content-type") || "";
+
+    let parcelId = "";
+    let label = "";
+    let roofImage: { buffer: Buffer; contentType: string } | null = null;
+
+    if (contentType.includes("multipart/form-data")) {
+      const form = await request.formData();
+      parcelId = String(form.get("parcelId") || "");
+      label = typeof form.get("label") === "string" ? String(form.get("label")) : "";
+      const file = form.get("roofImage");
+      if (file instanceof File && file.size > 0) {
+        const arrayBuf = await file.arrayBuffer();
+        roofImage = {
+          buffer: Buffer.from(arrayBuf),
+          contentType: file.type || "image/jpeg",
+        };
+      }
+    } else {
+      const body = (await request.json().catch(() => ({}))) as { parcelId?: string; label?: string };
+      parcelId = String(body.parcelId || "");
+      label = typeof body.label === "string" ? body.label : "";
+    }
+
     const share = await createPropertyShareLink(actor.id, {
-      parcelId: String(body.parcelId || ""),
-      label: typeof body.label === "string" ? body.label : "",
+      parcelId,
+      label,
+      roofImage,
     });
-    return Response.json({
-      share,
-      path: `/share/property/${share.token}`,
-    }, { status: 201 });
+
+    return Response.json(
+      {
+        share,
+        path: `/share/property/${share.token}`,
+      },
+      { status: 201 },
+    );
   } catch (error) {
     return adminResponse(error);
   }

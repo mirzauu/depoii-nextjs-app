@@ -1,6 +1,7 @@
 import { afterAll, beforeEach, expect, test, vi } from "vitest";
 import {
   createPropertyShareLink,
+  getPropertyShareRoofImage,
   getSharedPropertyPayload,
   isValidShareTokenForParcel,
   listPropertyShareLinks,
@@ -101,4 +102,26 @@ test("admin can create a shareable property link, track unique visitors & opens,
   const afterRevokeOpen = await recordPropertyShareOpen(created.token, "visitor-c", "Mozilla/5.0");
   expect(afterRevokeOpen.status).toBe("revoked");
   expect(await isValidShareTokenForParcel(created.token, "TEST-PARCEL-SHARE-1")).toBe(false);
+});
+
+test("admin can upload a current roof condition image and revoke stops serving it", async () => {
+  const pngBytes = Buffer.from("89504e470d0a1a0a0000000d49484452", "hex");
+  const created = await createPropertyShareLink("admin-user-1", {
+    parcelId: "TEST-PARCEL-SHARE-1",
+    label: "Roof Inspection",
+    roofImage: { buffer: pngBytes, contentType: "image/png" },
+  });
+
+  expect(created.hasRoofImage).toBe(true);
+  expect(created.roofImageUrl).toBe(`/api/public/property-share/${encodeURIComponent(created.token)}/roof-image`);
+
+  const img = await getPropertyShareRoofImage(created.token);
+  expect(img.status).toBe("ok");
+  if (img.status !== "ok") throw new Error("Expected roof image");
+  expect(img.contentType).toBe("image/png");
+  expect(Buffer.compare(img.buffer, pngBytes)).toBe(0);
+
+  await revokePropertyShareLink("admin-user-1", created.id);
+  const afterRevokeImg = await getPropertyShareRoofImage(created.token);
+  expect(afterRevokeImg.status).toBe("revoked");
 });

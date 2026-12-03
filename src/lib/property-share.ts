@@ -2,8 +2,12 @@ import { createHash, randomBytes } from "node:crypto";
 import { recordActivity } from "@/lib/activity";
 import { HttpError } from "@/lib/admin";
 import { pgConfigured, query, queryOne, withClient } from "@/lib/pg";
+import { getR2Object, isR2Configured, putR2Object } from "@/lib/r2";
 import * as wh from "@/lib/warehouse";
 import * as intel from "@/lib/warehouse-intelligence";
+
+const ALLOWED_ROOF_IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
+const MAX_ROOF_IMAGE_BYTES = 10 * 1024 * 1024; // 10 MB
 
 export type PropertyShareLink = {
   id: string;
@@ -12,6 +16,8 @@ export type PropertyShareLink = {
   propertyAddress: string;
   propertyCity: string;
   label: string;
+  hasRoofImage: boolean;
+  roofImageUrl: string | null;
   createdBy: string;
   createdByName: string;
   createdByEmail: string;
@@ -44,6 +50,7 @@ type ShareLinkRow = {
   created_by_name: string | null;
   created_by_email: string | null;
   created_at: string;
+  has_roof_image: boolean | null;
   is_active: boolean;
   revoked_at: string | null;
   revoked_by: string | null;
@@ -109,6 +116,10 @@ export async function ensurePropertyShareSchema(): Promise<void> {
       create index if not exists property_share_views_link_time_idx
         on app.property_share_views (share_link_id, opened_at desc)
     `);
+    await query(`alter table app.property_share_links add column if not exists has_roof_image boolean not null default false`);
+    await query(`alter table app.property_share_links add column if not exists roof_image_content_type text null`);
+    await query(`alter table app.property_share_links add column if not exists roof_image_r2_key text null`);
+    await query(`alter table app.property_share_links add column if not exists roof_image_data bytea null`);
     schemaEnsured = true;
   } catch {
     schemaEnsured = true;
@@ -116,6 +127,7 @@ export async function ensurePropertyShareSchema(): Promise<void> {
 }
 
 function mapShareLink(row: ShareLinkRow): PropertyShareLink {
+  const hasRoofImage = Boolean(row.has_roof_image);
   return {
     id: row.id,
     token: row.token,
@@ -123,6 +135,8 @@ function mapShareLink(row: ShareLinkRow): PropertyShareLink {
     propertyAddress: row.property_address || "",
     propertyCity: row.property_city || "",
     label: row.label || "",
+    hasRoofImage,
+    roofImageUrl: hasRoofImage ? `/api/public/property-share/${encodeURIComponent(row.token)}/roof-image` : null,
     createdBy: row.created_by,
     createdByName: row.created_by_name || "",
     createdByEmail: row.created_by_email || "",
@@ -138,7 +152,9 @@ function mapShareLink(row: ShareLinkRow): PropertyShareLink {
 }
 
 const SELECT_LINK_SQL = `
-  select s.*,
+  select s.id, s.token, s.parcel_id, s.property_address, s.property_city, s.label,
+    s.has_roof_image, s.created_by, s.created_at, s.is_active, s.revoked_at,
+    s.revoked_by, s.open_count, s.unique_visitor_count, s.last_opened_at,
     cu.name as created_by_name,
     cu.email as created_by_email,
     ru.name as revoked_by_name
@@ -153,11 +169,27 @@ export function hashVisitor(visitorKey: string): string {
 
 export async function createPropertyShareLink(
   actorId: string,
-  input: { parcelId: string; label?: string },
+  input: {
+    parcelId: string;
+    label?: string;
+    roofImage?: { buffer: Buffer; contentType: string } | null;
+  },
 ): Promise<PropertyShareLink> {
   await ensurePropertyShareSchema();
   const parcelId = input.parcelId?.trim();
   if (!parcelId) throw new HttpError(400, "Property ID is required.");
+
+  if (input.roofImage) {
+    if (!ALLOWED_ROOF_IMAGE_TYPES.has(input.roofImage.contentType)) {
+      throw new HttpError(400, "Unsupported image format. Upload PNG, JPEG, or WebP.");
+    }
+    if (input.roofImage.buffer.byteLength === 0) {
+      throw new HttpError(400, "Uploaded image is empty.");
+    }
+    if (input.roofImage.buffer.byteLength > MAX_ROOF_IMAGE_BYTES) {
+      throw new HttpError(400, "Image must be 10 MB or smaller.");
+    }
+  }
 
   const rawId = parcelId;
   const strippedId = parcelId.replace(/^DCAD-PARCEL-/i, "");
@@ -189,12 +221,53 @@ export async function createPropertyShareLink(
   const token = randomBytes(18).toString("base64url");
   const now = new Date().toISOString();
 
+  let hasRoofImage = false;
+  let roofImageContentType: string | null = null;
+  let roofImageR2Key: string | null = null;
+  let roofImageData: Buffer | null = null;
+
+  if (input.roofImage) {
+    hasRoofImage = true;
+    roofImageContentType = input.roofImage.contentType;
+    const ext =
+      roofImageContentType === "image/png"
+        ? "png"
+        : roofImageContentType === "image/webp"
+          ? "webp"
+          : "jpg";
+    if (isR2Configured()) {
+      const r2Key = `property-shares/${id}/roof-condition.${ext}`;
+      const uploaded = await putR2Object(r2Key, input.roofImage.buffer, roofImageContentType).catch(() => false);
+      if (uploaded) {
+        roofImageR2Key = r2Key;
+      } else {
+        roofImageData = input.roofImage.buffer;
+      }
+    } else {
+      roofImageData = input.roofImage.buffer;
+    }
+  }
+
   await query(
     `insert into app.property_share_links (
       id, token, parcel_id, property_address, property_city, label,
+      has_roof_image, roof_image_content_type, roof_image_r2_key, roof_image_data,
       created_by, created_at, is_active, open_count, unique_visitor_count
-    ) values ($1, $2, $3, $4, $5, $6, $7, $8, true, 0, 0)`,
-    [id, token, canonicalId, propertyAddress, propertyCity, label, actorId, now],
+    ) values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, true, 0, 0)`,
+    [
+      id,
+      token,
+      canonicalId,
+      propertyAddress,
+      propertyCity,
+      label,
+      hasRoofImage,
+      roofImageContentType,
+      roofImageR2Key,
+      roofImageData,
+      actorId,
+      now,
+    ],
   );
 
   await recordActivity({
@@ -202,7 +275,7 @@ export async function createPropertyShareLink(
     action: "property_share.created",
     targetType: "parcel",
     targetId: canonicalId,
-    detail: { shareId: id, label, propertyAddress },
+    detail: { shareId: id, label, propertyAddress, hasRoofImage },
   }).catch(() => {});
 
   const created = await getPropertyShareLinkById(id);
@@ -402,9 +475,59 @@ export async function getSharedPropertyPayload(token: string) {
       propertyAddress: link.propertyAddress,
       propertyCity: link.propertyCity,
       label: link.label,
+      hasRoofImage: link.hasRoofImage,
+      roofImageUrl: link.roofImageUrl,
       createdAt: link.createdAt,
     },
     parcel,
     dossier,
   };
+}
+
+export async function getPropertyShareRoofImage(
+  token: string,
+): Promise<
+  | { status: "not_found" }
+  | { status: "revoked" }
+  | { status: "ok"; buffer: Buffer; contentType: string }
+> {
+  await ensurePropertyShareSchema();
+  const row = await queryOne<{
+    is_active: boolean;
+    revoked_at: string | null;
+    has_roof_image: boolean | null;
+    roof_image_content_type: string | null;
+    roof_image_r2_key: string | null;
+    roof_image_data: Buffer | null;
+  }>(
+    `select is_active, revoked_at, has_roof_image, roof_image_content_type, roof_image_r2_key, roof_image_data
+     from app.property_share_links
+     where token = $1`,
+    [token],
+  );
+
+  if (!row) return { status: "not_found" };
+  if (!row.is_active || row.revoked_at) return { status: "revoked" };
+  if (!row.has_roof_image) return { status: "not_found" };
+
+  if (row.roof_image_r2_key && isR2Configured()) {
+    const obj = await getR2Object(row.roof_image_r2_key).catch(() => null);
+    if (obj) {
+      return {
+        status: "ok",
+        buffer: Buffer.isBuffer(obj.body) ? obj.body : Buffer.from(obj.body),
+        contentType: obj.contentType || row.roof_image_content_type || "image/jpeg",
+      };
+    }
+  }
+
+  if (row.roof_image_data) {
+    return {
+      status: "ok",
+      buffer: Buffer.isBuffer(row.roof_image_data) ? row.roof_image_data : Buffer.from(row.roof_image_data),
+      contentType: row.roof_image_content_type || "image/jpeg",
+    };
+  }
+
+  return { status: "not_found" };
 }

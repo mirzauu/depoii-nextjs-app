@@ -1,8 +1,9 @@
 "use client";
 
 import { use, useEffect, useMemo, useRef, useState } from "react";
-import { Ban, FileWarning } from "lucide-react";
+import { Ban, ExternalLink, FileWarning, MapPin, Maximize2, RotateCcw, Satellite, X, ZoomIn, ZoomOut } from "lucide-react";
 import { DepoiiLoader, DepoiiMark } from "@/components/depoii-logo";
+import { RoofInspector3D } from "@/components/roof-inspector-3d";
 import { mapLeadDossier, mapParcelDossier, type LeadDossier, type ParcelDossier } from "@/lib/engine-api";
 import { num, shortDate, usd } from "@/lib/format";
 
@@ -12,6 +13,8 @@ type ShareMeta = {
   propertyAddress: string;
   propertyCity: string;
   label: string;
+  hasRoofImage?: boolean;
+  roofImageUrl?: string | null;
   createdAt: string;
 };
 
@@ -23,6 +26,99 @@ function isStormEvent(kind?: string, title?: string, detail?: string): boolean {
   return /storm|hail|wind|fema|nws|gust|outbreak/.test(hay);
 }
 
+function splitContactValues(raw?: string | null): string[] {
+  if (!raw) return [];
+  return Array.from(
+    new Set(
+      raw
+        .split(/[,;\n|]+/)
+        .map((s) => s.trim())
+        .filter(Boolean),
+    ),
+  );
+}
+
+type MergedPhone = {
+  number: string;
+  label: string;
+};
+
+type MergedContactPerson = {
+  name: string;
+  title: string;
+  role: string;
+  phones: MergedPhone[];
+  emails: string[];
+  address: string;
+};
+
+function mergeContactPeople(
+  primary: ParcelDossier["contact"] | null | undefined,
+  officers: ParcelDossier["officers"] | undefined,
+): MergedContactPerson[] {
+  const map = new Map<string, MergedContactPerson>();
+
+  const upsert = (
+    name: string,
+    title?: string,
+    role?: string,
+    phoneRaw?: string,
+    phoneLabel?: string,
+    emailRaw?: string,
+    address?: string,
+  ) => {
+    const cleanName = name.trim();
+    if (!cleanName) return;
+    const key = cleanName.toLowerCase();
+    const existing = map.get(key) ?? {
+      name: cleanName,
+      title: "",
+      role: "",
+      phones: [],
+      emails: [],
+      address: "",
+    };
+
+    if (title && !existing.title) existing.title = title.trim();
+    if (role && !existing.role) existing.role = role.trim();
+    if (address && !existing.address) existing.address = address.trim();
+
+    for (const ph of splitContactValues(phoneRaw)) {
+      const normalized = ph.replace(/\D/g, "");
+      if (!existing.phones.some((p) => p.number.replace(/\D/g, "") === normalized)) {
+        existing.phones.push({ number: ph, label: phoneLabel || "" });
+      }
+    }
+    for (const em of splitContactValues(emailRaw)) {
+      if (!existing.emails.some((e) => e.toLowerCase() === em.toLowerCase())) {
+        existing.emails.push(em);
+      }
+    }
+
+    map.set(key, existing);
+  };
+
+  if (primary?.decisionMakerName) {
+    upsert(
+      primary.decisionMakerName,
+      primary.decisionMakerTitle,
+      primary.organizationName,
+      primary.phoneNumber,
+      primary.phoneType || "Direct",
+      primary.emailAddress,
+      "",
+    );
+  }
+
+  for (const o of officers || []) {
+    const isWebsiteSource = Boolean(o.source && o.source.includes("."));
+    const label = isWebsiteSource ? `Office line · ${o.source}` : o.source ? `Direct · ${o.source}` : "";
+    upsert(o.name, o.title, o.role, o.phone, label, o.email, o.address);
+  }
+
+  return Array.from(map.values());
+}
+
 export default function PublicSharedPropertyPage({ params }: { params: Promise<{ token: string }> }) {
   const { token } = use(params);
   const [loading, setLoading] = useState(true);
@@ -32,7 +128,19 @@ export default function PublicSharedPropertyPage({ params }: { params: Promise<{
   const [parcel, setParcel] = useState<ParcelDossier | null>(null);
   const [dossier, setDossier] = useState<LeadDossier | null>(null);
   const [erroredYears, setErroredYears] = useState<Record<string, boolean>>({});
+  const [showLiveModal, setShowLiveModal] = useState(false);
+  const [liveModalTab, setLiveModalTab] = useState<"map" | "satellite">("map");
+  const [roofZoomOpen, setRoofZoomOpen] = useState(false);
+  const [aerialModal, setAerialModal] = useState<{ src: string; title: string; subtitle: string } | null>(null);
+  const [aerialZoom, setAerialZoom] = useState(1);
+  const [aerialOrigin, setAerialOrigin] = useState({ x: 50, y: 50 });
   const viewFired = useRef(false);
+
+  const openAerialModal = (src: string, title: string, subtitle: string) => {
+    setAerialZoom(1);
+    setAerialOrigin({ x: 50, y: 50 });
+    setAerialModal({ src, title, subtitle });
+  };
 
   useEffect(() => {
     let active = true;
@@ -224,6 +332,8 @@ export default function PublicSharedPropertyPage({ params }: { params: Promise<{
   }`;
 
   const timelineEvents = parcel.timeline?.events || [];
+  const mergedPeople = mergeContactPeople(parcel.contact, parcel.officers);
+  const primaryPerson = mergedPeople[0] ?? null;
   const cityStateZip = [parcel.city, parcel.state, parcel.zip].filter(Boolean).join(", ");
   const countyHeader = parcel.county ? `${parcel.county.replace(/\s*county$/i, "")} County` : parcel.city || "Commercial";
 
@@ -259,6 +369,62 @@ export default function PublicSharedPropertyPage({ params }: { params: Promise<{
           </p>
         </div>
 
+        {/* Highlighted Current Roof Condition Image (uploaded by admin) */}
+        {share?.roofImageUrl && (
+          <section className="mt-6 overflow-hidden rounded-lg border border-neutral-200 bg-white">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-neutral-200 bg-[#f6f5f1] px-4 py-3">
+              <div>
+                <h2 className="text-[13px] font-semibold tracking-tight text-neutral-900">
+                  Current roof condition
+                </h2>
+                <p className="text-[11px] text-neutral-500">
+                  Field inspection capture · {parcel.address}
+                </p>
+              </div>
+              <div className="flex items-center gap-1.5 print:hidden">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setLiveModalTab(parcel.lat && parcel.lng ? "map" : "satellite");
+                    setShowLiveModal(true);
+                  }}
+                  className="inline-flex h-7 items-center gap-1.5 rounded-md border border-neutral-300 bg-white px-2.5 text-[11px] font-medium text-neutral-900 transition-colors hover:border-neutral-900 hover:bg-neutral-50 cursor-pointer"
+                  title="Open live satellite & Google Maps view"
+                >
+                  <Satellite className="size-3.5 text-neutral-700" />
+                  <span>Live satellite</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setRoofZoomOpen(true)}
+                  aria-label="Inspect full size roof condition photo"
+                  title="Full view"
+                  className="inline-flex size-7 items-center justify-center rounded-md border border-neutral-300 bg-white text-neutral-700 transition-colors hover:border-neutral-900 hover:text-neutral-950 cursor-pointer"
+                >
+                  <Maximize2 className="size-3.5" />
+                </button>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setRoofZoomOpen(true)}
+              className="group relative block w-full bg-neutral-100 cursor-zoom-in"
+              aria-label="Enlarge current roof condition photo"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={share.roofImageUrl}
+                alt={`Current roof condition for ${parcel.address}`}
+                className="max-h-[480px] w-full object-cover transition-transform duration-300 group-hover:scale-[1.005]"
+              />
+            </button>
+            <div className="flex items-center justify-between border-t border-neutral-200 bg-[#faf9f6] px-4 py-2 text-[11px] text-neutral-500">
+              <span>Inspected roof surface</span>
+              <span className="print:hidden">Click photo to inspect full resolution</span>
+            </div>
+          </section>
+        )}
+
         {/* Why this property is an actionable commercial roofing lead */}
         {highlights.length > 0 && (
           <section className="mt-5 rounded-xl bg-[#f4f3ef] px-5 py-4">
@@ -282,35 +448,83 @@ export default function PublicSharedPropertyPage({ params }: { params: Promise<{
         <div className="mt-6 grid gap-7 md:grid-cols-[260px_minmax(0,1fr)]">
           {/* Left Column: Aerials & Property Photo */}
           <div className="space-y-4">
-            <h2 className="text-[13px] font-bold text-neutral-900">Annual aerial imagery</h2>
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-[13px] font-bold text-neutral-900">Annual aerial imagery</h2>
+              <button
+                type="button"
+                onClick={() => {
+                  setLiveModalTab(parcel.lat && parcel.lng ? "map" : "satellite");
+                  setShowLiveModal(true);
+                }}
+                className="inline-flex h-6 items-center gap-1 rounded border border-neutral-300 bg-white px-2 text-[11px] font-medium text-neutral-800 transition-colors hover:border-neutral-900 hover:bg-neutral-50 cursor-pointer print:hidden"
+                title="Open live satellite & Google Maps view"
+              >
+                <Satellite className="size-3 text-neutral-600" />
+                <span>Live</span>
+              </button>
+            </div>
             <div className="space-y-3">
-              {AERIAL_YEARS.map((year) =>
-                erroredYears[year] ? null : (
+              {AERIAL_YEARS.map((year) => {
+                if (erroredYears[year]) return null;
+                const imgSrc = `/api/timeline-aerial/${encodeURIComponent(parcel.id)}/${year}?${aerialQuery}`;
+                return (
                   <figure key={year} className="space-y-1">
-                    <div className="overflow-hidden rounded border border-neutral-200 bg-neutral-100">
+                    <div className="group relative overflow-hidden rounded border border-neutral-200 bg-neutral-100">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
-                        src={`/api/timeline-aerial/${encodeURIComponent(parcel.id)}/${year}?${aerialQuery}`}
+                        src={imgSrc}
                         alt={`${parcel.address} aerial ${year}`}
-                        className="h-[104px] w-full object-cover"
+                        className="h-[104px] w-full cursor-pointer object-cover"
+                        onClick={() => openAerialModal(imgSrc, `${year} Aerial Imagery`, parcel.address)}
                         onError={() => setErroredYears((prev) => ({ ...prev, [year]: true }))}
                       />
+                      <button
+                        type="button"
+                        onClick={() => openAerialModal(imgSrc, `${year} Aerial Imagery`, parcel.address)}
+                        aria-label={`Full view of ${year} aerial image`}
+                        title={`Full view (${year})`}
+                        className="absolute top-1.5 right-1.5 flex size-7 items-center justify-center rounded-md bg-white/90 text-neutral-800 shadow-sm transition hover:bg-white cursor-pointer print:hidden"
+                      >
+                        <Maximize2 className="size-3.5" />
+                      </button>
                     </div>
                     <figcaption className="text-[11px] text-neutral-600">
                       <strong className="font-semibold text-neutral-900">{year}</strong> · Overhead roof capture
                     </figcaption>
                   </figure>
-                ),
-              )}
+                );
+              })}
 
               {Object.keys(erroredYears).length === AERIAL_YEARS.length && (
-                <div className="overflow-hidden rounded border border-neutral-200 bg-neutral-100">
+                <div className="group relative overflow-hidden rounded border border-neutral-200 bg-neutral-100">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={`/api/aerial/${encodeURIComponent(parcel.id)}`}
+                    src={`/api/aerial/${encodeURIComponent(parcel.id)}?share=${encodeURIComponent(token)}`}
                     alt={`${parcel.address} aerial view`}
-                    className="h-36 w-full object-cover"
+                    className="h-36 w-full cursor-pointer object-cover"
+                    onClick={() =>
+                      openAerialModal(
+                        `/api/aerial/${encodeURIComponent(parcel.id)}?share=${encodeURIComponent(token)}`,
+                        "Aerial Imagery",
+                        parcel.address,
+                      )
+                    }
                   />
+                  <button
+                    type="button"
+                    onClick={() =>
+                      openAerialModal(
+                        `/api/aerial/${encodeURIComponent(parcel.id)}?share=${encodeURIComponent(token)}`,
+                        "Aerial Imagery",
+                        parcel.address,
+                      )
+                    }
+                    aria-label="Full view of aerial image"
+                    title="Full view"
+                    className="absolute top-1.5 right-1.5 flex size-7 items-center justify-center rounded-md bg-white/90 text-neutral-800 shadow-sm transition hover:bg-white cursor-pointer print:hidden"
+                  >
+                    <Maximize2 className="size-3.5" />
+                  </button>
                 </div>
               )}
             </div>
@@ -318,14 +532,36 @@ export default function PublicSharedPropertyPage({ params }: { params: Promise<{
             {photos.length > 0 && !erroredYears["property-photo"] && (
               <div className="pt-2 space-y-2">
                 <h3 className="text-[13px] font-bold text-neutral-900">Property photo</h3>
-                <div className="overflow-hidden rounded border border-neutral-200 bg-neutral-100">
+                <div className="group relative overflow-hidden rounded border border-neutral-200 bg-neutral-100">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={photos[0].url}
                     alt={`${parcel.address} property photo`}
-                    className="h-36 w-full object-cover"
+                    className="h-36 w-full cursor-pointer object-cover"
+                    onClick={() =>
+                      openAerialModal(
+                        photos[0].url,
+                        "Property Photo",
+                        photos[0].capturedDate ? `${parcel.address} · Captured ${photos[0].capturedDate}` : parcel.address,
+                      )
+                    }
                     onError={() => setErroredYears((prev) => ({ ...prev, "property-photo": true }))}
                   />
+                  <button
+                    type="button"
+                    onClick={() =>
+                      openAerialModal(
+                        photos[0].url,
+                        "Property Photo",
+                        photos[0].capturedDate ? `${parcel.address} · Captured ${photos[0].capturedDate}` : parcel.address,
+                      )
+                    }
+                    aria-label="Full view of property photo"
+                    title="Full view"
+                    className="absolute top-1.5 right-1.5 flex size-7 items-center justify-center rounded-md bg-white/90 text-neutral-800 shadow-sm transition hover:bg-white cursor-pointer print:hidden"
+                  >
+                    <Maximize2 className="size-3.5" />
+                  </button>
                 </div>
                 {photos[0].capturedDate && (
                   <p className="text-[11px] text-neutral-500">Captured {photos[0].capturedDate}</p>
@@ -413,45 +649,89 @@ export default function PublicSharedPropertyPage({ params }: { params: Promise<{
                   {parcel.contact?.organizationName || parcel.contact?.tenantOrFacilityName || parcel.owner || "—"}
                 </dd>
               </div>
+
+              {parcel.contact?.tenantOrFacilityName &&
+                parcel.contact?.organizationName &&
+                parcel.contact.tenantOrFacilityName !== parcel.contact.organizationName && (
+                  <div>
+                    <dt className="text-neutral-500">Facility / site name</dt>
+                    <dd className="mt-0.5 font-semibold text-neutral-900">{parcel.contact.tenantOrFacilityName}</dd>
+                  </div>
+                )}
+
               <div>
-                <dt className="text-neutral-500">Verified leadership / decision-maker</dt>
+                <dt className="text-neutral-500">Primary decision-maker</dt>
                 <dd className="mt-0.5 font-semibold text-neutral-900">
                   {parcel.contact?.decisionMakerName
                     ? `${parcel.contact.decisionMakerName}${parcel.contact.decisionMakerTitle ? ` (${parcel.contact.decisionMakerTitle})` : ""}`
-                    : parcel.officers?.length
-                      ? parcel.officers.map((o) => `${o.name}${o.title ? ` (${o.title})` : ""}`).join(" · ")
+                    : parcel.officers?.[0]
+                      ? `${parcel.officers[0].name}${parcel.officers[0].title ? ` (${parcel.officers[0].title})` : ""}`
                       : "—"}
                 </dd>
               </div>
+
               <div>
-                <dt className="text-neutral-500">Direct office phone</dt>
-                <dd className="mt-0.5 font-medium">
-                  {parcel.contact?.phoneNumber ? (
-                    <a href={`tel:${parcel.contact.phoneNumber}`} className="text-blue-700 hover:underline">
-                      {parcel.contact.phoneNumber}
-                    </a>
+                <dt className="text-neutral-500">
+                  Direct phone{parcel.contact?.phoneType ? ` (${parcel.contact.phoneType})` : ""}
+                </dt>
+                <dd className="mt-0.5 flex flex-wrap gap-x-3 gap-y-1 font-medium">
+                  {splitContactValues(parcel.contact?.phoneNumber).length > 0 ? (
+                    splitContactValues(parcel.contact?.phoneNumber).map((phone) => (
+                      <a key={phone} href={`tel:${phone}`} className="text-blue-700 hover:underline">
+                        {phone}
+                      </a>
+                    ))
                   ) : (
                     <span className="text-neutral-500">—</span>
                   )}
                 </dd>
               </div>
+
+              {(() => {
+                const directDigits = new Set(
+                  splitContactValues(parcel.contact?.phoneNumber).map((p) => p.replace(/\D/g, "")),
+                );
+                const officePhones = (primaryPerson?.phones || []).filter(
+                  (p) => !directDigits.has(p.number.replace(/\D/g, "")),
+                );
+                if (officePhones.length === 0) return null;
+                return (
+                  <div>
+                    <dt className="text-neutral-500">Office / company line</dt>
+                    <dd className="mt-0.5 flex flex-wrap gap-x-3 gap-y-1 font-medium">
+                      {officePhones.map((p) => (
+                        <a key={p.number} href={`tel:${p.number}`} className="text-blue-700 hover:underline">
+                          {p.number}
+                          {p.label ? <span className="ml-1 text-[11px] font-normal text-neutral-500">({p.label})</span> : null}
+                        </a>
+                      ))}
+                    </dd>
+                  </div>
+                );
+              })()}
+
               <div>
-                <dt className="text-neutral-500">Email address</dt>
-                <dd className="mt-0.5 font-medium">
-                  {parcel.contact?.emailAddress ? (
-                    <a href={`mailto:${parcel.contact.emailAddress}`} className="text-blue-700 hover:underline">
-                      {parcel.contact.emailAddress}
-                    </a>
+                <dt className="text-neutral-500">
+                  Email address{parcel.contact?.emailStatus ? ` (${parcel.contact.emailStatus})` : ""}
+                </dt>
+                <dd className="mt-0.5 flex flex-wrap gap-x-3 gap-y-1 font-medium">
+                  {(primaryPerson?.emails.length ? primaryPerson.emails : splitContactValues(parcel.contact?.emailAddress)).length > 0 ? (
+                    (primaryPerson?.emails.length ? primaryPerson.emails : splitContactValues(parcel.contact?.emailAddress)).map((email) => (
+                      <a key={email} href={`mailto:${email}`} className="break-all text-blue-700 hover:underline">
+                        {email}
+                      </a>
+                    ))
                   ) : (
                     <span className="text-neutral-500">—</span>
                   )}
                 </dd>
               </div>
+
               <div>
                 <dt className="text-neutral-500">Company website / directory</dt>
                 <dd className="mt-0.5 font-medium">
                   {websiteUrl ? (
-                    <a href={websiteUrl} target="_blank" rel="noreferrer" className="text-blue-700 hover:underline">
+                    <a href={websiteUrl} target="_blank" rel="noreferrer" className="break-all text-blue-700 hover:underline">
                       {parcel.contact?.websiteUrl}
                     </a>
                   ) : (
@@ -460,6 +740,50 @@ export default function PublicSharedPropertyPage({ params }: { params: Promise<{
                 </dd>
               </div>
             </dl>
+
+            {/* All unique contacts / leadership with merged phones & emails */}
+            {mergedPeople.length > 0 && (
+              <div className="mt-4 border-t border-neutral-200 pt-3">
+                <h4 className="text-[11px] font-bold uppercase tracking-wider text-neutral-600">
+                  All Contacts &amp; Leadership ({mergedPeople.length})
+                </h4>
+                <ul className="mt-2 space-y-2">
+                  {mergedPeople.map((person, idx) => (
+                    <li
+                      key={`${person.name}-${idx}`}
+                      className="rounded-lg border border-neutral-200/80 bg-white/80 px-3 py-2 text-xs"
+                    >
+                      <div className="flex flex-wrap items-baseline justify-between gap-1">
+                        <span className="font-semibold text-neutral-900">{person.name}</span>
+                        {(person.title || person.role) && (
+                          <span className="text-[11px] text-neutral-600">
+                            {person.title || person.role}
+                          </span>
+                        )}
+                      </div>
+                      {(person.phones.length > 0 || person.emails.length > 0) && (
+                        <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-[11px]">
+                          {person.phones.map((ph) => (
+                            <a key={ph.number} href={`tel:${ph.number}`} className="font-medium text-blue-700 hover:underline">
+                              {ph.number}
+                              {ph.label ? <span className="ml-1 font-normal text-neutral-500">({ph.label})</span> : null}
+                            </a>
+                          ))}
+                          {person.emails.map((em) => (
+                            <a key={em} href={`mailto:${em}`} className="break-all font-medium text-blue-700 hover:underline">
+                              {em}
+                            </a>
+                          ))}
+                        </div>
+                      )}
+                      {person.address && (
+                        <p className="mt-0.5 text-[11px] text-neutral-500">{person.address}</p>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </section>
 
           {/* Right Card: Deed ownership & tax valuation */}
@@ -639,6 +963,254 @@ export default function PublicSharedPropertyPage({ params }: { params: Promise<{
           <span>Page 2 of 2</span>
         </footer>
       </article>
+
+      {/* Live Satellite & Google Maps Modal */}
+      {showLiveModal && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Live satellite and Google Maps view"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-3 sm:p-6 backdrop-blur-xs"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setShowLiveModal(false);
+          }}
+        >
+          {process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY && parcel.lat && parcel.lng ? (
+            <div className="relative h-[85vh] w-full max-w-5xl overflow-hidden rounded-xl border border-neutral-300 bg-neutral-950 shadow-2xl">
+              <RoofInspector3D
+                lat={parcel.lat}
+                lng={parcel.lng}
+                address={parcel.address}
+                onClose={() => setShowLiveModal(false)}
+              />
+            </div>
+          ) : (
+            <div className="flex h-[82vh] w-full max-w-4xl flex-col overflow-hidden rounded-xl border border-neutral-200 bg-white text-neutral-900 shadow-2xl">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-neutral-200 bg-[#f4f3ef] px-4 py-3">
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2">
+                    <span className="size-2 rounded-full bg-emerald-600 animate-pulse" />
+                    <h3 className="text-sm font-bold text-neutral-900">Live Satellite &amp; Map View</h3>
+                  </div>
+                  <p className="truncate text-xs text-neutral-600">
+                    {parcel.address}
+                    {cityStateZip ? `, ${cityStateZip}` : ""}
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  {parcel.lat && parcel.lng && (
+                    <div className="inline-flex rounded-md border border-neutral-300 bg-white p-0.5 text-xs">
+                      <button
+                        type="button"
+                        onClick={() => setLiveModalTab("map")}
+                        className={`rounded px-2.5 py-1 font-medium transition-colors cursor-pointer ${
+                          liveModalTab === "map" ? "bg-neutral-900 text-white" : "text-neutral-700 hover:bg-neutral-100"
+                        }`}
+                      >
+                        Google Maps
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setLiveModalTab("satellite")}
+                        className={`rounded px-2.5 py-1 font-medium transition-colors cursor-pointer ${
+                          liveModalTab === "satellite"
+                            ? "bg-neutral-900 text-white"
+                            : "text-neutral-700 hover:bg-neutral-100"
+                        }`}
+                      >
+                        Satellite Capture
+                      </button>
+                    </div>
+                  )}
+
+                  {mapsUrl && (
+                    <a
+                      href={mapsUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 rounded-md border border-neutral-300 bg-white px-2.5 py-1.5 text-xs font-medium text-neutral-800 hover:bg-neutral-50"
+                    >
+                      <MapPin className="size-3.5" />
+                      Open in Maps
+                      <ExternalLink className="size-3" />
+                    </a>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={() => setShowLiveModal(false)}
+                    aria-label="Close live map modal"
+                    className="flex size-8 items-center justify-center rounded-md border border-neutral-300 bg-white text-neutral-700 hover:bg-neutral-100 cursor-pointer"
+                  >
+                    <X className="size-4" />
+                  </button>
+                </div>
+              </div>
+
+              <div className="relative flex-1 bg-neutral-100">
+                {liveModalTab === "map" && parcel.lat && parcel.lng ? (
+                  <iframe
+                    title={`Google Maps satellite view of ${parcel.address}`}
+                    src={`https://maps.google.com/maps?q=${parcel.lat},${parcel.lng}&t=k&z=19&output=embed`}
+                    className="h-full w-full border-0"
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                  />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center p-4">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={`/api/aerial/${encodeURIComponent(parcel.id)}?share=${encodeURIComponent(token)}`}
+                      alt={`${parcel.address} current satellite imagery`}
+                      className="max-h-full max-w-full rounded-lg border border-neutral-200 object-contain shadow-sm"
+                    />
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Full-size Current Roof Condition Lightbox */}
+      {roofZoomOpen && share?.roofImageUrl && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Full size current roof condition photo"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-xs"
+          onClick={() => setRoofZoomOpen(false)}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative max-h-[90vh] max-w-5xl overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-2xl"
+          >
+            <button
+              type="button"
+              onClick={() => setRoofZoomOpen(false)}
+              aria-label="Close roof photo preview"
+              className="absolute top-3 right-3 z-10 flex size-8 items-center justify-center rounded-full bg-white/90 text-neutral-800 shadow hover:bg-white cursor-pointer"
+            >
+              <X className="size-4" />
+            </button>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={share.roofImageUrl}
+              alt={`Current roof condition for ${parcel.address}`}
+              className="max-h-[82vh] w-auto max-w-full object-contain"
+            />
+            <div className="border-t border-neutral-200 bg-[#f4f3ef] px-4 py-2.5 text-xs font-medium text-neutral-800">
+              Current Roof Condition · {parcel.address}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Full View Aerial / Property Image Modal with Zoom */}
+      {aerialModal && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={aerialModal.title}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 sm:p-6 backdrop-blur-xs"
+          onClick={() => setAerialModal(null)}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="flex h-[85vh] w-full max-w-4xl flex-col overflow-hidden rounded-xl border border-neutral-200 bg-white text-neutral-900 shadow-2xl"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-neutral-200 bg-[#f4f3ef] px-4 py-3">
+              <div className="min-w-0">
+                <h3 className="text-sm font-bold text-neutral-900">{aerialModal.title}</h3>
+                <p className="truncate text-xs text-neutral-600">{aerialModal.subtitle}</p>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <div className="inline-flex items-center gap-1 rounded-md border border-neutral-300 bg-white p-0.5 text-xs">
+                  <button
+                    type="button"
+                    onClick={() => setAerialZoom((z) => Math.max(1, Number((z - 0.5).toFixed(2))))}
+                    disabled={aerialZoom <= 1}
+                    aria-label="Zoom out"
+                    title="Zoom out"
+                    className="flex size-7 items-center justify-center rounded text-neutral-700 hover:bg-neutral-100 disabled:opacity-40 cursor-pointer"
+                  >
+                    <ZoomOut className="size-3.5" />
+                  </button>
+                  <span className="min-w-[44px] text-center font-mono text-[11px] font-semibold tabular-nums text-neutral-800">
+                    {Math.round(aerialZoom * 100)}%
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setAerialZoom((z) => Math.min(4, Number((z + 0.5).toFixed(2))))}
+                    disabled={aerialZoom >= 4}
+                    aria-label="Zoom in"
+                    title="Zoom in"
+                    className="flex size-7 items-center justify-center rounded text-neutral-700 hover:bg-neutral-100 disabled:opacity-40 cursor-pointer"
+                  >
+                    <ZoomIn className="size-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAerialZoom(1);
+                      setAerialOrigin({ x: 50, y: 50 });
+                    }}
+                    disabled={aerialZoom === 1}
+                    aria-label="Reset zoom"
+                    title="Reset zoom"
+                    className="flex size-7 items-center justify-center rounded text-neutral-700 hover:bg-neutral-100 disabled:opacity-40 cursor-pointer"
+                  >
+                    <RotateCcw className="size-3.5" />
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setAerialModal(null)}
+                  aria-label="Close aerial preview"
+                  className="flex size-8 items-center justify-center rounded-md border border-neutral-300 bg-white text-neutral-700 hover:bg-neutral-100 cursor-pointer"
+                >
+                  <X className="size-4" />
+                </button>
+              </div>
+            </div>
+
+            <div
+              className={`relative flex-1 overflow-hidden bg-neutral-100 flex items-center justify-center select-none ${
+                aerialZoom > 1 ? "cursor-zoom-out" : "cursor-zoom-in"
+              }`}
+              onMouseMove={(e) => {
+                if (aerialZoom <= 1) return;
+                const rect = e.currentTarget.getBoundingClientRect();
+                if (!rect.width || !rect.height) return;
+                const x = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+                const y = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+                setAerialOrigin({ x, y });
+              }}
+              onClick={(e) => {
+                const rect = e.currentTarget.getBoundingClientRect();
+                if (rect.width && rect.height) {
+                  const x = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+                  const y = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+                  setAerialOrigin({ x, y });
+                }
+                setAerialZoom((z) => (z > 1 ? 1 : 2));
+              }}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={aerialModal.src}
+                alt={aerialModal.title}
+                className="max-h-full max-w-full object-contain transition-transform duration-150 ease-out"
+                style={{
+                  transformOrigin: `${aerialOrigin.x}% ${aerialOrigin.y}%`,
+                  transform: `scale(${aerialZoom})`,
+                }}
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

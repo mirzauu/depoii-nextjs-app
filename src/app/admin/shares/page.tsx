@@ -7,11 +7,13 @@ import {
   Copy,
   ExternalLink,
   Eye,
+  ImagePlus,
   Link2,
   Plus,
   RefreshCw,
   Search,
   Users,
+  X,
 } from "lucide-react";
 import { PageHeader } from "@/components/app-shell";
 import { adminFetch, field, when } from "@/components/admin-ui";
@@ -28,6 +30,7 @@ type ShareLink = {
   propertyAddress: string;
   propertyCity: string;
   label: string;
+  hasRoofImage?: boolean;
   createdBy: string;
   createdByName: string;
   createdByEmail: string;
@@ -72,6 +75,8 @@ export default function AdminSharesPage() {
   const [searching, setSearching] = useState(false);
   const [parcelId, setParcelId] = useState("");
   const [label, setLabel] = useState("");
+  const [roofImageFile, setRoofImageFile] = useState<File | null>(null);
+  const [roofImagePreview, setRoofImagePreview] = useState<string | null>(null);
   const [creating, setCreating] = useState(false);
   const [createdUrl, setCreatedUrl] = useState("");
 
@@ -145,14 +150,29 @@ export default function AdminSharesPage() {
     setError("");
     setCreatedUrl("");
     try {
-      const res = await adminFetch<{ share: ShareLink; path: string }>("/api/admin/property-shares", {
+      const formData = new FormData();
+      formData.append("parcelId", parcelId.trim());
+      formData.append("label", label.trim());
+      if (roofImageFile) {
+        formData.append("roofImage", roofImageFile);
+      }
+      const rawRes = await fetch("/api/admin/property-shares", {
         method: "POST",
-        body: JSON.stringify({ parcelId: parcelId.trim(), label: label.trim() }),
+        body: formData,
       });
+      const res = (await rawRes.json().catch(() => ({}))) as { share?: ShareLink; path?: string; error?: string };
+      if (!rawRes.ok || !res.path) {
+        throw new Error(res.error || "Failed to create shareable link.");
+      }
       const fullUrl = `${window.location.origin}${res.path}`;
       setCreatedUrl(fullUrl);
       setParcelId("");
       setLabel("");
+      setRoofImageFile(null);
+      if (roofImagePreview) {
+        URL.revokeObjectURL(roofImagePreview);
+        setRoofImagePreview(null);
+      }
       setSearchResults([]);
       await loadShares(true);
     } catch (err) {
@@ -310,22 +330,65 @@ export default function AdminSharesPage() {
               </div>
             )}
 
-            <form onSubmit={createLink} className="grid gap-3 sm:grid-cols-[1fr_1fr_auto]">
-              <Input
-                value={parcelId}
-                onChange={(e) => setParcelId(e.target.value)}
-                placeholder="Parcel ID (e.g. DCAD-PARCEL-...)"
-                required
-              />
-              <Input
-                value={label}
-                onChange={(e) => setLabel(e.target.value)}
-                placeholder="Optional label / recipient note"
-              />
-              <Button type="submit" disabled={creating}>
-                <Plus className="mr-1.5 size-4" />
-                {creating ? "Creating…" : "Create Link"}
-              </Button>
+            <form onSubmit={createLink} className="space-y-3">
+              <div className="grid gap-3 sm:grid-cols-[1fr_1fr_auto]">
+                <Input
+                  value={parcelId}
+                  onChange={(e) => setParcelId(e.target.value)}
+                  placeholder="Parcel ID (e.g. DCAD-PARCEL-...)"
+                  required
+                />
+                <Input
+                  value={label}
+                  onChange={(e) => setLabel(e.target.value)}
+                  placeholder="Optional label / recipient note"
+                />
+                <Button type="submit" disabled={creating}>
+                  <Plus className="mr-1.5 size-4" />
+                  {creating ? "Creating…" : "Create Link"}
+                </Button>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3 rounded-md border border-dashed border-border px-3 py-2.5">
+                <label className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-border bg-muted/40 px-3 py-1.5 text-xs font-medium hover:bg-muted">
+                  <ImagePlus className="size-3.5" />
+                  <span>{roofImageFile ? "Change roof condition photo" : "Upload current roof condition photo (optional)"}</span>
+                  <input
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp"
+                    className="sr-only"
+                    onChange={(e) => {
+                      const file = e.target.files?.[0] || null;
+                      if (roofImagePreview) URL.revokeObjectURL(roofImagePreview);
+                      setRoofImageFile(file);
+                      setRoofImagePreview(file ? URL.createObjectURL(file) : null);
+                    }}
+                  />
+                </label>
+                {roofImagePreview && roofImageFile && (
+                  <div className="flex items-center gap-2 text-xs">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={roofImagePreview}
+                      alt="Roof condition preview"
+                      className="size-10 rounded border border-border object-cover"
+                    />
+                    <span className="max-w-[200px] truncate text-muted-foreground">{roofImageFile.name}</span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (roofImagePreview) URL.revokeObjectURL(roofImagePreview);
+                        setRoofImageFile(null);
+                        setRoofImagePreview(null);
+                      }}
+                      className="rounded p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
+                      title="Remove photo"
+                    >
+                      <X className="size-3.5" />
+                    </button>
+                  </div>
+                )}
+              </div>
             </form>
 
             {createdUrl && (

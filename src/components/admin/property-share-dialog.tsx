@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { Ban, Check, Copy, ExternalLink, Eye, Link2, Plus, Users } from "lucide-react";
+import { Ban, Check, Copy, ExternalLink, Eye, ImagePlus, Link2, Plus, Users, X } from "lucide-react";
 import { adminFetch, when } from "@/components/admin/admin-ui";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -42,6 +42,8 @@ export function PropertyShareDialog({
   const [shares, setShares] = useState<ShareLink[]>([]);
   const [loading, setLoading] = useState(false);
   const [label, setLabel] = useState("");
+  const [roofImageFile, setRoofImageFile] = useState<File | null>(null);
+  const [roofImagePreview, setRoofImagePreview] = useState<string | null>(null);
   const [creating, setCreating] = useState(false);
   const [revokingId, setRevokingId] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -74,15 +76,30 @@ export function PropertyShareDialog({
     setCreating(true);
     setError("");
     try {
-      const res = await adminFetch<{ share: ShareLink; path: string }>("/api/admin/property-shares", {
+      const formData = new FormData();
+      formData.append("parcelId", parcelId);
+      formData.append("label", label.trim());
+      if (roofImageFile) {
+        formData.append("roofImage", roofImageFile);
+      }
+      const rawRes = await fetch("/api/admin/property-shares", {
         method: "POST",
-        body: JSON.stringify({ parcelId, label: label.trim() }),
+        body: formData,
       });
+      const res = (await rawRes.json().catch(() => ({}))) as { share?: ShareLink; path?: string; error?: string };
+      if (!rawRes.ok || !res.share || !res.path) {
+        throw new Error(res.error || "Failed to create share link.");
+      }
       setLabel("");
+      setRoofImageFile(null);
+      if (roofImagePreview) {
+        URL.revokeObjectURL(roofImagePreview);
+        setRoofImagePreview(null);
+      }
       const fullUrl = `${window.location.origin}${res.path}`;
       await navigator.clipboard.writeText(fullUrl).catch(() => {});
       setCopiedId(res.share.id);
-      setTimeout(() => setCopiedId((prev) => (prev === res.share.id ? null : prev)), 2500);
+      setTimeout(() => setCopiedId((prev) => (prev === res.share?.id ? null : prev)), 2500);
       await load();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to create share link.");
@@ -130,16 +147,58 @@ export function PropertyShareDialog({
           </div>
         )}
 
-        <form onSubmit={handleCreate} className="flex gap-2">
-          <Input
-            value={label}
-            onChange={(e) => setLabel(e.target.value)}
-            placeholder="Optional label (e.g. Sent to prospect)"
-          />
-          <Button type="submit" disabled={creating} size="sm">
-            <Plus className="mr-1 size-3.5" />
-            {creating ? "Creating…" : "Create & Copy"}
-          </Button>
+        <form onSubmit={handleCreate} className="space-y-2.5">
+          <div className="flex gap-2">
+            <Input
+              value={label}
+              onChange={(e) => setLabel(e.target.value)}
+              placeholder="Optional label (e.g. Sent to prospect)"
+            />
+            <Button type="submit" disabled={creating} size="sm">
+              <Plus className="mr-1 size-3.5" />
+              {creating ? "Creating…" : "Create & Copy"}
+            </Button>
+          </div>
+          <div className="flex flex-wrap items-center gap-2 rounded-md border border-dashed border-border px-2.5 py-2">
+            <label className="inline-flex cursor-pointer items-center gap-1.5 rounded border border-border bg-muted/40 px-2.5 py-1 text-xs font-medium hover:bg-muted">
+              <ImagePlus className="size-3.5" />
+              <span>{roofImageFile ? "Change roof photo" : "Upload current roof condition photo (optional)"}</span>
+              <input
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+                className="sr-only"
+                onChange={(e) => {
+                  const file = e.target.files?.[0] || null;
+                  if (roofImagePreview) URL.revokeObjectURL(roofImagePreview);
+                  setRoofImageFile(file);
+                  setRoofImagePreview(file ? URL.createObjectURL(file) : null);
+                }}
+              />
+            </label>
+            {roofImagePreview && roofImageFile && (
+              <div className="flex items-center gap-2 text-xs">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={roofImagePreview}
+                  alt="Roof condition preview"
+                  className="size-8 rounded border border-border object-cover"
+                />
+                <span className="max-w-[160px] truncate text-muted-foreground">{roofImageFile.name}</span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (roofImagePreview) URL.revokeObjectURL(roofImagePreview);
+                    setRoofImageFile(null);
+                    setRoofImagePreview(null);
+                  }}
+                  className="rounded p-0.5 text-muted-foreground hover:bg-muted hover:text-foreground"
+                  title="Remove photo"
+                >
+                  <X className="size-3.5" />
+                </button>
+              </div>
+            )}
+          </div>
         </form>
 
         <div className="max-h-72 space-y-2 overflow-y-auto pt-1">

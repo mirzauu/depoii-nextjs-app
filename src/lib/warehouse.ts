@@ -843,7 +843,7 @@ export async function permitsParcel(parcelId: string) {
 
   // Retrieve permits, contacts, officers, entity, cached weather swaths, and uploaded photos in parallel
   const cleanAddr = parcel.address ? parcel.address.split(",")[0].trim() : "";
-  const [permits, contact, officers, entity, weatherEvidence, propertyPhotos] = await Promise.all([
+  const [permits, leadContacts, officers, ownerContacts, entity, weatherEvidence, propertyPhotos] = await Promise.all([
     query<Record<string, any>>(
       `select * from warehouse.normalized_permits
        where parcel_id = $1 or parcel_id = $2
@@ -851,7 +851,7 @@ export async function permitsParcel(parcelId: string) {
        order by issue_date desc nulls last limit 50`,
       [parcel.id, parcel.account_number || parcel.id, cleanAddr]
     ),
-    queryOne<{
+    query<{
       decision_maker_name: string;
       decision_maker_title: string;
       organization_name: string;
@@ -866,7 +866,7 @@ export async function permitsParcel(parcelId: string) {
       source_system: string;
       source_url: string;
     }>(
-      `select * from warehouse.lead_contacts where parcel_id = $1 or account_number = $2 or parcel_id = $3 limit 1`,
+      `select * from warehouse.lead_contacts where parcel_id = $1 or account_number = $2 or parcel_id = $3 limit 10`,
       [parcel.id, parcel.account_number, parcelId]
     ),
     parcel.owner_name ? query<{
@@ -877,6 +877,22 @@ export async function permitsParcel(parcelId: string) {
     }>(
       `select person_name, title_raw, person_role, address from warehouse.owner_persons where lower(owner_name_normalized) = lower(trim($1)) limit 5`,
       [parcel.owner_name]
+    ) : Promise.resolve([]),
+    parcel.canonical_owner_id ? query<{
+      full_name: string;
+      title: string;
+      role_category: string;
+      email: string;
+      phone: string;
+      phone_type: string;
+      source: string;
+    }>(
+      `select full_name, title, role_category, email, phone, phone_type, source
+       from warehouse.owner_contacts
+       where owner_id = $1
+       order by is_primary_decision_maker desc nulls last, created_at asc
+       limit 10`,
+      [parcel.canonical_owner_id]
     ) : Promise.resolve([]),
     parcel.owner_name ? queryOne<{
       entity_legal_name: string;
@@ -894,6 +910,7 @@ export async function permitsParcel(parcelId: string) {
     loadParcelPhotos(String(parcel.id || parcelId)),
   ]);
 
+  const contact = leadContacts[0] ?? null;
   const pLat = Number(parcel.latitude);
   const pLng = Number(parcel.longitude);
   const hasCoords = Number.isFinite(pLat) && Number.isFinite(pLng) && pLat !== 0 && pLng !== 0;
@@ -977,12 +994,33 @@ export async function permitsParcel(parcelId: string) {
       sourceSystem: contact.source_system || "",
       sourceUrl: contact.source_url || "",
     } : null,
-    officers: officers.map((o) => ({
-      name: o.person_name,
-      title: o.title_raw || "",
-      role: o.person_role || "",
-      address: o.address || "",
-    })),
+    officers: [
+      ...leadContacts.slice(1).map((lc) => ({
+        name: lc.decision_maker_name || lc.organization_name || "Contact",
+        title: lc.decision_maker_title || "",
+        role: lc.organization_name || "contact",
+        address: parcel.owner_address || "",
+        email: lc.email_address || "",
+        phone: lc.phone_number || "",
+        source: lc.source_system || "",
+      })),
+      ...ownerContacts.map((oc) => ({
+        name: oc.full_name,
+        title: oc.title || "",
+        role: oc.role_category || "executive",
+        address: parcel.owner_address || "",
+        email: oc.email || "",
+        phone: oc.phone || "",
+        phoneType: oc.phone_type || "",
+        source: oc.source || "apollo",
+      })),
+      ...officers.map((o) => ({
+        name: o.person_name,
+        title: o.title_raw || "",
+        role: o.person_role || "",
+        address: o.address || "",
+      })),
+    ],
     entity: entity ? {
       legalName: entity.entity_legal_name || "",
       taxpayerId: entity.taxpayer_id || "",
@@ -1748,7 +1786,7 @@ export async function parcelBrowseDetail(id: string) {
   if (!r) return null;
 
   const cleanAddr = r.address ? r.address.split(",")[0].trim() : "";
-  const [permits, evidence, contact, officers, entity, propertyPhotos] = await Promise.all([
+  const [permits, evidence, contact, officers, ownerContacts, entity, propertyPhotos] = await Promise.all([
     query(
       `select * from warehouse.normalized_permits 
        where parcel_id = $1 or (coalesce($2,'') <> '' and lower(trim(normalized_address)) = lower(trim($2))) 
@@ -1785,6 +1823,23 @@ export async function parcelBrowseDetail(id: string) {
     }>(
       `select person_name, title_raw, person_role, address from warehouse.owner_persons where lower(owner_name_normalized) = lower(trim($1)) limit 5`,
       [r.owner_name]
+    ) : Promise.resolve([]),
+    r.canonical_owner_id ? query<{
+      full_name: string;
+      title: string;
+      role_category: string;
+      email: string;
+      email_status: string;
+      phone: string;
+      phone_type: string;
+      source: string;
+    }>(
+      `select full_name, title, role_category, email, email_status, phone, phone_type, source
+       from warehouse.owner_contacts
+       where owner_id = $1
+       order by is_primary_decision_maker desc nulls last, created_at asc
+       limit 10`,
+      [r.canonical_owner_id]
     ) : Promise.resolve([]),
     r.owner_name ? queryOne<{
       entity_legal_name: string;
@@ -1835,6 +1890,22 @@ export async function parcelBrowseDetail(id: string) {
         ? (contact.source_system ? `Verified source: ${contact.source_system}` : "Verified Corporate Contact")
         : "Staged Lead (Procedural record pending primary MX verification)",
       confidence: contact.confidence || "UNVERIFIED",
+    });
+  }
+
+  for (const oc of ownerContacts) {
+    contactsList.push({
+      role: oc.title || oc.role_category || "Owner Contact",
+      name: oc.full_name,
+      organization: r.owner_name || "",
+      phone: oc.phone || "",
+      phone_type: oc.phone_type || "direct_mobile",
+      email: oc.email || "",
+      email_status: oc.email_status || "verified",
+      license: "",
+      address: r.owner_address || "",
+      note: oc.source ? `Verified source: ${oc.source}` : "Verified Owner Contact",
+      confidence: "HIGH",
     });
   }
 

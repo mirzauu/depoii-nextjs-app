@@ -353,22 +353,34 @@ export function ParcelDossierView({
   const fullDossierCost = getScopeCost(unlockMeta, "full_dossier", 8);
   const claimCost = getScopeCost(unlockMeta, "claim_lock", 25);
 
+  const uniqueDecisionMakersCount = useMemo(() => {
+    const names = new Set<string>();
+    const primaryName = (p?.contact?.decisionMakerName || "").trim().toLowerCase();
+    if (primaryName) names.add(primaryName);
+    for (const off of p?.officers || []) {
+      const n = (off?.name || "").trim().toLowerCase();
+      if (n) names.add(n);
+    }
+    if (names.size > 0) return names.size;
+    return p?.contact ? 1 : undefined;
+  }, [p?.contact, p?.officers]);
+
   const tabs = useMemo(() => {
     if (rawBuilding) {
       const list: { id: TabId; label: string; icon: typeof Sparkles; count?: number }[] = [
         { id: "history", label: "Timeline & Permits", count: p?.timeline?.events?.length || p?.permitCount || p?.permits?.length, icon: History },
-        { id: "contacts", label: "Owner & Contacts", count: p?.officers?.length ? p.officers.length : (p?.contact ? 1 : undefined), icon: User },
+        { id: "contacts", label: "Owner & Contacts", count: uniqueDecisionMakersCount, icon: User },
         ...(parsedSections.length > 0 || !timelineUnlocked ? [{ id: "cad" as TabId, label: "CAD Structure", count: parsedSections.length || undefined, icon: Building2 }] : []),
       ];
       return list;
     }
     const list: { id: TabId; label: string; icon: typeof Sparkles; count?: number }[] = [
       { id: "playbook", label: "Tactical Playbook", icon: Sparkles },
-      { id: "contacts", label: "Decision Makers", count: p?.officers?.length ? p.officers.length : (p?.contact ? 1 : undefined), icon: User },
+      { id: "contacts", label: "Decision Makers", count: uniqueDecisionMakersCount, icon: User },
       { id: "history", label: "Timeline & Permits", count: p?.timeline?.events?.length || p?.permitCount || p?.permits?.length, icon: History },
     ];
     return list;
-  }, [rawBuilding, timelineUnlocked, p?.officers?.length, p?.contact, p?.permitCount, p?.permits?.length, p?.timeline?.events?.length, parsedSections.length]);
+  }, [rawBuilding, timelineUnlocked, uniqueDecisionMakersCount, p?.permitCount, p?.permits?.length, p?.timeline?.events?.length, parsedSections.length]);
 
   const mainContent = (
     <EngineState loading={parcel.loading} error={parcel.error} empty={!p} onRetry={parcel.retry}>
