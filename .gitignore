@@ -94,6 +94,7 @@ Roofx/depoii-data-engine/.git/
 # Local caches
 public/aerial_cache/
 Roofx/thumbnails/*.png
+Roofx/property-photos/
 data/permits_batch_*.json
 data/zone5_all_permits_audit.json
 data/remaining_40_leads.json

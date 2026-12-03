@@ -1,0 +1,1648 @@
+[
+  {
+    "company": "Shepherd Roofing & Renovations",
+    "city": "Dallas",
+    "website": "https://www.shepherdroofingrenovations.com/",
+    "phone": "(972) 244-3705",
+    "rcat_license": "Commercial & Residential Roofing License #03-0581D. Espinoza",
+    "tier": "A_PERMIT_DB",
+    "evidence_source": "Postgres warehouse.normalized_permits + warehouse.parcels (phone-verified)",
+    "past_work": [
+      {
+        "permit_no": "2405141105",
+        "contractor_in_record": "Custom Tile & Remodeling",
+        "location": "13625 SPRING GROVE AVE, Dallas, TX 75240, Dallas TX",
+        "building_type": "(B) Renovation:  SINGLE FAMILY DWELLING",
+        "sqft": "840 permit sq ft",
+        "valuation": "$20,000",
+        "roof_system": "Architectural Asphalt Shingle",
+        "scope": "(B) Renovation:  SINGLE FAMILY DWELLING",
+        "owner": "Not listed"
+      },
+      {
+        "permit_no": "2406061095",
+        "contractor_in_record": "Shepherd Renovations Llc",
+        "location": "6455 STICHTER AVE, Dallas, TX 75230, Dallas TX",
+        "building_type": "(B) Alteration:  SINGLE FAMILY DWELLING",
+        "sqft": "5,000 permit sq ft",
+        "valuation": "$20,000",
+        "roof_system": "Architectural Asphalt Shingle",
+        "scope": "(B) Alteration:  SINGLE FAMILY DWELLING",
+        "owner": "Not listed"
+      },
+      {
+        "permit_no": "2312056012",
+        "contractor_in_record": "Weatherproofing Services",
+        "location": "2772 W COMMERCE ST, Dallas, TX 75212, Dallas TX",
+        "building_type": "STORAGE WAREHOUSE",
+        "sqft": "13,000 bldg sq ft / 13,000 footprint sq ft",
+        "valuation": "$280,480",
+        "roof_system": "Commercial Flat / Membrane",
+        "scope": "(B) Alteration:  OFFICE SHOWROOM/WAREHOUSE",
+        "owner": "4815 VICKSBURG LLC"
+      }
+    ]
+  },
+  {
+    "company": "Priority Contracting and Roofing",
+    "city": "Dallas",
+    "website": "http://www.priorityroofs.com/",
+    "phone": "(469) 615-8193",
+    "rcat_license": {},
+    "tier": "A_PERMIT_DB",
+    "evidence_source": "Postgres warehouse.normalized_permits + warehouse.parcels (phone-verified)",
+    "past_work": [
+      {
+        "permit_no": "PB24-02007",
+        "contractor_in_record": "Priority Roofing Office",
+        "location": "9433 BEACH ST, Fort Worth, TX 76244, Fort Worth TX",
+        "building_type": "Remodel: Priority Roofing Office - Interior office finish out and create office work space.",
+        "sqft": "Not listed in permit/DCAD",
+        "valuation": "$45,000",
+        "roof_system": "Commercial Flat / Membrane",
+        "scope": "Remodel: Priority Roofing Office - Interior office finish out and create office work space.",
+        "owner": "Not listed"
+      }
+    ]
+  },
+  {
+    "company": "Stronghouse Solutions, LLC",
+    "city": "Addison",
+    "website": "http://www.linearroofing.com/",
+    "phone": "(469) 268-4091",
+    "rcat_license": "Commercial & Residential Roofing License #03-0556 R. Vandercook Commercial & Residential Roofing #03-0733 E. Vandercook",
+    "tier": "A_PERMIT_DB",
+    "evidence_source": "Postgres warehouse.normalized_permits + warehouse.parcels (phone-verified)",
+    "past_work": [
+      {
+        "permit_no": "2310106026",
+        "contractor_in_record": "Linear Roofing And General Contractors",
+        "location": "16214 SPRING CREEK RD, Dallas, TX 75248, Dallas TX",
+        "building_type": "(B) Alteration:  SINGLE FAMILY DWELLING",
+        "sqft": "Not listed in permit/DCAD",
+        "valuation": "$21,450",
+        "roof_system": "Architectural Asphalt Shingle",
+        "scope": "(B) Alteration:  SINGLE FAMILY DWELLING",
+        "owner": "Not listed"
+      },
+      {
+        "permit_no": "2405011298",
+        "contractor_in_record": "Linear Roofing And General Contractors",
+        "location": "5843 PRESTON FAIRWAYS DR, Dallas, TX 75201, Dallas TX",
+        "building_type": "(B) Alteration:  SINGLE FAMILY DWELLING",
+        "sqft": "4,237 permit sq ft",
+        "valuation": "$20,000",
+        "roof_system": "Architectural Asphalt Shingle",
+        "scope": "(B) Alteration:  SINGLE FAMILY DWELLING",
+        "owner": "Not listed"
+      },
+      {
+        "permit_no": "2312071079",
+        "contractor_in_record": "Linear Roofing And General Contractors",
+        "location": "6013 FALLSVIEW LN, Dallas, TX 75201, Dallas TX",
+        "building_type": "(B) Alteration:  SINGLE FAMILY DWELLING",
+        "sqft": "6,000 permit sq ft",
+        "valuation": "$20,000",
+        "roof_system": "Architectural Asphalt Shingle",
+        "scope": "(B) Alteration:  SINGLE FAMILY DWELLING",
+        "owner": "Not listed"
+      }
+    ]
+  },
+  {
+    "company": "Pro Builders Roofing LLC",
+    "city": "Richardson",
+    "website": "https://probuildersroofing.com/",
+    "phone": "(214) 712-7425",
+    "rcat_license": "Commerical & Residential Roofing License #03-0554 J. Cavasos",
+    "tier": "A_PERMIT_SQLITE",
+    "evidence_source": "Local Permit DB (data/depoii.sqlite)",
+    "past_work": [
+      {
+        "permit_no": "1909111045",
+        "contractor_in_record": "Pro Builders Roofing Llc",
+        "location": "16006 RANCHITA DR, Dallas, TX 75248",
+        "building_type": "Residential Roofing Permit",
+        "sqft": "Not listed in SQLite permit",
+        "valuation": "Not listed",
+        "roof_system": "Architectural Shingle",
+        "scope": "Building (BU) Single Family  Alteration: REMOVE EXISTING ROOF AND INSTALL NEW ROOF",
+        "owner": "Not listed"
+      }
+    ]
+  },
+  {
+    "company": "Eagle Feathers Roofing",
+    "city": "Coppell",
+    "website": "https://eaglefeathers.pro/",
+    "phone": "(972) 965-8624",
+    "rcat_license": {},
+    "tier": "C_NO_PUBLIC_PROJECT",
+    "evidence_source": "Live Website + RCAT Directory (no public municipal permit or disclosed client address found)",
+    "past_work": [
+      {
+        "note": "Operates as Top Six Enterprises LLC dba Eagle Feathers Roofing (RCAT #03-0744, TEXO member); commercial/public-sector roofing confirmed, no individual project street address publicly listed."
+      }
+    ]
+  },
+  {
+    "company": "HomeOver General Contractors",
+    "city": "Carrollton",
+    "website": "https://www.homeovercontractors.com/",
+    "phone": "(972) 836-9895",
+    "rcat_license": "Commercial & Residential Roofing License #03-0548",
+    "tier": "A_PERMIT_SQLITE",
+    "evidence_source": "Local Permit DB (data/depoii.sqlite)",
+    "past_work": [
+      {
+        "permit_no": "1907311073",
+        "contractor_in_record": "Homeover General Contractors",
+        "location": "5730 LLANO AVE, Dallas, TX 75206",
+        "building_type": "Residential Roofing Permit",
+        "sqft": "Not listed in SQLite permit",
+        "valuation": "Not listed",
+        "roof_system": "Architectural Shingle",
+        "scope": "Building (BU) Single Family  Alteration: REMOVE EXISTING ROOF AND INSTALL NEW ROOF",
+        "owner": "Not listed"
+      }
+    ]
+  },
+  {
+    "company": "Pineapple Roofing LLC",
+    "city": "Lewisville",
+    "website": "http://www.pineappleroofingllc.com/",
+    "phone": "(972) 795-1342",
+    "rcat_license": "Commercial & Residential Roofing License #03-0637 S. Moeakiola",
+    "tier": "C_NO_PUBLIC_PROJECT",
+    "evidence_source": "Live Website + RCAT Directory (no public municipal permit or disclosed client address found)",
+    "past_work": [
+      {
+        "note": "Website gallery (pineappleroofingllc.com/gallery/) explicitly displays crew photos of commercial flat-roof membrane & crane projects in DFW, and states they intentionally omit client addresses for privacy."
+      }
+    ]
+  },
+  {
+    "company": "Birch Roofing Systems",
+    "city": "Plano",
+    "website": "http://www.birchroofingsystems.com/",
+    "phone": "(469) 237-8757",
+    "rcat_license": {},
+    "tier": "C_NO_PUBLIC_PROJECT",
+    "evidence_source": "Live Website + RCAT Directory (no public municipal permit or disclosed client address found)",
+    "past_work": [
+      {
+        "note": "Verified RCAT member & live website confirming Commercial + Storm/Hail capabilities, but HQ city/suburb lacks an open contractor-searchable permit API and site does not publish specific client street addresses or sq ft."
+      }
+    ]
+  },
+  {
+    "company": "Absolute Roofing & Waterproofing",
+    "city": "Lewisville",
+    "website": "http://www.absoluterooftx.net/",
+    "phone": "(972) 219-1991",
+    "rcat_license": "Commercial & Residential Roofing License #03-0254",
+    "tier": "B_WEB_CASE_STUDY",
+    "evidence_source": "GAF Case Study (gaf.com) & Professional Roofing Magazine (professionalroofing.net)",
+    "past_work": [
+      {
+        "property": "Texas A&M University \u2013 Corps of Cadets Dormitories",
+        "location": "College Station, TX",
+        "building_type": "University / Institutional Student Housing (9 historic 1930s dorms + 2 new dorms)",
+        "sqft": "1,000+ squares (100,000+ sq ft)",
+        "valuation": "Not published (Procore lists typical avg contracts $1M\u2013$10M)",
+        "scope": "Two-phase GAF HydroStop liquid-applied acrylic roof coating & waterproofing over tapered concrete decks"
+      }
+    ]
+  },
+  {
+    "company": "Summit Solutions Roofing and Construction",
+    "city": "The Colony",
+    "website": "http://www.roofsbysummit.com/",
+    "phone": "(972) 333-3365",
+    "rcat_license": "Commercial & Roofing License #03-0716 J. Nemes",
+    "tier": "A_PERMIT_DB",
+    "evidence_source": "Postgres warehouse.normalized_permits + warehouse.parcels (phone-verified)",
+    "past_work": [
+      {
+        "permit_no": "2405091091",
+        "contractor_in_record": "Construction Solutions",
+        "location": "2598 GUS THOMASSON RD Ste:100, Dallas, TX 75228, Dallas TX",
+        "building_type": "(B) Renovation:  RESTAURANT WITHOUT DRIVE-IN SERVICE",
+        "sqft": "2,000 permit sq ft",
+        "valuation": "$50,000",
+        "roof_system": "Commercial Flat / Membrane",
+        "scope": "(B) Renovation:  RESTAURANT WITHOUT DRIVE-IN SERVICE",
+        "owner": "Not listed"
+      }
+    ]
+  },
+  {
+    "company": "T Rock Roofing & Construction LLC",
+    "city": "Flower Mound",
+    "website": "https://trockcontracting.com/",
+    "phone": "Not listed on RCAT",
+    "rcat_license": "Commerical & Residential Roofing License #03-0619 A. Sadler",
+    "tier": "A_PERMIT_SOCRATA",
+    "evidence_source": "Postgres warehouse.normalized_permits + Dallas Open Data (T-Rock Commercial)",
+    "past_work": [
+      {
+        "permit_no": "2405171117",
+        "contractor_in_record": "T-Rock Commercial",
+        "location": "1500 CORINTH ST, Dallas, TX 75215",
+        "building_type": "DISTRIBUTION WAREHOUSE / OFFICE SHOWROOM",
+        "sqft": "20,962 bldg sq ft / 13,451 footprint sq ft / 5,500 permit sq ft",
+        "valuation": "$53,042",
+        "roof_system": "Commercial Flat / Membrane",
+        "scope": "(B) Alteration: OFFICE SHOWROOM/WAREHOUSE",
+        "owner": "MKLM PROPERTIES LLC"
+      },
+      {
+        "permit_no": "1911131045",
+        "contractor_in_record": "T-ROCK COMMERCIAL",
+        "location": "2805 REAGAN ST, Dallas, TX 75219",
+        "building_type": "APARTMENT (BRICK EXTERIOR) - 2-story, built 1971",
+        "sqft": "16,896 bldg sq ft / 6,896 footprint sq ft / 8,900 permit sq ft",
+        "valuation": "$60,000",
+        "roof_system": "Commercial / Multi-Family Re-roof",
+        "scope": "REMOVE EXISTING ROOF AND INSTALL NEW ROOF",
+        "owner": "PKBMAB TX 1 LLC"
+      },
+      {
+        "permit_no": "2402216002",
+        "contractor_in_record": "T-Rock Commercial",
+        "location": "4818 GREENVILLE AVE, Dallas, TX 75206",
+        "building_type": "RESTAURANT",
+        "sqft": "5,050 bldg sq ft / 4,250 footprint sq ft",
+        "valuation": "$124,358",
+        "roof_system": "Commercial Flat / Membrane",
+        "scope": "(B) Alteration: RESTAURANT WITHOUT DRIVE-IN SERVICE",
+        "owner": "LEVY JORGE FAMILY LTD PS"
+      }
+    ]
+  },
+  {
+    "company": "D. Bassett Roofing & Renovation, LLC",
+    "city": "Arlington",
+    "website": "http://www.dbassettroofing.com/",
+    "phone": "(817) 265-7444",
+    "rcat_license": "Commercial & Residential Roofing License #03-0300 D. Bassett",
+    "tier": "C_NO_PUBLIC_PROJECT",
+    "evidence_source": "Live Website + RCAT Directory (no public municipal permit or disclosed client address found)",
+    "past_work": [
+      {
+        "note": "Verified RCAT member & live website confirming Commercial + Storm/Hail capabilities, but HQ city/suburb lacks an open contractor-searchable permit API and site does not publish specific client street addresses or sq ft."
+      }
+    ]
+  },
+  {
+    "company": "Glick Roofing Systems LLC",
+    "city": "Arlington",
+    "website": "http://www.glickroofingsystems.com/",
+    "phone": "(817) 586-3856",
+    "rcat_license": "Commerical Roofing License #02-0688 E. Glick",
+    "tier": "B_WEB_CASE_STUDY",
+    "evidence_source": "Directorii Verified Review (directorii.com) & Company Site (glickroofingsystems.com)",
+    "past_work": [
+      {
+        "property": "Commercial facility (Matthew Williams 5-star review)",
+        "location": "Regional (Glick hubs: Nashville, TN & Arlington/Dallas, TX)",
+        "building_type": "Commercial Building",
+        "sqft": "20,000 sq ft",
+        "valuation": "Not published",
+        "scope": "Commercial roof restoration"
+      },
+      {
+        "property": "Church building (Sav Huml testimonial)",
+        "location": "Regional",
+        "building_type": "Church / Religious Facility",
+        "sqft": "Not published",
+        "valuation": "Not published",
+        "scope": "Metal roof restoration, sealing & steeple cleaning"
+      }
+    ]
+  },
+  {
+    "company": "Luxe Roofing Solutions",
+    "city": "Frisco",
+    "website": "http://www.luxeroofingsolutions.com/",
+    "phone": "(214) 585-5700",
+    "rcat_license": "Commercial & Residential Roofing License #03-0564",
+    "tier": "C_NO_PUBLIC_PROJECT",
+    "evidence_source": "Live Website + RCAT Directory (no public municipal permit or disclosed client address found)",
+    "past_work": [
+      {
+        "note": "Verified RCAT member & live website confirming Commercial + Storm/Hail capabilities, but HQ city/suburb lacks an open contractor-searchable permit API and site does not publish specific client street addresses or sq ft."
+      }
+    ]
+  },
+  {
+    "company": "Roof Time General Contractors",
+    "city": "Waxahachie",
+    "website": "http://www.rooftimegc.com/",
+    "phone": "(972) 723-8463",
+    "rcat_license": "Commercial & Residential Roofing License #03-0546 S. Laza",
+    "tier": "A_PERMIT_DB",
+    "evidence_source": "Postgres warehouse.normalized_permits + warehouse.parcels (phone-verified)",
+    "past_work": [
+      {
+        "permit_no": "1910036009",
+        "contractor_in_record": "ROOF TIME CONTRACTORS",
+        "location": "8383 MEADOW RD, Dallas TX",
+        "building_type": "CONVALESCENT HOSP/NURSING HOME",
+        "sqft": "62,372 bldg sq ft / 33,491 footprint sq ft",
+        "valuation": "$147,600",
+        "roof_system": "See scope",
+        "scope": "Building (BU)  1001-REMOVE EXISTING ROOF AND INSTALL NEW ROOF",
+        "owner": "8383 MEADOW RD PROPERTY"
+      },
+      {
+        "permit_no": "2407105003",
+        "contractor_in_record": "Roof Time Contractors",
+        "location": "4228 HIGH STAR LN, Dallas, TX 75201, Dallas TX",
+        "building_type": "(B) Alteration:  SINGLE FAMILY DWELLING",
+        "sqft": "Not listed in permit/DCAD",
+        "valuation": "$25,050",
+        "roof_system": "Architectural Asphalt Shingle",
+        "scope": "(B) Alteration:  SINGLE FAMILY DWELLING",
+        "owner": "Not listed"
+      },
+      {
+        "permit_no": "2405136006",
+        "contractor_in_record": "Roof Time Contractors",
+        "location": "4119 BERNAL DR, Dallas, TX 75212, Dallas TX",
+        "building_type": "(B) Alteration:  SINGLE FAMILY DWELLING",
+        "sqft": "Not listed in permit/DCAD",
+        "valuation": "$9,975",
+        "roof_system": "Architectural Asphalt Shingle",
+        "scope": "(B) Alteration:  SINGLE FAMILY DWELLING",
+        "owner": "Not listed"
+      }
+    ]
+  },
+  {
+    "company": "HK ROOFING",
+    "city": "Mansfield",
+    "website": "http://www.hkroofingconstruction.com/",
+    "phone": "(682) 230-1339",
+    "rcat_license": "Commercial & Residential Roofing License #03-0666 H. Kieu",
+    "tier": "C_NO_PUBLIC_PROJECT",
+    "evidence_source": "Live Website + RCAT Directory (no public municipal permit or disclosed client address found)",
+    "past_work": [
+      {
+        "note": "Verified RCAT member & live website confirming Commercial + Storm/Hail capabilities, but HQ city/suburb lacks an open contractor-searchable permit API and site does not publish specific client street addresses or sq ft."
+      }
+    ]
+  },
+  {
+    "company": "S&B Roofing Company",
+    "city": "Keller",
+    "website": "https://snbroofing.com/",
+    "phone": "(817) 281-6433",
+    "rcat_license": "Commercial & Residential Roofing License #03-0515 T. Fletcher",
+    "tier": "A_PERMIT_SOCRATA",
+    "evidence_source": "City of Dallas Open Data Socrata API",
+    "past_work": [
+      {
+        "permit_no": "2009161056",
+        "contractor_in_record": "S&B ROOFING CO 1330 AXTON CARTER DR, KELLER, TX 76248 (817) 281-6433",
+        "location": "5742 BERKSHIRE LN",
+        "building_type": "SINGLE FAMILY DWELLING",
+        "sqft": "5 (permit area)",
+        "valuation": "Not listed",
+        "roof_system": "Not listed",
+        "scope": "REMOVE EXISTING ROOF AND INSTALL NEW ROOF",
+        "owner": "Not listed"
+      },
+      {
+        "permit_no": "RES-ROOF-25-000704",
+        "contractor_in_record": "S&B ROOFING & EXTERIORS",
+        "location": "10739 ST LAZARE DR",
+        "building_type": "Residential Roofing Permit",
+        "sqft": "Not listed in Socrata record",
+        "valuation": "Not listed",
+        "roof_system": "Not listed",
+        "scope": "Remove & Replace existing roof",
+        "owner": "Not listed"
+      },
+      {
+        "permit_no": "RES-ROOF-25-000242",
+        "contractor_in_record": "S&B ROOFING & EXTERIORS",
+        "location": "6461 SOUTHPOINT DR",
+        "building_type": "Residential Roofing Permit",
+        "sqft": "Not listed in Socrata record",
+        "valuation": "Not listed",
+        "roof_system": "Not listed",
+        "scope": "Remove & replace existing roof",
+        "owner": "Not listed"
+      }
+    ]
+  },
+  {
+    "company": "Lone Star Roofing & General Contractors, LLC",
+    "city": "Dallas",
+    "website": "https://www.lonestarroofinggc.com/",
+    "phone": "(972) 469-1102",
+    "rcat_license": {},
+    "tier": "C_NO_PUBLIC_PROJECT",
+    "evidence_source": "Live Website + RCAT Directory (no public municipal permit or disclosed client address found)",
+    "past_work": [
+      {
+        "note": "Dallas Open Data Socrata API (2012\u20132026) and Postgres DB checked by name & phone with no unambiguous permit match; website confirms Commercial + Storm capabilities without publishing client addresses."
+      }
+    ]
+  },
+  {
+    "company": "StazOn Roofing, Inc.",
+    "city": "Dallas",
+    "website": "http://www.stazonroof.com/",
+    "phone": "(214) 357-0300",
+    "rcat_license": {},
+    "tier": "A_PERMIT_DB",
+    "evidence_source": "Postgres warehouse.normalized_permits + warehouse.parcels (phone-verified)",
+    "past_work": [
+      {
+        "permit_no": "1908156016",
+        "contractor_in_record": "STAZ-ON ROOFING",
+        "location": "2860 LOMBARDY LN, Dallas TX",
+        "building_type": "STORAGE WAREHOUSE",
+        "sqft": "5,804 bldg sq ft / 5,804 footprint sq ft",
+        "valuation": "$12,500",
+        "roof_system": "See scope",
+        "scope": "Building (BU)  1001-REMOVE EXISTING ROOF AND INSTALL NEW ROOF",
+        "owner": "GRAHAM PAUL GORDON"
+      },
+      {
+        "permit_no": "2405086001",
+        "contractor_in_record": "Staz-On Roofing",
+        "location": "8858 MCCRAW DR, Dallas, TX 75209, Dallas TX",
+        "building_type": "(B) Alteration:  SINGLE FAMILY DWELLING",
+        "sqft": "Not listed in permit/DCAD",
+        "valuation": "$83,534",
+        "roof_system": "Architectural Asphalt Shingle",
+        "scope": "(B) Alteration:  SINGLE FAMILY DWELLING",
+        "owner": "Not listed"
+      },
+      {
+        "permit_no": "2311026006",
+        "contractor_in_record": "Staz-On Roofing",
+        "location": "4000 RAWLINS ST, Dallas, TX 75219, Dallas TX",
+        "building_type": "(B) Alteration:  MULTI-FAMILY DWELLING",
+        "sqft": "Not listed in permit/DCAD",
+        "valuation": "$39,147",
+        "roof_system": "Architectural Asphalt Shingle",
+        "scope": "(B) Alteration:  MULTI-FAMILY DWELLING",
+        "owner": "Not listed"
+      }
+    ]
+  },
+  {
+    "company": "Storm Warrior Roofing & Construction LLC",
+    "city": "Dallas",
+    "website": "http://stormwarriorroofing.com/",
+    "phone": "(214) 705-4315",
+    "rcat_license": {},
+    "tier": "C_NO_PUBLIC_PROJECT",
+    "evidence_source": "Live Website + RCAT Directory (no public municipal permit or disclosed client address found)",
+    "past_work": [
+      {
+        "note": "Dallas Open Data Socrata API (2012\u20132026) and Postgres DB checked by name & phone with no unambiguous permit match; website confirms Commercial + Storm capabilities without publishing client addresses."
+      }
+    ]
+  },
+  {
+    "company": "Longhorn Commercial Roofing, LLC",
+    "city": "Irving",
+    "website": "http://www.longhorncr.com/",
+    "phone": "(817) 645-5700",
+    "rcat_license": {},
+    "tier": "B_WEB_CASE_STUDY",
+    "evidence_source": "Company Testimonials (longhorncr.com)",
+    "past_work": [
+      {
+        "property": "Commercial building owner testimonial",
+        "location": "Texas",
+        "building_type": "Commercial Building",
+        "sqft": "10,000 sq ft",
+        "valuation": "Not published",
+        "scope": "Commercial roof replacement/work under tight schedule"
+      },
+      {
+        "property": "Texas Non-Profit Organization",
+        "location": "Texas",
+        "building_type": "Non-Profit / Institutional Building",
+        "sqft": "Not published",
+        "valuation": "Not published",
+        "scope": "Metal roof repair"
+      }
+    ]
+  },
+  {
+    "company": "X Roofing & Solar",
+    "city": "Irving",
+    "website": "https://www.xroofingandsolar.com/",
+    "phone": "(469) 653-8174",
+    "rcat_license": {},
+    "tier": "B_WEB_CASE_STUDY",
+    "evidence_source": "Company Testimonial (xroofingandsolar.com)",
+    "past_work": [
+      {
+        "property": "Warehouse client (Robert Martinez testimonial)",
+        "location": "Irving, TX",
+        "building_type": "Commercial Warehouse",
+        "sqft": "50,000 sq ft",
+        "valuation": "Not published",
+        "scope": "Complete warehouse roof replacement with minimal operational disruption"
+      }
+    ]
+  },
+  {
+    "company": "Hummer & Haul Services",
+    "city": "Garland",
+    "website": "http://www.hhroofers.com/",
+    "phone": "(214) 297-6701",
+    "rcat_license": {},
+    "tier": "C_NO_PUBLIC_PROJECT",
+    "evidence_source": "Live Website + RCAT Directory (no public municipal permit or disclosed client address found)",
+    "past_work": [
+      {
+        "note": "Verified RCAT member & live website confirming Commercial + Storm/Hail capabilities, but HQ city/suburb lacks an open contractor-searchable permit API and site does not publish specific client street addresses or sq ft."
+      }
+    ]
+  },
+  {
+    "company": "ER Roofing & General Contractors LLC",
+    "city": "DFW",
+    "website": "https://www.erroofteam.com/",
+    "phone": "(214) 881-2082",
+    "rcat_license": {},
+    "tier": "A_PERMIT_DB",
+    "evidence_source": "Postgres warehouse.normalized_permits + warehouse.parcels (phone-verified)",
+    "past_work": [
+      {
+        "permit_no": "2402261013",
+        "contractor_in_record": "Er Roofing & General Contractor",
+        "location": "10003 CANDLEBROOK DR, Dallas, TX 75243, Dallas TX",
+        "building_type": "(B) Alteration:  SINGLE FAMILY DWELLING",
+        "sqft": "50 permit sq ft",
+        "valuation": "$20,000",
+        "roof_system": "Architectural Asphalt Shingle",
+        "scope": "(B) Alteration:  SINGLE FAMILY DWELLING",
+        "owner": "Not listed"
+      },
+      {
+        "permit_no": "2401311096",
+        "contractor_in_record": "Er Roofing & General Contractor",
+        "location": "10105 LAINGTREE DR, Dallas, TX 75243, Dallas TX",
+        "building_type": "(B) Alteration:  SINGLE FAMILY DWELLING",
+        "sqft": "3,814 permit sq ft",
+        "valuation": "$20,000",
+        "roof_system": "Architectural Asphalt Shingle",
+        "scope": "(B) Alteration:  SINGLE FAMILY DWELLING",
+        "owner": "Not listed"
+      },
+      {
+        "permit_no": "2401241064",
+        "contractor_in_record": "Er Roofing & General Contractor",
+        "location": "13137 SOUTHVIEW LN, Dallas, TX 75240, Dallas TX",
+        "building_type": "(B) Alteration:  SINGLE FAMILY DWELLING",
+        "sqft": "2,087 permit sq ft",
+        "valuation": "$20,000",
+        "roof_system": "Architectural Asphalt Shingle",
+        "scope": "(B) Alteration:  SINGLE FAMILY DWELLING",
+        "owner": "Not listed"
+      }
+    ]
+  },
+  {
+    "company": "Sunrax Roofing & General Contractors LLC",
+    "city": "Mckinney",
+    "website": "http://sunraxroofing.com/",
+    "phone": "(817) 217-5116",
+    "rcat_license": {},
+    "tier": "C_NO_PUBLIC_PROJECT",
+    "evidence_source": "Live Website + RCAT Directory (no public municipal permit or disclosed client address found)",
+    "past_work": [
+      {
+        "note": "Verified RCAT member & live website confirming Commercial + Storm/Hail capabilities, but HQ city/suburb lacks an open contractor-searchable permit API and site does not publish specific client street addresses or sq ft."
+      }
+    ]
+  },
+  {
+    "company": "JA Construction Services",
+    "city": "Dallas",
+    "website": "http://www.jaconstructionservices.com/",
+    "phone": "(972) 392-1669",
+    "rcat_license": {},
+    "tier": "A_PERMIT_SQLITE",
+    "evidence_source": "Local Permit DB (data/depoii.sqlite)",
+    "past_work": [
+      {
+        "permit_no": "2001021055",
+        "contractor_in_record": "Ja Construction Services",
+        "location": "7042 DARTBROOK DR, Dallas, TX 75254",
+        "building_type": "Residential Roofing Permit",
+        "sqft": "Not listed in SQLite permit",
+        "valuation": "Not listed",
+        "roof_system": "Architectural Shingle",
+        "scope": "Building (BU) Single Family  Renovation: REMOVE EXISTING ROOF AND INSTALL NEW ROOF",
+        "owner": "Not listed"
+      },
+      {
+        "permit_no": "1909241046",
+        "contractor_in_record": "Ja Construction Services",
+        "location": "7101 LA COSA DR, Dallas, TX 75248",
+        "building_type": "Residential Roofing Permit",
+        "sqft": "Not listed in SQLite permit",
+        "valuation": "Not listed",
+        "roof_system": "Architectural Shingle",
+        "scope": "Building (BU) Single Family  Alteration: REMOVE EXISTING ROOF AND INSTALL NEW ROOF",
+        "owner": "Not listed"
+      }
+    ]
+  },
+  {
+    "company": "Blue Roofing, LLC",
+    "city": "Carrollton",
+    "website": "http://www.roof.blue/",
+    "phone": "(214) 865-6256",
+    "rcat_license": {},
+    "tier": "B_WEB_CASE_STUDY",
+    "evidence_source": "Apartment Association of Greater Dallas (aagdallas.com) & property listings",
+    "past_work": [
+      {
+        "property": "The Declan",
+        "location": "1615 John West Rd, Dallas, TX 75228",
+        "building_type": "Multifamily Apartment Complex",
+        "sqft": "Floor plans 465\u20131,012 sq ft/unit (total roof sqft not published)",
+        "valuation": "Not published",
+        "scope": "Multifamily roof replacement"
+      },
+      {
+        "property": "Marbella Villas",
+        "location": "DFW (Marbella Villas at Indian Creek, 1152 Indian Run Dr, Carrollton, TX 75010 / Marbella Apts, Dallas)",
+        "building_type": "Multifamily Apartment Community",
+        "sqft": "Floor plans 693\u20131,538 sq ft/unit (total roof sqft not published)",
+        "valuation": "Not published",
+        "scope": "Multifamily roof replacement"
+      }
+    ]
+  },
+  {
+    "company": "Precision Reconstruction Group, LLC",
+    "city": "Sunnyvale",
+    "website": "http://www.precisionreconstructiongroup.com/",
+    "phone": "(972) 971-7442",
+    "rcat_license": {},
+    "tier": "B_WEB_CASE_STUDY",
+    "evidence_source": "Company Portfolio (precisionreconstructiongroup.com)",
+    "past_work": [
+      {
+        "property": "Tejas Cove (LIHTC Affordable Housing)",
+        "location": "Bay City, TX",
+        "building_type": "Multifamily / Affordable Housing",
+        "sqft": "Not published on portfolio page",
+        "valuation": "$5,000,000 contract",
+        "scope": "Comprehensive exterior & interior renovation (siding, windows, entry doors, parking lot, leasing office, interiors)"
+      },
+      {
+        "property": "Bradford Apartments (LIHTC Affordable Housing)",
+        "location": "Tulsa, OK",
+        "building_type": "Multifamily / Affordable Housing",
+        "sqft": "Not published on portfolio page",
+        "valuation": "$7,000,000 contract",
+        "scope": "Comprehensive interior & exterior multifamily renovation"
+      }
+    ]
+  },
+  {
+    "company": "JayCo Roofing and Restoration, LLC",
+    "city": "Arlington",
+    "website": "http://www.jaycoroofing.com/",
+    "phone": "(817) 941-2280",
+    "rcat_license": {},
+    "tier": "A_PERMIT_DB",
+    "evidence_source": "Postgres warehouse.normalized_permits + warehouse.parcels (phone-verified)",
+    "past_work": [
+      {
+        "permit_no": "2404171067",
+        "contractor_in_record": "Us Prime Roofing",
+        "location": "7735 TANGLECREST DR, Dallas, TX 75254, Dallas TX",
+        "building_type": "(B) Alteration:  SINGLE FAMILY DWELLING",
+        "sqft": "5,000 permit sq ft",
+        "valuation": "$20,000",
+        "roof_system": "Architectural Asphalt Shingle",
+        "scope": "(B) Alteration:  SINGLE FAMILY DWELLING",
+        "owner": "Not listed"
+      }
+    ]
+  },
+  {
+    "company": "Riddle Brothers Roofing and Construction",
+    "city": "Rowlett",
+    "website": "http://www.riddlebrothersroofing.com/",
+    "phone": "(214) 884-8346",
+    "rcat_license": {},
+    "tier": "A_PERMIT_SQLITE",
+    "evidence_source": "Local Permit DB (data/depoii.sqlite)",
+    "past_work": [
+      {
+        "permit_no": "2008185008",
+        "contractor_in_record": "Riddle Brothers Roofing & Construction",
+        "location": "6102 POWER DR, Dallas, TX 75227",
+        "building_type": "Residential Roofing Permit",
+        "sqft": "Not listed in SQLite permit",
+        "valuation": "$13,705",
+        "roof_system": "Architectural Shingle",
+        "scope": "Building (BU) Single Family  Alteration: REMOVE EXISTING ROOF AND INSTALL NEW ROOF",
+        "owner": "Not listed"
+      },
+      {
+        "permit_no": "2007065010",
+        "contractor_in_record": "Riddle Brothers Roofing & Construction",
+        "location": "303 N WINNETKA AVE, Dallas, TX 75208",
+        "building_type": "Residential Roofing Permit",
+        "sqft": "Not listed in SQLite permit",
+        "valuation": "$7,765",
+        "roof_system": "Architectural Shingle",
+        "scope": "Building (BU) Single Family  Alteration: REMOVE EXISTING ROOF AND INSTALL NEW ROOF",
+        "owner": "Not listed"
+      }
+    ]
+  },
+  {
+    "company": "3 Kings Roofing LLC",
+    "city": "Plano",
+    "website": "http://www.3kingsroofing.com/",
+    "phone": "(833) 314-7663",
+    "rcat_license": {},
+    "tier": "A_PERMIT_SQLITE",
+    "evidence_source": "Local Permit DB (data/depoii.sqlite)",
+    "past_work": [
+      {
+        "permit_no": "RES-ROOF-25-000824",
+        "contractor_in_record": "3 Kings Roofing Contracting Llc",
+        "location": "9102 BECKLEY VIEW AVE, Dallas, TX 75232",
+        "building_type": "Residential Roofing Permit",
+        "sqft": "Not listed in SQLite permit",
+        "valuation": "Not listed",
+        "roof_system": "Architectural Shingle",
+        "scope": "Residential Roofing Permit: Re roof - replacing of underlayment and shingle",
+        "owner": "Not listed"
+      }
+    ]
+  },
+  {
+    "company": "Authentic Roofing",
+    "city": "Plano",
+    "website": "https://authenticroofing.net/",
+    "phone": "9724008036",
+    "rcat_license": {},
+    "tier": "C_NO_PUBLIC_PROJECT",
+    "evidence_source": "Live Website + RCAT Directory (no public municipal permit or disclosed client address found)",
+    "past_work": [
+      {
+        "note": "Verified RCAT member & live website confirming Commercial + Storm/Hail capabilities, but HQ city/suburb lacks an open contractor-searchable permit API and site does not publish specific client street addresses or sq ft."
+      }
+    ]
+  },
+  {
+    "company": "Up To Date Roofing and Construction, LLC",
+    "city": "Sachse",
+    "website": "http://uptodateroofing.com/",
+    "phone": "(214) 994-0446",
+    "rcat_license": {},
+    "tier": "A_PERMIT_DB",
+    "evidence_source": "Postgres warehouse.normalized_permits + warehouse.parcels (phone-verified)",
+    "past_work": [
+      {
+        "permit_no": "2401221094",
+        "contractor_in_record": "Up To Date Roofing & Construction",
+        "location": "2046 PROVINCE LN, Dallas, TX 75228, Dallas TX",
+        "building_type": "(B) Renovation:  SINGLE FAMILY DWELLING",
+        "sqft": "1,522 permit sq ft",
+        "valuation": "$20,000",
+        "roof_system": "Architectural Asphalt Shingle",
+        "scope": "(B) Renovation:  SINGLE FAMILY DWELLING",
+        "owner": "Not listed"
+      }
+    ]
+  },
+  {
+    "company": "Reign Roofing and Construction, LLC",
+    "city": "Plano",
+    "website": "http://www.reignroofing.net/",
+    "phone": "(214) 396-5805",
+    "rcat_license": {},
+    "tier": "C_NO_PUBLIC_PROJECT",
+    "evidence_source": "Live Website + RCAT Directory (no public municipal permit or disclosed client address found)",
+    "past_work": [
+      {
+        "note": "Verified RCAT member & live website confirming Commercial + Storm/Hail capabilities, but HQ city/suburb lacks an open contractor-searchable permit API and site does not publish specific client street addresses or sq ft."
+      }
+    ]
+  },
+  {
+    "company": "MyPro Construction and Roofing",
+    "city": "Arlington",
+    "website": "http://www.myproconstruction.com/",
+    "phone": "(972) 576-6352",
+    "rcat_license": {},
+    "tier": "A_PERMIT_DB",
+    "evidence_source": "Postgres warehouse.normalized_permits + warehouse.parcels (phone-verified)",
+    "past_work": [
+      {
+        "permit_no": "2404176005",
+        "contractor_in_record": "Mypro Construction",
+        "location": "415 REGAL ROW, Dallas, TX 75247, Dallas TX",
+        "building_type": "STORAGE WAREHOUSE",
+        "sqft": "40,125 bldg sq ft / 40,125 footprint sq ft",
+        "valuation": "$230,000",
+        "roof_system": "Commercial Flat / Membrane",
+        "scope": "(B) Alteration:  OFFICE SHOWROOM/WAREHOUSE",
+        "owner": "KME 415 REGAL ROW LLC"
+      },
+      {
+        "permit_no": "PB26-09070",
+        "contractor_in_record": "Mypro Construction",
+        "location": "1200 LANCASTER AVE, Fort Worth, TX 76102, Fort Worth TX",
+        "building_type": "Remodel: MYPRO CONSTRUCTION - ROOF LAYOVER NO DECKING",
+        "sqft": "465,734 permit sq ft",
+        "valuation": "$9,998,787",
+        "roof_system": "Commercial Flat / Membrane",
+        "scope": "Remodel: MYPRO CONSTRUCTION - ROOF LAYOVER NO DECKING",
+        "owner": "Not listed"
+      }
+    ]
+  },
+  {
+    "company": "REVIVE Contracting, LLC",
+    "city": "Plano",
+    "website": "https://revivingtoday.com/plano-texas/",
+    "phone": "(800) 707-5050",
+    "rcat_license": {},
+    "tier": "C_NO_PUBLIC_PROJECT",
+    "evidence_source": "Live Website + RCAT Directory (no public municipal permit or disclosed client address found)",
+    "past_work": [
+      {
+        "note": "Verified RCAT member & live website confirming Commercial + Storm/Hail capabilities, but HQ city/suburb lacks an open contractor-searchable permit API and site does not publish specific client street addresses or sq ft."
+      }
+    ]
+  },
+  {
+    "company": "Sonova Construction",
+    "city": "Plano",
+    "website": "http://sonovaconstruction.com/",
+    "phone": "(972) 777-3727",
+    "rcat_license": {},
+    "tier": "C_NO_PUBLIC_PROJECT",
+    "evidence_source": "Live Website + RCAT Directory (no public municipal permit or disclosed client address found)",
+    "past_work": [
+      {
+        "note": "Verified RCAT member & live website confirming Commercial + Storm/Hail capabilities, but HQ city/suburb lacks an open contractor-searchable permit API and site does not publish specific client street addresses or sq ft."
+      }
+    ]
+  },
+  {
+    "company": "Lone Oak Roofing & Construction LLC",
+    "city": "Grapevine",
+    "website": "http://loneoakroofing.com/",
+    "phone": "(682) 683-7818",
+    "rcat_license": {},
+    "tier": "C_NO_PUBLIC_PROJECT",
+    "evidence_source": "Live Website + RCAT Directory (no public municipal permit or disclosed client address found)",
+    "past_work": [
+      {
+        "note": "Verified RCAT member & live website confirming Commercial + Storm/Hail capabilities, but HQ city/suburb lacks an open contractor-searchable permit API and site does not publish specific client street addresses or sq ft."
+      }
+    ]
+  },
+  {
+    "company": "HTX Roofing and Exteriors",
+    "city": "Heath",
+    "website": "https://roofwithhtx.com/",
+    "phone": "(469) 273-6098",
+    "rcat_license": {},
+    "tier": "C_NO_PUBLIC_PROJECT",
+    "evidence_source": "Live Website + RCAT Directory (no public municipal permit or disclosed client address found)",
+    "past_work": [
+      {
+        "note": "Verified RCAT member & live website confirming Commercial + Storm/Hail capabilities, but HQ city/suburb lacks an open contractor-searchable permit API and site does not publish specific client street addresses or sq ft."
+      }
+    ]
+  },
+  {
+    "company": "Divine Construct LLC",
+    "city": "Plano",
+    "website": "http://www.divineconstruct.com/",
+    "phone": "9459947204",
+    "rcat_license": {},
+    "tier": "A_PERMIT_DB",
+    "evidence_source": "Postgres warehouse.normalized_permits + warehouse.parcels (phone-verified)",
+    "past_work": [
+      {
+        "permit_no": "2010281054",
+        "contractor_in_record": "CONSTRUSA",
+        "location": "11422 REEDER RD, Dallas TX",
+        "building_type": "STORAGE WAREHOUSE",
+        "sqft": "10,520 bldg sq ft / 10,520 footprint sq ft / 15 permit sq ft",
+        "valuation": "$249",
+        "roof_system": "Unspecified Commercial System",
+        "scope": "RENOVATION OF AN EXISTING WAREHOUSE SPACE",
+        "owner": "BLESSINGS PPTIES INC"
+      },
+      {
+        "permit_no": "2011021095",
+        "contractor_in_record": "CONSTRUSA",
+        "location": "11420 REEDER RD, Dallas TX",
+        "building_type": "STORAGE WAREHOUSE",
+        "sqft": "8,520 bldg sq ft / 8,520 footprint sq ft / 15 permit sq ft",
+        "valuation": "$241",
+        "roof_system": "Unspecified Commercial System",
+        "scope": "INTERIOR REMODEL TO REDUCE UNIT SIZE",
+        "owner": "BLESSINGS PPTIES INC"
+      },
+      {
+        "permit_no": "2408061072",
+        "contractor_in_record": "Construsa",
+        "location": "2820 LAPSLEY ST, Dallas, TX 75212, Dallas TX",
+        "building_type": "(B) Reconstruction:  SINGLE FAMILY DWELLING",
+        "sqft": "200 permit sq ft",
+        "valuation": "$20,000",
+        "roof_system": "Architectural Asphalt Shingle",
+        "scope": "(B) Reconstruction:  SINGLE FAMILY DWELLING",
+        "owner": "Not listed"
+      }
+    ]
+  },
+  {
+    "company": "Precision Roofing Group",
+    "city": "Heath",
+    "website": "http://www.theprecisionroofinggroup.com/",
+    "phone": "(972) 971-7421",
+    "rcat_license": {},
+    "tier": "A_PERMIT_DB",
+    "evidence_source": "Postgres warehouse.normalized_permits + warehouse.parcels (phone-verified)",
+    "past_work": [
+      {
+        "permit_no": "2402121054",
+        "contractor_in_record": "Presicion Roofing Group",
+        "location": "7041 DOGWOOD CREEK LN, Dallas, TX 75201, Dallas TX",
+        "building_type": "(B) Alteration:  SINGLE FAMILY DWELLING",
+        "sqft": "3,628 permit sq ft",
+        "valuation": "$20,000",
+        "roof_system": "Architectural Asphalt Shingle",
+        "scope": "(B) Alteration:  SINGLE FAMILY DWELLING",
+        "owner": "Not listed"
+      },
+      {
+        "permit_no": "2402121053",
+        "contractor_in_record": "Presicion Roofing Group",
+        "location": "852 GREEN COVE LN, Dallas, TX 75232, Dallas TX",
+        "building_type": "(B) Alteration:  SINGLE FAMILY DWELLING",
+        "sqft": "3,824 permit sq ft",
+        "valuation": "$20,000",
+        "roof_system": "Architectural Asphalt Shingle",
+        "scope": "(B) Alteration:  SINGLE FAMILY DWELLING",
+        "owner": "Not listed"
+      },
+      {
+        "permit_no": "2310241150",
+        "contractor_in_record": "Presicion Roofing Group",
+        "location": "7236 HAVERFORD DR, Dallas, TX 75214, Dallas TX",
+        "building_type": "(B) Alteration:  SINGLE FAMILY DWELLING",
+        "sqft": "Not listed in permit/DCAD",
+        "valuation": "$20,000",
+        "roof_system": "Architectural Asphalt Shingle",
+        "scope": "(B) Alteration:  SINGLE FAMILY DWELLING",
+        "owner": "Not listed"
+      }
+    ]
+  },
+  {
+    "company": "JP Rodriguez Construction Inc",
+    "city": "Wylie",
+    "website": "https://jprconstructioninc.com/",
+    "phone": "469-358-5506",
+    "rcat_license": {},
+    "tier": "A_PERMIT_SOCRATA",
+    "evidence_source": "City of Dallas Open Data Socrata API",
+    "past_work": [
+      {
+        "permit_no": "1303221075",
+        "contractor_in_record": "JP RODRIGUEZ CONSTRUCTION INC 2421 HIGH HOLLOW",
+        "location": "Mapsco 45-A, Dallas, TX",
+        "building_type": "Building (BU) Commercial  Renovation",
+        "sqft": "Not listed in Socrata record",
+        "valuation": "Not listed",
+        "roof_system": "Not listed",
+        "scope": "Building (BU) Commercial  Renovation",
+        "owner": "Not listed"
+      },
+      {
+        "permit_no": "1211121055",
+        "contractor_in_record": "JP RODRIGUEZ CONSTRUCTION INC 2421 HIGH HOLLOW",
+        "location": "Mapsco 58-B, Dallas, TX",
+        "building_type": "Building (BU) Single Family  Alteration",
+        "sqft": "Not listed in Socrata record",
+        "valuation": "Not listed",
+        "roof_system": "Not listed",
+        "scope": "Building (BU) Single Family  Alteration",
+        "owner": "Not listed"
+      }
+    ]
+  },
+  {
+    "company": "Helsley Roofing Company",
+    "city": "Plano",
+    "website": "http://www.helsleyroofing.com/",
+    "phone": "(972) 578-8982",
+    "rcat_license": {},
+    "tier": "A_PERMIT_DB",
+    "evidence_source": "Postgres warehouse.normalized_permits + warehouse.parcels (phone-verified)",
+    "past_work": [
+      {
+        "permit_no": "2311286002",
+        "contractor_in_record": "Helsley Roofing",
+        "location": "5612 BOAZ ST, Dallas, TX 75209, Dallas TX",
+        "building_type": "APARTMENT (BRICK EXTERIOR)",
+        "sqft": "11,282 bldg sq ft / 5,641 footprint sq ft",
+        "valuation": "$41,750",
+        "roof_system": "Architectural Asphalt Shingle",
+        "scope": "(B) Alteration:  MULTI-FAMILY DWELLING",
+        "owner": "MIKULAS RICHARD L JR"
+      },
+      {
+        "permit_no": "1803295004",
+        "contractor_in_record": "HELSLEY ROOFING",
+        "location": "3928 RAWLINS ST, Dallas TX",
+        "building_type": "APARTMENT (FRAME EXTERIOR)",
+        "sqft": "5,397 bldg sq ft / 2,895 footprint sq ft",
+        "valuation": "$15,280",
+        "roof_system": "See scope",
+        "scope": "Building (BU)  1001-REMOVE EXISTING ROOF AND INSTALL NEW ROOF",
+        "owner": "MALT INVESTMENTS INC"
+      },
+      {
+        "permit_no": "2406122004",
+        "contractor_in_record": "Helsley Roofing",
+        "location": "4819 BOBBITT DR, Dallas, TX 75229, Dallas TX",
+        "building_type": "(B) Alteration:  SINGLE FAMILY DWELLING",
+        "sqft": "Not listed in permit/DCAD",
+        "valuation": "$128,665",
+        "roof_system": "Architectural Asphalt Shingle",
+        "scope": "(B) Alteration:  SINGLE FAMILY DWELLING",
+        "owner": "Not listed"
+      }
+    ]
+  },
+  {
+    "company": "Greenco Construction Services",
+    "city": "Lewisville",
+    "website": "https://greencoservices.com/",
+    "phone": "(469) 409-2962",
+    "rcat_license": {},
+    "tier": "A_PERMIT_SOCRATA",
+    "evidence_source": "City of Dallas Open Data Socrata API",
+    "past_work": [
+      {
+        "permit_no": "1911081073",
+        "contractor_in_record": "GREENCO CONSTRUCTION SERVICES INC 4605 DALROCK DR, PLANO, TX 75024 (469) 858-2448",
+        "location": "3144 DARVANY DR",
+        "building_type": "SINGLE FAMILY DWELLING",
+        "sqft": "3 (permit area)",
+        "valuation": "Not listed",
+        "roof_system": "Not listed",
+        "scope": "SFD INTERIOR/ EXTERIOR REMODEL (CHIMNEY COLLAPSE CAUSING FRAMING DAMAGE TO SFD SRTUCTURE) DUE TO INC",
+        "owner": "Not listed"
+      }
+    ]
+  },
+  {
+    "company": "NTC Roofing",
+    "city": "Rockwall",
+    "website": "http://www.ntxcroofing.com/",
+    "phone": "(214) 862-1009",
+    "rcat_license": {},
+    "tier": "C_NO_PUBLIC_PROJECT",
+    "evidence_source": "Live Website + RCAT Directory (no public municipal permit or disclosed client address found)",
+    "past_work": [
+      {
+        "note": "Verified RCAT member & live website confirming Commercial + Storm/Hail capabilities, but HQ city/suburb lacks an open contractor-searchable permit API and site does not publish specific client street addresses or sq ft."
+      }
+    ]
+  },
+  {
+    "company": "Rainstone Roofing Company, LLC",
+    "city": "Dalworthington Gardens",
+    "website": "https://roofsoveryourhead.com/",
+    "phone": "(817) 646-7113",
+    "rcat_license": {},
+    "tier": "C_NO_PUBLIC_PROJECT",
+    "evidence_source": "Live Website + RCAT Directory (no public municipal permit or disclosed client address found)",
+    "past_work": [
+      {
+        "note": "Website & BBB confirm commercial, industrial, and church metal/coating/flat-roof projects across Arlington & Tarrant County; no individual project address publicly listed."
+      }
+    ]
+  },
+  {
+    "company": "Montesco General Contractors LLC",
+    "city": "Arlington",
+    "website": "https://montescoroofing.com/",
+    "phone": "(214) 295-2922",
+    "rcat_license": {},
+    "tier": "A_PERMIT_DB",
+    "evidence_source": "Postgres warehouse.normalized_permits + warehouse.parcels (phone-verified)",
+    "past_work": [
+      {
+        "permit_no": "1806061177",
+        "contractor_in_record": "MONTESCO ROOFING & REMODELING",
+        "location": "2618 OAK LAWN AVE, Dallas TX",
+        "building_type": "RESTAURANT",
+        "sqft": "2,512 bldg sq ft / 2,512 footprint sq ft / 4,000 permit sq ft",
+        "valuation": "$12,000",
+        "roof_system": "See scope",
+        "scope": "Building (BU)  1001-REMOVE EXISTING ROOF AND INSTALL NEW ROOF",
+        "owner": "OAK LAWN RESTAURANTS LLC"
+      }
+    ]
+  },
+  {
+    "company": "Texas Roofing & Construction Inc.",
+    "city": "Wylie",
+    "website": "https://www.roofingnorthtexas.com/",
+    "phone": "(469) 667-0176",
+    "rcat_license": {},
+    "tier": "B_WEB_CASE_STUDY",
+    "evidence_source": "Company Project Gallery (roofingnorthtexas.com/project/...)",
+    "past_work": [
+      {
+        "property": "Steel Shop Building (Lavon, TX 75166)",
+        "location": "Lavon area, Collin County, TX 75166",
+        "building_type": "Steel Shop / Equipment Building (3 door bays + lean-to)",
+        "sqft": "Not published on project page",
+        "valuation": "Not published",
+        "scope": "White steel panel cladding with black trim & attached steel lean-to (Feb\u2013Jul 2023)"
+      },
+      {
+        "property": "Brick Ranch Roof Replacement & Exterior Refresh",
+        "location": "Garland, TX (Dallas County)",
+        "building_type": "Single-Story Residential",
+        "sqft": "Not published",
+        "valuation": "Not published",
+        "scope": "Full tear-off architectural shingle roof replacement + siding refresh (Oct\u2013Nov 2021)"
+      }
+    ]
+  },
+  {
+    "company": "Presidio Roofing Company of Flower Mound",
+    "city": "Flower Mound",
+    "website": "https://presidioroof.com/flower-mound/",
+    "phone": "4698139591",
+    "rcat_license": {},
+    "tier": "A_PERMIT_SQLITE",
+    "evidence_source": "Local Permit DB (data/depoii.sqlite) + Dallas Open Data (e7gq-4sah) + DCAD",
+    "past_work": [
+      {
+        "permit_no": "2411251043_194456429-001",
+        "contractor_in_record": "Presidio Roofing",
+        "location": "17552 DALLAS PKWY, Dallas, TX",
+        "building_type": "Commercial Roofing Permit",
+        "sqft": "Not listed in SQLite permit",
+        "valuation": "$124,246 (Dallas Socrata #2411251043_194456429-001)",
+        "roof_system": "TPO",
+        "scope": "Commercial Alteration Addition Permit: Re Roof, TPO flat roof",
+        "owner": "MRH DALLAS PARTNERS I LP (Real Commercial)"
+      },
+      {
+        "permit_no": "2412031046_194456429-002",
+        "contractor_in_record": "Presidio Roofing",
+        "location": "17552 DALLAS PKWY, Dallas, TX",
+        "building_type": "Commercial Roofing Permit",
+        "sqft": "Not listed in SQLite permit",
+        "valuation": "Not listed",
+        "roof_system": "TPO",
+        "scope": "Commercial Roofing Permit: Re Roof, TPO flat roof",
+        "owner": "MRH DALLAS PARTNERS I LP"
+      },
+      {
+        "permit_no": "2310181069_185030428-002",
+        "contractor_in_record": "Presidio Roofing",
+        "location": "5906 BUFFRIDGE TRL, Dallas, TX",
+        "building_type": "Residential Roofing Permit",
+        "sqft": "Not listed in SQLite permit",
+        "valuation": "Not listed",
+        "roof_system": "Architectural Shingle",
+        "scope": "Residential Roofing Permit: Re Roof",
+        "owner": "Not listed"
+      }
+    ]
+  },
+  {
+    "company": "Gotcha Covered Contracting",
+    "city": "Richland Hills",
+    "website": "https://gccrooferstx.com/",
+    "phone": "(817) 812-2703",
+    "rcat_license": {},
+    "tier": "A_PERMIT_DB",
+    "evidence_source": "Postgres warehouse.normalized_permits + warehouse.parcels (phone-verified)",
+    "past_work": [
+      {
+        "permit_no": "2408051114",
+        "contractor_in_record": "Gotcha Coverd Contracting",
+        "location": "2315 RIDGESTONE DR, Dallas, TX 75201, Dallas TX",
+        "building_type": "(B) Alteration:  SINGLE FAMILY DWELLING",
+        "sqft": "31 permit sq ft",
+        "valuation": "$20,000",
+        "roof_system": "Architectural Asphalt Shingle",
+        "scope": "(B) Alteration:  SINGLE FAMILY DWELLING",
+        "owner": "Not listed"
+      },
+      {
+        "permit_no": "2408081133",
+        "contractor_in_record": "Gotcha Coverd Contracting",
+        "location": "822 HIGHCREST DR, Dallas, TX 75232, Dallas TX",
+        "building_type": "(B) Alteration:  SINGLE FAMILY DWELLING",
+        "sqft": "3,348 permit sq ft",
+        "valuation": "$20,000",
+        "roof_system": "Architectural Asphalt Shingle",
+        "scope": "(B) Alteration:  SINGLE FAMILY DWELLING",
+        "owner": "Not listed"
+      },
+      {
+        "permit_no": "2402091054",
+        "contractor_in_record": "Gotcha Coverd Contracting",
+        "location": "8306 GLEN REGAL DR, Dallas, TX 75243, Dallas TX",
+        "building_type": "(B) Alteration:  SINGLE FAMILY DWELLING",
+        "sqft": "1,800 permit sq ft",
+        "valuation": "$20,000",
+        "roof_system": "Architectural Asphalt Shingle",
+        "scope": "(B) Alteration:  SINGLE FAMILY DWELLING",
+        "owner": "Not listed"
+      }
+    ]
+  },
+  {
+    "company": "Mike Huddleston Roofing Systems, LLC",
+    "city": "Mansfield",
+    "website": "http://www.mhhroofing.com/",
+    "phone": "(817) 480-9293",
+    "rcat_license": {},
+    "tier": "A_PERMIT_SOCRATA",
+    "evidence_source": "City of Dallas Open Data Socrata API",
+    "past_work": [
+      {
+        "permit_no": "1609201078",
+        "contractor_in_record": "MIKE HUDDLESTON ROOFING 1285 N MAIN #201",
+        "location": "Mapsco 5-A, Dallas, TX",
+        "building_type": "Building (BU) Single Family  Renovation",
+        "sqft": "Not listed in Socrata record",
+        "valuation": "Not listed",
+        "roof_system": "Not listed",
+        "scope": "Building (BU) Single Family  Renovation",
+        "owner": "Not listed"
+      },
+      {
+        "permit_no": "1401281009",
+        "contractor_in_record": "MIKE HUDDLESTON ROOFING 1285 N MAIN #201",
+        "location": "Mapsco 27-Q, Dallas, TX",
+        "building_type": "Building (BU) Single Family  Renovation",
+        "sqft": "Not listed in Socrata record",
+        "valuation": "Not listed",
+        "roof_system": "Not listed",
+        "scope": "Building (BU) Single Family  Renovation",
+        "owner": "Not listed"
+      },
+      {
+        "permit_no": "1312301005",
+        "contractor_in_record": "MIKE HUDDLESTON ROOFING 1285 N MAIN #201",
+        "location": "Mapsco 36-M, Dallas, TX",
+        "building_type": "Building (BU) Single Family  Alteration",
+        "sqft": "Not listed in Socrata record",
+        "valuation": "Not listed",
+        "roof_system": "Not listed",
+        "scope": "Building (BU) Single Family  Alteration",
+        "owner": "Not listed"
+      }
+    ]
+  },
+  {
+    "company": "High Performance Restoration, LLC",
+    "city": "Frisco",
+    "website": "https://www.hprtexas.com/",
+    "phone": "(214) 396-7772",
+    "rcat_license": {},
+    "tier": "A_PERMIT_SQLITE",
+    "evidence_source": "Local Permit DB (data/depoii.sqlite) + Company Portfolio (hprtexas.com/commercial-roofing/)",
+    "past_work": [
+      {
+        "permit_no": "2504091032_199448567-001",
+        "contractor_in_record": "High Performance Restoration Llc",
+        "location": "5920 MARQUITA AVE, Dallas, TX",
+        "building_type": "Residential Roofing Permit",
+        "sqft": "Not listed in SQLite permit",
+        "valuation": "Not listed",
+        "roof_system": "Architectural Shingle",
+        "scope": "Residential Roofing Permit: REROOF",
+        "owner": "Not listed"
+      },
+      {
+        "permit_no": "2504091030_199448295-001",
+        "contractor_in_record": "High Performance Restoration Llc",
+        "location": "17411 ENERGY LN, Dallas, TX",
+        "building_type": "Residential Roofing Permit",
+        "sqft": "Not listed in SQLite permit",
+        "valuation": "Not listed",
+        "roof_system": "Architectural Shingle",
+        "scope": "Residential Roofing Permit: RE-ROOF",
+        "owner": "Not listed"
+      },
+      {
+        "permit_no": "2501301016_197753732-001",
+        "contractor_in_record": "High Performance Restoration Llc",
+        "location": "5215 LINCOLNSHIRE CT, Dallas, TX",
+        "building_type": "Residential Roofing Permit",
+        "sqft": "Not listed in SQLite permit",
+        "valuation": "Not listed",
+        "roof_system": "Architectural Shingle",
+        "scope": "Residential Roofing Permit: ROOF REPLACEMENT",
+        "owner": "Not listed"
+      },
+      {
+        "property": "Meadows Baptist Church",
+        "location": "3001 Los Rios Blvd, Plano, TX",
+        "building_type": "Church / Institutional",
+        "sqft": "110 SQ (~11,000 sq ft)",
+        "valuation": "Not published",
+        "scope": "2-Inch Mechanical Lock & TPO Flat Roof (hprtexas.com/commercial-roofing/)"
+      },
+      {
+        "property": "6500 Preston Rd Commercial",
+        "location": "6500 Preston Rd, Frisco, TX",
+        "building_type": "Commercial Building",
+        "sqft": "110 SQ (~11,000 sq ft)",
+        "valuation": "Not published",
+        "scope": "TPO & Standing Seam Metal (hprtexas.com/commercial-roofing/)"
+      },
+      {
+        "property": "1505 Harroun Ave Commercial",
+        "location": "1505 Harroun Ave, McKinney, TX",
+        "building_type": "Commercial Building",
+        "sqft": "140 SQ (~14,000 sq ft)",
+        "valuation": "Not published",
+        "scope": "TPO Layover (hprtexas.com/commercial-roofing/)"
+      },
+      {
+        "property": "Goodfellow Air Force Base",
+        "location": "San Angelo, TX",
+        "building_type": "Military / Government Facility",
+        "sqft": "220 SQ (~22,000 sq ft)",
+        "valuation": "Not published",
+        "scope": "Berridge Standing Seam Roof System, 20-Yr Full System NDL"
+      }
+    ]
+  },
+  {
+    "company": "Jimco Roofing",
+    "city": "Mansfield",
+    "website": "http://www.jimcoroofing.com/",
+    "phone": "(817) 477-1123",
+    "rcat_license": {},
+    "tier": "A_PERMIT_DB",
+    "evidence_source": "Postgres warehouse.normalized_permits + warehouse.parcels (phone-verified)",
+    "past_work": [
+      {
+        "permit_no": "2403131074",
+        "contractor_in_record": "Jamco Roofing",
+        "location": "13226 CARTHAGE LN, Dallas, TX 75243, Dallas TX",
+        "building_type": "(B) Alteration:  SINGLE FAMILY DWELLING",
+        "sqft": "1,592 permit sq ft",
+        "valuation": "$20,000",
+        "roof_system": "Architectural Asphalt Shingle",
+        "scope": "(B) Alteration:  SINGLE FAMILY DWELLING",
+        "owner": "Not listed"
+      }
+    ]
+  },
+  {
+    "company": "Status Roofing LLC",
+    "city": "Frisco",
+    "website": "http://www.statusroofingllc.com/",
+    "phone": "(469) 424-4623",
+    "rcat_license": {},
+    "tier": "A_PERMIT_SQLITE",
+    "evidence_source": "Local Permit DB (data/depoii.sqlite)",
+    "past_work": [
+      {
+        "permit_no": "2411221174_194441865-001",
+        "contractor_in_record": "Status Roofing",
+        "location": "1519 BENNETT AVE, Dallas, TX",
+        "building_type": "Commercial Roofing Permit",
+        "sqft": "7,300 parcel sq ft",
+        "valuation": "Not listed",
+        "roof_system": "Tile / Slate",
+        "scope": "Commercial Roofing Permit: REPLACING 2 TILES",
+        "owner": "PGH BENNETT LLC"
+      },
+      {
+        "permit_no": "2411221164_194441296-001",
+        "contractor_in_record": "Status Roofing",
+        "location": "1815 DANUBE DR, Dallas, TX",
+        "building_type": "Residential Roofing Permit",
+        "sqft": "Not listed in SQLite permit",
+        "valuation": "Not listed",
+        "roof_system": "Architectural Shingle",
+        "scope": "Residential Roofing Permit: REROOF OF ENTIRE HOUSE",
+        "owner": "Not listed"
+      }
+    ]
+  },
+  {
+    "company": "Rowley Roofing & Construction, Inc.",
+    "city": "Frisco",
+    "website": "http://rowleyroofing.com/",
+    "phone": "(972) 668-0919",
+    "rcat_license": {},
+    "tier": "A_PERMIT_SQLITE",
+    "evidence_source": "Local Permit DB (data/depoii.sqlite)",
+    "past_work": [
+      {
+        "permit_no": "1901106001",
+        "contractor_in_record": "Rowley Roofing & Construction Inc 110A  Rose Ln",
+        "location": "4229 N HALL ST Ste:A, Dallas, TX 75219",
+        "building_type": "Residential Roofing Permit",
+        "sqft": "Not listed in SQLite permit",
+        "valuation": "$3",
+        "roof_system": "Architectural Shingle",
+        "scope": "Building (BU) Single Family  Alteration: REMOVE EXISTING ROOF AND INSTALL NEW ROOF",
+        "owner": "DALLAS ISD"
+      },
+      {
+        "permit_no": "1906111072",
+        "contractor_in_record": "M Crowley Roofing",
+        "location": "5032 BRIAR TREE DR, Dallas, TX 75248",
+        "building_type": "Residential Roofing Permit",
+        "sqft": "Not listed in SQLite permit",
+        "valuation": "$1",
+        "roof_system": "Architectural Shingle",
+        "scope": "Building (BU) Single Family  Alteration: REMOVE EXISTING ROOF AND INSTALL NEW ROOF",
+        "owner": "Not listed"
+      },
+      {
+        "permit_no": "2005211069",
+        "contractor_in_record": "Rowley Roofing & Construction Inc 110A  Rose Ln",
+        "location": "5828 REGATTA CIR, Dallas, TX 75232",
+        "building_type": "Residential Roofing Permit",
+        "sqft": "Not listed in SQLite permit",
+        "valuation": "Not listed",
+        "roof_system": "Architectural Shingle",
+        "scope": "Building (BU) Single Family  Renovation: REMOVE EXISTING ROOF AND INSTALL NEW ROOF",
+        "owner": "Not listed"
+      }
+    ]
+  },
+  {
+    "company": "Radiant Roofing",
+    "city": "Frisco",
+    "website": "http://www.radroofsa.com/",
+    "phone": "(214) 500-9655",
+    "rcat_license": {},
+    "tier": "A_PERMIT_SQLITE",
+    "evidence_source": "Local Permit DB (data/depoii.sqlite)",
+    "past_work": [
+      {
+        "permit_no": "1912106020",
+        "contractor_in_record": "Radiant Roofing",
+        "location": "7707 MIDBURY DR, Dallas, TX 75230",
+        "building_type": "Residential Roofing Permit",
+        "sqft": "Not listed in SQLite permit",
+        "valuation": "$2,256",
+        "roof_system": "Architectural Shingle",
+        "scope": "Building (BU) Single Family  Alteration: REMOVE EXISTING ROOF AND INSTALL NEW ROOF",
+        "owner": "Not listed"
+      },
+      {
+        "permit_no": "1911196026",
+        "contractor_in_record": "Radiant Roofing",
+        "location": "7722 YAMINI DR, Dallas, TX 75230",
+        "building_type": "Residential Roofing Permit",
+        "sqft": "Not listed in SQLite permit",
+        "valuation": "$1,834",
+        "roof_system": "Architectural Shingle",
+        "scope": "Building (BU) Single Family  Alteration: REMOVE EXISTING ROOF AND INSTALL NEW ROOF",
+        "owner": "Not listed"
+      }
+    ]
+  },
+  {
+    "company": "Dorsey's Unlimited Construction",
+    "city": "Kennedale",
+    "website": "http://www.dorseysunlimitedconstruction.com/",
+    "phone": "(817) 229-2075",
+    "rcat_license": {},
+    "tier": "C_NO_PUBLIC_PROJECT",
+    "evidence_source": "Live Website + RCAT Directory (no public municipal permit or disclosed client address found)",
+    "past_work": [
+      {
+        "note": "Procore & company site confirm commercial & multi-family roofing in Kennedale/DFW (since 1990); distinct from Dorsey Construction (Dallas); no individual project address publicly listed."
+      }
+    ]
+  },
+  {
+    "company": "41:10 Construction Group, LLC",
+    "city": "Keller",
+    "website": "http://www.4110constructiongroup.com/",
+    "phone": "(817) 236-4121",
+    "rcat_license": {},
+    "tier": "A_PERMIT_SQLITE",
+    "evidence_source": "Local Permit DB (data/depoii.sqlite)",
+    "past_work": [
+      {
+        "permit_no": "1907296035",
+        "contractor_in_record": "41:10 Construction Group Llc 1951 Ravenwood",
+        "location": "9628 ROCKY BRANCH DR, Dallas, TX 75243",
+        "building_type": "Residential Roofing Permit",
+        "sqft": "Not listed in SQLite permit",
+        "valuation": "$98",
+        "roof_system": "Architectural Shingle",
+        "scope": "Building (BU) Single Family  Alteration: REMOVE EXISTING ROOF AND INSTALL NEW ROOF",
+        "owner": "Not listed"
+      },
+      {
+        "permit_no": "1801092001",
+        "contractor_in_record": "41:10 Construction Group Llc 1951 Ravenwood",
+        "location": "2442 OATES DR, Dallas, TX 75228",
+        "building_type": "Residential Roofing Permit",
+        "sqft": "Not listed in SQLite permit",
+        "valuation": "$12",
+        "roof_system": "Architectural Shingle",
+        "scope": "Building (BU) Single Family  Alteration: REMOVE EXISTING ROOF AND INSTALL NEW ROOF",
+        "owner": "Not listed"
+      }
+    ]
+  },
+  {
+    "company": "Waters Custom Roofing Inc",
+    "city": "Fort Worth",
+    "website": "http://www.waterscr.com/",
+    "phone": "(817) 353-6106",
+    "rcat_license": {},
+    "tier": "C_NO_PUBLIC_PROJECT",
+    "evidence_source": "Live Website + RCAT Directory (no public municipal permit or disclosed client address found)",
+    "past_work": [
+      {
+        "note": "Fort Worth FeatureServer checked (no contractor column; B1_WORK_DESC searched with 0 hits) and Postgres DB had 0 matches; website confirms Commercial + Storm capabilities without publishing client addresses."
+      }
+    ]
+  },
+  {
+    "company": "Kennedy Restoration and Roofing, LLC",
+    "city": "Fort Worth",
+    "website": "http://www.kennedyroofs.com/",
+    "phone": "(817) 704-3409",
+    "rcat_license": {},
+    "tier": "A_PERMIT_DB",
+    "evidence_source": "Postgres warehouse.normalized_permits + warehouse.parcels (phone-verified)",
+    "past_work": [
+      {
+        "permit_no": "2101256006",
+        "contractor_in_record": "KENNEDY ROOFING",
+        "location": "8004 WEST VIRGINIA DR, Dallas TX",
+        "building_type": "SALES OFFICE",
+        "sqft": "220,975 bldg sq ft / 112,593 footprint sq ft",
+        "valuation": "$190,000",
+        "roof_system": "See scope",
+        "scope": "Building (BU)  1001-REMOVE EXISTING ROOF AND INSTALL NEW ROOF",
+        "owner": "DHFC WEST VIRGINIA LANDOWNER LLC"
+      }
+    ]
+  },
+  {
+    "company": "Bauer Roofing and Construction",
+    "city": "Corinth",
+    "website": "http://bauercontracting.com/",
+    "phone": "(940) 279-4400",
+    "rcat_license": {},
+    "tier": "C_NO_PUBLIC_PROJECT",
+    "evidence_source": "Live Website + RCAT Directory (no public municipal permit or disclosed client address found)",
+    "past_work": [
+      {
+        "note": "Verified RCAT member & live website confirming Commercial + Storm/Hail capabilities, but HQ city/suburb lacks an open contractor-searchable permit API and site does not publish specific client street addresses or sq ft."
+      }
+    ]
+  },
+  {
+    "company": "RoofDog LLC",
+    "city": "Argyle",
+    "website": "http://roofdog.com/",
+    "phone": "(214) 490-7073",
+    "rcat_license": {},
+    "tier": "C_NO_PUBLIC_PROJECT",
+    "evidence_source": "Live Website + RCAT Directory (no public municipal permit or disclosed client address found)",
+    "past_work": [
+      {
+        "note": "Verified RCAT member & live website confirming Commercial + Storm/Hail capabilities, but HQ city/suburb lacks an open contractor-searchable permit API and site does not publish specific client street addresses or sq ft."
+      }
+    ]
+  }
+]

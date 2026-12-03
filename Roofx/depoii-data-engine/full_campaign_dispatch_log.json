@@ -1,0 +1,379 @@
+{
+  "timestamp": "2026-10-26T09:43:18.197Z",
+  "sender": "mirzamailbox0@gmail.com",
+  "domainCTA": "https://depoii.com",
+  "summary": {
+    "totalSent": 45,
+    "initialBatchCount": 14,
+    "extendedCampaignCount": 31,
+    "cooldownIntervalMinutes": 5
+  },
+  "initial14Campaign": [
+    {
+      "company": "SR1 Roofing, LLC",
+      "to": [
+        "trevor@sr1roofing.com"
+      ],
+      "subject": "SR1 Roofing territory data — 40+ unmasked commercial roofs",
+      "status": "SENT"
+    },
+    {
+      "company": "New View Roofing",
+      "to": [
+        "mike@newviewroofing.com"
+      ],
+      "subject": "New View Roofing territory data — 40+ unmasked commercial roofs",
+      "status": "SENT"
+    },
+    {
+      "company": "Town & Country Roofing Inc.",
+      "to": [
+        "ralph@townandcountryroofingdfw.com",
+        "sales@aiatoz.com"
+      ],
+      "subject": "Town & Country Roofing territory data — 40+ unmasked commercial roofs",
+      "status": "SENT"
+    },
+    {
+      "company": "Triumph Roofing and Construction, LLC",
+      "to": [
+        "brad@triumphroofing.net"
+      ],
+      "subject": "Triumph Roofing territory data — 40+ unmasked commercial roofs",
+      "status": "SENT"
+    },
+    {
+      "company": "Supreme Roofing (Supreme Systems)",
+      "to": [
+        "trainey@supremeroofing.com"
+      ],
+      "subject": "Supreme Roofing territory data — 40+ unmasked commercial roofs",
+      "status": "SENT"
+    },
+    {
+      "company": "Bert Roofing, Inc.",
+      "to": [
+        "john@bertroofing.com"
+      ],
+      "subject": "Bert Roofing territory data — 40+ unmasked commercial roofs",
+      "status": "SENT"
+    },
+    {
+      "company": "Paragon Roofing, LLC",
+      "to": [
+        "john@paragonroofinginc.com"
+      ],
+      "subject": "Paragon Roofing territory data — 40+ unmasked commercial roofs",
+      "status": "SENT"
+    },
+    {
+      "company": "Joe Hall Roofing",
+      "to": [
+        "brett@joehallroofing.com",
+        "tina@joehallroofing.com"
+      ],
+      "subject": "Joe Hall Roofing territory data — 40+ unmasked commercial roofs",
+      "status": "SENT"
+    },
+    {
+      "company": "Sun Commercial Roofs, Inc.",
+      "to": [
+        "richard@suncoroofs.com"
+      ],
+      "subject": "Sun Commercial Roofs territory data — 40+ unmasked commercial roofs",
+      "status": "SENT"
+    },
+    {
+      "company": "Peak Roofing & Construction",
+      "to": [
+        "jeff@peakroofingconstruction.com"
+      ],
+      "subject": "Peak Roofing territory data — 40+ unmasked commercial roofs",
+      "status": "SENT"
+    },
+    {
+      "company": "Alpine Roofing Construction",
+      "to": [
+        "jeff@alpineroofingconstruction.com",
+        "alpineroofing15@outlook.com"
+      ],
+      "subject": "Alpine Roofing territory data — 40+ unmasked commercial roofs",
+      "status": "SENT"
+    },
+    {
+      "company": "TriVAN Roofing",
+      "to": [
+        "sherry.custable@trivanroofing.com"
+      ],
+      "subject": "TriVAN Roofing territory data — 40+ unmasked commercial roofs",
+      "status": "SENT"
+    },
+    {
+      "company": "CARDINAL ROOFING INC",
+      "to": [
+        "jpotter@cardinalroofinginc.com"
+      ],
+      "subject": "Cardinal Roofing territory data — 40+ unmasked commercial roofs",
+      "status": "SENT"
+    },
+    {
+      "company": "MRB Contractors LLC",
+      "to": [
+        "gpender@mrbcg.com"
+      ],
+      "subject": "MRB Contractors territory data — 40+ unmasked commercial roofs",
+      "status": "SENT"
+    }
+  ],
+  "extended31Campaign": [
+    {
+      "company": "Williams Roofing & Sheet Metal",
+      "to": [
+        "bwilliamswrs@yahoo.com"
+      ],
+      "subject": "Williams Roofing territory data — 40+ unmasked commercial roofs",
+      "status": "SENT"
+    },
+    {
+      "company": "Vision Roofing",
+      "to": [
+        "info@visionroofing.com"
+      ],
+      "subject": "Vision Roofing territory data — 40+ unmasked commercial roofs",
+      "status": "SENT"
+    },
+    {
+      "company": "MBM Roofing",
+      "to": [
+        "mark@mbmroofing.com"
+      ],
+      "subject": "MBM Roofing territory data — 40+ unmasked commercial roofs",
+      "status": "SENT"
+    },
+    {
+      "company": "Wright Roofing",
+      "to": [
+        "richard@wrightroofing.com"
+      ],
+      "subject": "Wright Roofing territory data — 40+ unmasked commercial roofs",
+      "status": "SENT"
+    },
+    {
+      "company": "Hilltop Roofing",
+      "to": [
+        "cahill@hilltopftw.com"
+      ],
+      "subject": "Hilltop Roofing territory data — 40+ unmasked commercial roofs",
+      "status": "SENT"
+    },
+    {
+      "company": "Parsons Commercial Roofing",
+      "to": [
+        "stuart@parsonsroofing.com"
+      ],
+      "subject": "Parsons Commercial Roofing territory data — 40+ unmasked commercial roofs",
+      "status": "SENT"
+    },
+    {
+      "company": "Frazier Roofing & Services",
+      "to": [
+        "service@frazierservices.com"
+      ],
+      "subject": "Frazier Roofing territory data — 40+ unmasked commercial roofs",
+      "status": "SENT"
+    },
+    {
+      "company": "The Roof Experts",
+      "to": [
+        "paul@theroofexperts.com"
+      ],
+      "subject": "The Roof Experts territory data — 40+ unmasked commercial roofs",
+      "status": "SENT"
+    },
+    {
+      "company": "CMAC Roofing",
+      "to": [
+        "christian@cmacroofing.com"
+      ],
+      "subject": "CMAC Roofing territory data — 40+ unmasked commercial roofs",
+      "status": "SENT"
+    },
+    {
+      "company": "R&B Roofing",
+      "to": [
+        "doug@rbroof.com"
+      ],
+      "subject": "R&B Roofing territory data — 40+ unmasked commercial roofs",
+      "status": "SENT"
+    },
+    {
+      "company": "Chamberlin Roofing & Waterproofing",
+      "to": [
+        "jkafka@chamberlinltd.com"
+      ],
+      "subject": "Chamberlin Roofing territory data — 40+ unmasked commercial roofs",
+      "status": "SENT"
+    },
+    {
+      "company": "KPost Company",
+      "to": [
+        "steve.little@kpostcompany.com"
+      ],
+      "subject": "KPost Company territory data — 40+ unmasked commercial roofs",
+      "status": "SENT"
+    },
+    {
+      "company": "Arrington Roofing",
+      "to": [
+        "chris@arringtonroofing.com"
+      ],
+      "subject": "Arrington Roofing territory data — 40+ unmasked commercial roofs",
+      "status": "SENT"
+    },
+    {
+      "company": "Castro Roofing of Texas",
+      "to": [
+        "rudy@castroroofing.com"
+      ],
+      "subject": "Castro Roofing territory data — 40+ unmasked commercial roofs",
+      "status": "SENT"
+    },
+    {
+      "company": "Texas Roof Management",
+      "to": [
+        "cawtrey@texasroof.com"
+      ],
+      "subject": "Texas Roof Management territory data — 40+ unmasked commercial roofs",
+      "status": "SENT"
+    },
+    {
+      "company": "Maze Roofing & Commercial Construction",
+      "to": [
+        "info@mazecommercialroofing.com",
+        "kyle@mazerc.com"
+      ],
+      "subject": "Maze Roofing territory data — 40+ unmasked commercial roofs",
+      "status": "SENT"
+    },
+    {
+      "company": "Integrated Roofing Systems",
+      "to": [
+        "info@integratedroofingsystems.com"
+      ],
+      "subject": "Integrated Roofing territory data — 40+ unmasked commercial roofs",
+      "status": "SENT"
+    },
+    {
+      "company": "MHH Roofing",
+      "to": [
+        "mike@mhhroofing.com"
+      ],
+      "subject": "MHH Roofing territory data — 40+ unmasked commercial roofs",
+      "status": "SENT"
+    },
+    {
+      "company": "Boyd Bone Dry Roofing",
+      "to": [
+        "jeanne.curtis@boydbonedry.com"
+      ],
+      "subject": "Boyd Bone Dry Roofing territory data — 40+ unmasked commercial roofs",
+      "status": "SENT"
+    },
+    {
+      "company": "Zenith Roofing Services",
+      "to": [
+        "info@zenithroofing.com"
+      ],
+      "subject": "Zenith Roofing territory data — 40+ unmasked commercial roofs",
+      "status": "SENT"
+    },
+    {
+      "company": "Ducker Commercial Roofing",
+      "to": [
+        "info@duckercommercialroofing.com"
+      ],
+      "subject": "Ducker Commercial Roofing territory data — 40+ unmasked commercial roofs",
+      "status": "SENT"
+    },
+    {
+      "company": "CGJ Roofing",
+      "to": [
+        "Chase@cgjroofing.com"
+      ],
+      "subject": "CGJ Roofing territory data — 40+ unmasked commercial roofs",
+      "status": "SENT"
+    },
+    {
+      "company": "Superior Roofing",
+      "to": [
+        "ahannum@superiorroofing.com"
+      ],
+      "subject": "Superior Roofing territory data — 40+ unmasked commercial roofs",
+      "status": "SENT"
+    },
+    {
+      "company": "RestoreMasters Contracting",
+      "to": [
+        "matt@restoremastersllc.com"
+      ],
+      "subject": "RestoreMasters territory data — 40+ unmasked commercial roofs",
+      "status": "SENT"
+    },
+    {
+      "company": "All Seasons Roofing",
+      "to": [
+        "chad@allseasonsroofing.com"
+      ],
+      "subject": "All Seasons Roofing territory data — 40+ unmasked commercial roofs",
+      "status": "SENT"
+    },
+    {
+      "company": "Monaco Roofing",
+      "to": [
+        "kenneth@monacoroofing.com"
+      ],
+      "subject": "Monaco Roofing territory data — 40+ unmasked commercial roofs",
+      "status": "SENT"
+    },
+    {
+      "company": "Great Lakes Roofing and Coating",
+      "to": [
+        "edwin@greatlakesroofingandcoating.com"
+      ],
+      "subject": "Great Lakes Roofing territory data — 40+ unmasked commercial roofs",
+      "status": "SENT"
+    },
+    {
+      "company": "Spokane Roofing",
+      "to": [
+        "jeff@spokaneroofing.com"
+      ],
+      "subject": "Spokane Roofing territory data — 40+ unmasked commercial roofs",
+      "status": "SENT"
+    },
+    {
+      "company": "Brink Roofing",
+      "to": [
+        "kyle@brinkroofing.com"
+      ],
+      "subject": "Brink Roofing territory data — 40+ unmasked commercial roofs",
+      "status": "SENT"
+    },
+    {
+      "company": "Chandlers Roofing",
+      "to": [
+        "brian@chandlersroofing.com"
+      ],
+      "subject": "Chandlers Roofing territory data — 40+ unmasked commercial roofs",
+      "status": "SENT"
+    },
+    {
+      "company": "Maverick Roofing",
+      "to": [
+        "bruce@maverickroofing.com"
+      ],
+      "subject": "Maverick Roofing territory data — 40+ unmasked commercial roofs",
+      "status": "SENT"
+    }
+  ]
+}

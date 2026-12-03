@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy, ExternalLink, Mail, Phone, RefreshCw, ShieldCheck, UserCheck } from "lucide-react";
+import { Check, Coins, Copy, Mail, Phone, RefreshCw, ShieldCheck, UserCheck } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { refreshMe } from "@/hooks/use-me";
 import type { Permit, PermitContact, PermitContactRole } from "@/lib/types";
 
 interface PermitContactsCardProps {
@@ -49,6 +50,7 @@ export function PermitContactsCard({ permits, className }: PermitContactsCardPro
   const [contacts, setContacts] = useState<PermitContact[]>(initialContacts);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [loadingPermitId, setLoadingPermitId] = useState<string | null>(null);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const handleCopy = (c: PermitContact) => {
     const lines = [
@@ -67,20 +69,26 @@ export function PermitContactsCard({ permits, className }: PermitContactsCardPro
 
   const handleFetchOnDemand = async (p: Permit) => {
     setLoadingPermitId(p.id);
+    setErrorMsg(null);
     try {
-      const q = new URLSearchParams();
-      if (p.recordUrl) q.set("recordUrl", p.recordUrl);
-      const res = await fetch(`/api/permits/${encodeURIComponent(p.id)}/contacts?${q}`);
-      if (res.ok) {
-        const data = (await res.json()) as { contacts: PermitContact[] };
-        if (Array.isArray(data.contacts) && data.contacts.length > 0) {
-          setContacts((prev) => {
-            const map = new Map<string, PermitContact>();
-            prev.forEach((item) => map.set(item.id, item));
-            data.contacts.forEach((item) => map.set(item.id, item));
-            return [...map.values()];
-          });
-        }
+      const res = await fetch(`/api/permits/${encodeURIComponent(p.id)}/contacts`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ recordUrl: p.recordUrl || null }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setErrorMsg(data.error || "Unable to unlock permit contacts.");
+        return;
+      }
+      await refreshMe().catch(() => {});
+      if (Array.isArray(data.contacts) && data.contacts.length > 0) {
+        setContacts((prev) => {
+          const map = new Map<string, PermitContact>();
+          prev.forEach((item) => map.set(item.id, item));
+          data.contacts.forEach((item: PermitContact) => map.set(item.id, item));
+          return [...map.values()];
+        });
       }
     } finally {
       setLoadingPermitId(null);
@@ -114,6 +122,9 @@ export function PermitContactsCard({ permits, className }: PermitContactsCardPro
             <p className="mt-1 text-xs text-muted-foreground">
               County appraisal records only provide LLC names and tax addresses. You can scan municipal permit records for filer emails and phones.
             </p>
+            {errorMsg && (
+              <p className="mt-2 text-xs text-amber-500 font-medium">{errorMsg}</p>
+            )}
             {permits.length > 0 && (
               <div className="mt-3 flex flex-wrap justify-center gap-2">
                 {permits.map((p) => (
@@ -121,12 +132,16 @@ export function PermitContactsCard({ permits, className }: PermitContactsCardPro
                     key={p.id}
                     variant="outline"
                     size="sm"
-                    className="h-8 text-xs"
+                    className="h-8 text-xs gap-1.5 border-[#EA580C]/40 bg-[#FFEDD5]/85 hover:bg-[#FED7AA] text-[#9A3412] dark:border-[#F97316]/35 dark:bg-[#EA580C]/15 dark:hover:bg-[#EA580C]/25 dark:text-[#FB923C]"
                     disabled={loadingPermitId === p.id}
                     onClick={() => handleFetchOnDemand(p)}
                   >
-                    <RefreshCw className={`mr-1.5 h-3.5 w-3.5 ${loadingPermitId === p.id ? "animate-spin" : ""}`} />
-                    Scan {p.permitNo} for contacts
+                    {loadingPermitId === p.id ? (
+                      <RefreshCw className="h-3.5 w-3.5 animate-spin" />
+                    ) : (
+                      <Coins className="h-3.5 w-3.5" />
+                    )}
+                    Unlock {p.permitNo} contacts · 3 credits
                   </Button>
                 ))}
               </div>

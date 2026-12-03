@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { DepoiiMark } from "@/components/depoii-logo";
 import { GoogleOneTap } from "@/components/google-one-tap";
+import { refreshMe } from "@/hooks/use-me";
 
 function safeNext(value: string | null) {
   if (!value || !value.startsWith("/") || value.startsWith("//")) return "/";
@@ -199,13 +200,14 @@ function LoginForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email }),
       });
-      const data = (await res.json().catch(() => ({}))) as { error?: string; step?: string; bypassed?: boolean };
+      const data = (await res.json().catch(() => ({}))) as { error?: string; step?: string; next?: string; bypassed?: boolean };
       if (!res.ok) {
         setError(data.error || "Could not sign in.");
         return;
       }
       if (data.bypassed || data.step !== "otp") {
-        router.replace(safeNext(searchParams.get("next")));
+        await refreshMe().catch(() => null);
+        router.replace(data.next || safeNext(searchParams.get("next")));
         router.refresh();
         return;
       }
@@ -236,6 +238,7 @@ function LoginForm() {
         setError(data.error || "Could not sign in.");
         return;
       }
+      await refreshMe().catch(() => null);
       if (data.step === "onboarding" || data.next === "/onboarding") {
         router.replace("/onboarding");
         router.refresh();

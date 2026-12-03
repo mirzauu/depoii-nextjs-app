@@ -106,4 +106,25 @@ describe("Proxy (Middleware) Route Protection", () => {
 
     expect(res.status).toBe(200);
   });
+
+  it("allows unauthenticated access to shared property pages and public share APIs", async () => {
+    vi.spyOn(auth, "readSessionToken").mockResolvedValue(null);
+
+    const pageReq = new NextRequest("http://localhost:3000/share/property/tok_123");
+    const pageRes = await proxy(pageReq);
+    expect(pageRes.status).toBe(200);
+    expect(pageRes.headers.get("location")).toBeNull();
+
+    const apiReq = new NextRequest("http://localhost:3000/api/public/property-share/tok_123");
+    const apiRes = await proxy(apiReq);
+    expect(apiRes.status).toBe(200);
+  });
+
+  it("blocks unauthenticated access to admin property share APIs", async () => {
+    vi.spyOn(auth, "readSessionToken").mockResolvedValue(null);
+
+    const req = new NextRequest("http://localhost:3000/api/admin/property-shares");
+    const res = await proxy(req);
+    expect(res.status).toBe(401);
+  });
 });

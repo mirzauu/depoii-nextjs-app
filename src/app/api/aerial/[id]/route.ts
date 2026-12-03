@@ -1,7 +1,9 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import path from "node:path";
+import sharp from "sharp";
 import { queryOne } from "@/lib/pg";
 import zipcodes from "zipcodes";
+import { getR2Object, isR2Configured, putR2Object } from "@/lib/r2";
 
 export const dynamic = "force-dynamic";
 
@@ -116,7 +118,39 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
 
   const candidates = Array.from(new Set([id, stripped, prefixedDcad, prefixedTad, prefixedPluto])).filter(Boolean);
 
-  // 1. Try reading pre-rendered local file if on disk
+  // 1. Try reading pre-rendered file from R2 (.webp first) or local disk
+  if (isR2Configured()) {
+    const r2WebpKeys = candidates.flatMap((cand) => [
+      `thumbnails/thumb_${cand}.webp`,
+      `thumbnails/${cand}.webp`,
+    ]);
+    const r2WebpHits = await Promise.all(r2WebpKeys.map((k) => getR2Object(k)));
+    const webpHit = r2WebpHits.find(Boolean);
+    if (webpHit) {
+      return new Response(new Uint8Array(webpHit.body), {
+        headers: {
+          "Content-Type": webpHit.contentType || "image/webp",
+          "Cache-Control": "public, max-age=604800, stale-while-revalidate=86400",
+        },
+      });
+    }
+    const r2LegacyKeys = candidates.flatMap((cand) => [
+      `thumbnails/thumb_${cand}.png`,
+      `thumbnails/thumb_${cand}.jpg`,
+      `thumbnails/${cand}.png`,
+    ]);
+    const r2Hits = await Promise.all(r2LegacyKeys.map((k) => getR2Object(k)));
+    const hit = r2Hits.find(Boolean);
+    if (hit) {
+      return new Response(new Uint8Array(hit.body), {
+        headers: {
+          "Content-Type": hit.contentType || "image/png",
+          "Cache-Control": "public, max-age=604800, stale-while-revalidate=86400",
+        },
+      });
+    }
+  }
+
   for (const cand of candidates) {
     for (const prefix of ["thumb_", ""]) {
       for (const ext of [".png", ".jpg", ".jpeg", ".webp"]) {
@@ -309,10 +343,18 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   try {
     const satellite = await fetchEsriSatellite(lat, lng);
     if (satellite) {
-      // Opportunistically cache to local thumbnails folder
+      const satBuf = Buffer.from(satellite.buffer);
+      // Opportunistically cache to R2 (as WebP) and local thumbnails folder
+      if (isR2Configured()) {
+        sharp(satBuf)
+          .webp({ nearLossless: true, quality: 92, effort: 4 })
+          .toBuffer()
+          .then((webpBuf) => putR2Object(`thumbnails/thumb_${id}.webp`, webpBuf, "image/webp"))
+          .catch(() => {});
+      }
       try {
         await mkdir(DIR, { recursive: true });
-        await writeFile(path.join(DIR, `thumb_${id}.png`), Buffer.from(satellite.buffer));
+        await writeFile(path.join(DIR, `thumb_${id}.png`), satBuf);
       } catch {
         // Silently skip if disk caching is restricted or read-only
       }

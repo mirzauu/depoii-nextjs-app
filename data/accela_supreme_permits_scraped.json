@@ -1,0 +1,102 @@
+[
+  {
+    "permit_no": "COM-ROOF-26-000319",
+    "date": "10/27/2026",
+    "type": "Commercial Roofing Permit",
+    "address": "2777 N STEMMONS FWY, 1000, Dallas TX 75207",
+    "scope": "Remove all existing gravel ballast and dispose of properly.  Remove existing EPDM roof system down to the concrete deck and dispose properly. Install two layers of 2.2\" polyisocyanurate insulation.  Install a new 60mil reinforced PVC membrane.",
+    "status": "11/02/2028",
+    "contractor": "Supreme Roofing",
+    "source": "DallasNow Accela"
+  },
+  {
+    "permit_no": "COM-ROOF-26-000278",
+    "date": "09/11/2026",
+    "type": "Commercial Roofing Permit",
+    "address": "3020 W WHEATLAND RD, Dallas TX 75237",
+    "scope": "Remove existing roof system and install a new 60mil TPO roof membrane and Standing Seam.",
+    "status": "09/20/2028",
+    "contractor": "Supreme Roofing",
+    "source": "DallasNow Accela"
+  },
+  {
+    "permit_no": "COM-ROOF-26-000223",
+    "date": "08/25/2026",
+    "type": "Commercial Roofing Permit",
+    "address": "2949 N STEMMONS FWY, Dallas TX 75247",
+    "scope": "Tear off existing roof membrane and install a 60mil TPO membrane system",
+    "status": "10/21/2028",
+    "contractor": "Supreme Roofing",
+    "source": "DallasNow Accela"
+  },
+  {
+    "permit_no": "COM-ROOF-26-000117",
+    "date": "05/08/2026",
+    "type": "Commercial Roofing Permit",
+    "address": "1901 MAIN ST, Dallas TX 75201",
+    "scope": "Remove existing roof membrane and replace with a new 60mil TPO roof membrane",
+    "status": "05/19/2028",
+    "contractor": "Supreme Roofing",
+    "source": "DallasNow Accela"
+  },
+  {
+    "permit_no": "RES-ROOF-26-000553",
+    "date": "04/16/2026",
+    "type": "Residential Roofing Permit",
+    "address": "17910 HILLCREST RD, Dallas TX 75252",
+    "scope": "Replacing shingles that fell off during a storm",
+    "status": "10/12/2026",
+    "contractor": "Supreme Roofing",
+    "source": "DallasNow Accela"
+  },
+  {
+    "permit_no": "COM-ROOF-25-000116",
+    "date": "08/27/2025",
+    "type": "Commercial Roofing Permit",
+    "address": "6201 HARRY HINES BLVD, Dallas TX 75235",
+    "scope": "Remove existing roof system and replace with a new mod bit roof system",
+    "status": "12/18/2027",
+    "contractor": "Supreme Roofing",
+    "source": "DallasNow Accela"
+  },
+  {
+    "permit_no": "2502181066_198516688-001",
+    "date": "02/18/2025",
+    "type": "Commercial Roofing Permit",
+    "address": "3400 W ILLINOIS AVE, Dallas TX, 3400",
+    "scope": "RE-ROOF",
+    "status": "09/13/2025",
+    "contractor": "Supreme Roofing",
+    "source": "DallasNow Accela"
+  },
+  {
+    "permit_no": "2408291194_192582838-002",
+    "date": "08/29/2024",
+    "type": "Commercial Roofing Permit",
+    "address": "3400 W ILLINOIS AVE, Dallas TX, 3400",
+    "scope": "Recover commercial roof",
+    "status": "",
+    "contractor": "Supreme Roofing",
+    "source": "DallasNow Accela"
+  },
+  {
+    "permit_no": "2408131097_192582838-001",
+    "date": "08/13/2024",
+    "type": "Commercial Alteration Addition Permit",
+    "address": "3400 W ILLINOIS AVE, Dallas TX, 3400",
+    "scope": "Recover commercial roof",
+    "status": "",
+    "contractor": "Supreme Roofing",
+    "source": "DallasNow Accela"
+  },
+  {
+    "permit_no": "2301181175_174823088-002",
+    "date": "01/18/2023",
+    "type": "Phase - Alteration Addition",
+    "address": "9000 POPPY DR, Dallas TX, 9000",
+    "scope": "Roof Recover",
+    "status": "04/30/2027",
+    "contractor": "Supreme Roofing",
+    "source": "DallasNow Accela"
+  }
+]

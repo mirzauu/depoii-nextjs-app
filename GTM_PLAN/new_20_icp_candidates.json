@@ -1,0 +1,362 @@
+[
+  {
+    "company": "Lon Smith Roofing",
+    "city": "Dallas / Fort Worth",
+    "website": "http://www.lonsmith.com",
+    "icp_archetype": "Archetype A (Regional Commercial Heavyweight)",
+    "annual_revenue_est": "$40M - $80M+",
+    "target_jobs": "Large institutional, commercial flat roofs, multi-family, storm restoration",
+    "rcat_license": "Commercial & Residential Roofing License #03-0358",
+    "decision_makers": [
+      {
+        "name": "David Beadles",
+        "title": "Director of Operations & License Qualifier",
+        "email_format": "dbeadles@lonsmith.com / info@lonsmith.com"
+      },
+      {
+        "name": "Shawn Michael",
+        "title": "President",
+        "email_format": "smichael@lonsmith.com"
+      }
+    ],
+    "phone": "(817) 926-8400 / (214) 221-1400"
+  },
+  {
+    "company": "PROCO Roofing, LLC",
+    "city": "Grapevine",
+    "website": "http://www.procoroof.com",
+    "icp_archetype": "Archetype B (High-Growth Dual Commercial / Storm)",
+    "annual_revenue_est": "$15M - $35M",
+    "target_jobs": "Commercial low-slope, retail strip centers, industrial flex",
+    "rcat_license": "Commercial & Residential Roofing License #03-0497 & #03-0083",
+    "decision_makers": [
+      {
+        "name": "Robert Gotcher",
+        "title": "Co-Founder & Managing Partner",
+        "email_format": "rgotcher@procoroof.com / rob@procoroof.com"
+      },
+      {
+        "name": "Taylor Davis",
+        "title": "Chief Development Officer & Partner",
+        "email_format": "tdavis@procoroof.com / taylor@procoroof.com"
+      }
+    ],
+    "phone": "(833) 467-7626"
+  },
+  {
+    "company": "Ja-Mar Roofing & Sheet Metal",
+    "city": "Dallas / North Texas Region",
+    "website": "https://jamarroofing.com",
+    "icp_archetype": "Archetype A (Decades-Established Commercial & Architectural Metal)",
+    "annual_revenue_est": "$20M - $45M",
+    "target_jobs": "Commercial TPO, architectural standing seam metal, BUR replacements",
+    "rcat_license": "Commercial Roofing License (CRRL)",
+    "decision_makers": [
+      {
+        "name": "David L. Phillips",
+        "title": "President & CEO",
+        "email_format": "dphillips@jamarroofing.com"
+      }
+    ],
+    "phone": "(512) 441-8437 / (800) 880-7663"
+  },
+  {
+    "company": "Paradigm Roof+Shield",
+    "city": "McKinney",
+    "website": "http://www.paradigmroofs.com",
+    "icp_archetype": "Archetype B (Commercial Flex / Low-Slope Storm Restoration)",
+    "annual_revenue_est": "$8M - $20M",
+    "target_jobs": "Collin County commercial centers, corporate flex, low-slope reroofs",
+    "rcat_license": "Commercial Roofing License (CRRL)",
+    "decision_makers": [
+      {
+        "name": "Greg Hiltz",
+        "title": "CEO & Co-Owner",
+        "email_format": "ghiltz@paradigmroofs.com / Service@paradigmroofs.com"
+      },
+      {
+        "name": "Tony Hall",
+        "title": "Founder & Partner",
+        "email_format": "thall@paradigmroofs.com"
+      }
+    ],
+    "phone": "(972) 542-7774"
+  },
+  {
+    "company": "Pitts Roofing Company, Inc.",
+    "city": "Fort Worth",
+    "website": "http://www.pittsroofing.com",
+    "icp_archetype": "Archetype A (Decades-Established Tarrant Commercial Contractor)",
+    "annual_revenue_est": "$10M - $25M",
+    "target_jobs": "Industrial warehouses, commercial flat roofs, institutional assets",
+    "rcat_license": "Commercial Roofing License (CRRL)",
+    "decision_makers": [
+      {
+        "name": "Dan C. Pitts Jr.",
+        "title": "President",
+        "email_format": "dpitts@pittsroofing.com / sales@pittsroofing.com"
+      }
+    ],
+    "phone": "(817) 834-1922"
+  },
+  {
+    "company": "Tice Enterprises, LTD",
+    "city": "Dallas",
+    "website": "http://www.ticeenterprises.net",
+    "icp_archetype": "Archetype A (Dallas Commercial General Contracting & Roofing)",
+    "annual_revenue_est": "$10M - $25M",
+    "target_jobs": "Dallas commercial office, retail centers, low-slope flat roofs",
+    "rcat_license": "Commercial & Residential Roofing License #03-0238",
+    "decision_makers": [
+      {
+        "name": "Carolyn Blankenship Coleman",
+        "title": "President & Founder",
+        "email_format": "carolyn@ticeenterprises.net"
+      }
+    ],
+    "phone": "(214) 630-9400"
+  },
+  {
+    "company": "Scott Exteriors",
+    "city": "Dallas",
+    "website": "http://www.scottexteriors.com",
+    "icp_archetype": "Archetype A (30-Year Established Commercial / NTRCA Past-President)",
+    "annual_revenue_est": "$8M - $18M",
+    "target_jobs": "Dallas/Fort Worth commercial low-slope, retail and institutional",
+    "rcat_license": "Commercial Roofing License (CRRL)",
+    "decision_makers": [
+      {
+        "name": "Kirk Scott",
+        "title": "Founder & President (NTRCA Past President)",
+        "email_format": "kscott@scottexteriors.com / kirk@scottexteriors.com"
+      }
+    ],
+    "phone": "(214) 503-7663"
+  },
+  {
+    "company": "Reclaim Construction, LLC",
+    "city": "Carrollton",
+    "website": "http://reclaimconstruct.com",
+    "icp_archetype": "Archetype B (Commercial Industrial / Large-Loss)",
+    "annual_revenue_est": "$12M - $30M",
+    "target_jobs": "Commercial industrial roofs, corporate reroofs, storm recovery",
+    "rcat_license": "Commercial Roofing License #02-0456",
+    "decision_makers": [
+      {
+        "name": "Jason Hyland",
+        "title": "President & Owner",
+        "email_format": "jason@reclaimconstruct.com"
+      }
+    ],
+    "phone": "(214) 501-0631"
+  },
+  {
+    "company": "Renown Roofing and Construction",
+    "city": "Flower Mound",
+    "website": "http://www.renownconstruction.com",
+    "icp_archetype": "Archetype B (Commercial Retail / Office Flat Roofs)",
+    "annual_revenue_est": "$8M - $22M",
+    "target_jobs": "Commercial retail, corporate campuses, low-slope TPO systems",
+    "rcat_license": "Commercial & Residential Roofing License #03-0199",
+    "decision_makers": [
+      {
+        "name": "Adam Buttorff",
+        "title": "Founder & President",
+        "email_format": "adam@renownconstruction.com / office@renownconstruction.com"
+      }
+    ],
+    "phone": "(972) 355-6677"
+  },
+  {
+    "company": "Pillar Roofing & Construction",
+    "city": "Richardson",
+    "website": "http://www.pillartx.com",
+    "icp_archetype": "Archetype C (Commercial Restoration & Lifecycle Reroofs)",
+    "annual_revenue_est": "$6M - $15M",
+    "target_jobs": "Telecom corridor commercial office, industrial flex, flat roofs",
+    "rcat_license": "Commercial Roofing License (CRRL)",
+    "decision_makers": [
+      {
+        "name": "Steven Monahan",
+        "title": "Founder & Owner",
+        "email_format": "steve@pillartx.com / smonahan@pillartx.com"
+      }
+    ],
+    "phone": "(214) 293-3904"
+  },
+  {
+    "company": "Atlas Restoration",
+    "city": "Rockwall",
+    "website": "http://www.restorewithatlas.com",
+    "icp_archetype": "Archetype B (East DFW Commercial / Large-Loss)",
+    "annual_revenue_est": "$6M - $16M",
+    "target_jobs": "Commercial flat roofs, storm recovery, large commercial structures",
+    "rcat_license": "Commercial Roofing License (CRRL)",
+    "decision_makers": [
+      {
+        "name": "Nick Forsell",
+        "title": "Founder & CEO",
+        "email_format": "nick@restorewithatlas.com / info@restorewithatlas.com"
+      }
+    ],
+    "phone": "(972) 771-4040"
+  },
+  {
+    "company": "Canek Construction LLC",
+    "city": "Arlington",
+    "website": "https://canekllc.com",
+    "icp_archetype": "Archetype B (Mid-Cities Commercial Low-Slope & Restoration)",
+    "annual_revenue_est": "$5M - $12M",
+    "target_jobs": "Commercial industrial, warehouses, modified bitumen and TPO",
+    "rcat_license": "Commercial Roofing License (CRRL)",
+    "decision_makers": [
+      {
+        "name": "Cristian Rodriguez",
+        "title": "Managing Partner & Owner",
+        "email_format": "cristian@canekllc.com"
+      }
+    ],
+    "phone": "(817) 793-2344"
+  },
+  {
+    "company": "Pickle Roofing Solutions, LLC",
+    "city": "Allen",
+    "website": "http://www.pickleroofing.com",
+    "icp_archetype": "Archetype B (Collin County Commercial & Industrial)",
+    "annual_revenue_est": "$7M - $18M",
+    "target_jobs": "Commercial low-slope, retail strip centers, industrial assets",
+    "rcat_license": "Commercial Roofing License (CRRL)",
+    "decision_makers": [
+      {
+        "name": "Randy L. Pickle",
+        "title": "Founder & President",
+        "email_format": "randy@pickleroofing.com"
+      }
+    ],
+    "phone": "(972) 954-7186"
+  },
+  {
+    "company": "Brettco Roofing II, LLC",
+    "city": "Fort Worth",
+    "website": "http://www.brettcoroofing.com",
+    "icp_archetype": "Archetype A (Established Fort Worth Commercial Contractor)",
+    "annual_revenue_est": "$6M - $15M",
+    "target_jobs": "Tarrant commercial flat roofs, industrial facilities, reroofs",
+    "rcat_license": "Commercial Roofing License (CRRL)",
+    "decision_makers": [
+      {
+        "name": "Holly Green",
+        "title": "President & Owner",
+        "email_format": "hgreen@brettcoroofing.com / Service@BrettcoRoofing.com"
+      }
+    ],
+    "phone": "(817) 534-1111"
+  },
+  {
+    "company": "Infinite Roofing GC LLC",
+    "city": "Plano",
+    "website": "https://www.infiniteroofing.com",
+    "icp_archetype": "Archetype B (Corporate Corridor Commercial / Large-Loss)",
+    "annual_revenue_est": "$10M - $25M",
+    "target_jobs": "Plano corporate parks, retail centers, flat-roof restorations",
+    "rcat_license": "Commercial Roofing License (CRRL)",
+    "decision_makers": [
+      {
+        "name": "Saif Mansour",
+        "title": "Chief Commercial Officer",
+        "email_format": "saif@infiniteroofing.com"
+      },
+      {
+        "name": "Jawad (Joe) Mansour",
+        "title": "Chief Sales Officer & Partner",
+        "email_format": "joe@infiniteroofing.com"
+      }
+    ],
+    "phone": "(469) 300-5400"
+  },
+  {
+    "company": "Silverado Roofing Group, LLC",
+    "city": "Frisco",
+    "website": "http://www.silverado-roof.com",
+    "icp_archetype": "Archetype B (Frisco Commercial / Storm Restoration)",
+    "annual_revenue_est": "$6M - $16M",
+    "target_jobs": "North DFW commercial retail, corporate flex, low-slope roofs",
+    "rcat_license": "Commercial Roofing License (CRRL)",
+    "decision_makers": [
+      {
+        "name": "Wendy Odell",
+        "title": "Founder & CEO",
+        "email_format": "wendy@silverado-roof.com / Silverado@Silverado-Roof.com"
+      }
+    ],
+    "phone": "(972) 895-7663"
+  },
+  {
+    "company": "Alexander and Sons Roofing",
+    "city": "Hurst",
+    "website": "https://www.alexanderandsonsroofing.com",
+    "icp_archetype": "Archetype B (Mid-Cities Commercial & Industrial)",
+    "annual_revenue_est": "$5M - $12M",
+    "target_jobs": "Commercial low-slope, warehouses, TPO and coating restoration",
+    "rcat_license": "Commercial Roofing License (CRRL)",
+    "decision_makers": [
+      {
+        "name": "Justin Alexander",
+        "title": "Owner & President",
+        "email_format": "justin@alexanderandsonsroofing.com / alexanderandsonsroofing@gmail.com"
+      }
+    ],
+    "phone": "(817) 455-4745"
+  },
+  {
+    "company": "Triangle DJ Contractors LLC (TDJ Contractors)",
+    "city": "Fort Worth",
+    "website": "https://tdjcontractors.com",
+    "icp_archetype": "Archetype A (Commercial General Contracting & Roofing)",
+    "annual_revenue_est": "$12M - $28M",
+    "target_jobs": "Commercial flat roofs, institutional assets, corporate facilities",
+    "rcat_license": "Commercial & Residential Roofing License #03-0687",
+    "decision_makers": [
+      {
+        "name": "Derek Steiner",
+        "title": "Chief Executive Officer",
+        "email_format": "dsteiner@tdjcontractors.com / derek@tdjcontractors.com"
+      }
+    ],
+    "phone": "(972) 291-1800"
+  },
+  {
+    "company": "D. Bassett Roofing & Renovation, LLC",
+    "city": "Arlington",
+    "website": "http://www.dbassettroofing.com",
+    "icp_archetype": "Archetype B (Commercial Low-Slope & Renovation)",
+    "annual_revenue_est": "$5M - $14M",
+    "target_jobs": "Commercial retail flex, industrial reroofing, flat roofs",
+    "rcat_license": "Commercial Roofing License (CRRL)",
+    "decision_makers": [
+      {
+        "name": "Don Bassett",
+        "title": "President & Owner",
+        "email_format": "don@dbassettroofing.com / info@dbassettroofing.com"
+      }
+    ],
+    "phone": "(817) 265-7444"
+  },
+  {
+    "company": "Best Contracting Services, LLC",
+    "city": "Frisco",
+    "website": "http://www.mybestcontracting.com",
+    "icp_archetype": "Archetype C (Commercial Flat Roofs & Fluid Coating)",
+    "annual_revenue_est": "$5M - $15M",
+    "target_jobs": "Commercial TPO, BUR, acrylic/silicone coating restoration",
+    "rcat_license": "Commercial Roofing License (CRRL)",
+    "decision_makers": [
+      {
+        "name": "Angel Alvarez",
+        "title": "Owner & Principal",
+        "email_format": "angel@mybestcontracting.com / info@mybestcontracting.com"
+      }
+    ],
+    "phone": "(469) 570-2488"
+  }
+]

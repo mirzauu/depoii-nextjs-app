@@ -120,8 +120,18 @@ export async function POST(req: Request) {
       const days = Math.max(1, Math.min(Number(trialDays) || 14, 90));
       const activeClaims = Math.max(1, Number(maxActiveClaims) || 3);
       const monthlyClaims = Math.max(activeClaims, Number(maxMonthlyClaims) || 10);
+      const { adminAssignPackageToOrg } = await import("@/lib/coins");
 
-      // Update org tier and limits for the trial period
+      // Assign free_trial package (resets trial coins cleanly) then apply any custom claim limits
+      await adminAssignPackageToOrg({
+        actorId: actor.id,
+        orgId,
+        packageId: "free_trial",
+        trialDays: days,
+        customMonthlyCoins: body.trialCoins !== undefined ? Number(body.trialCoins) : undefined,
+        reason: `Free trial granted for ${territoryId}`,
+      }).catch(() => {});
+
       await query(
         `UPDATE app.orgs
          SET subscription_tier = 'pro_territory',
@@ -174,14 +184,29 @@ export async function POST(req: Request) {
         [territoryId, orgId, tier]
       );
 
-      // Also ensure org tier is updated
-      await query(
-        `UPDATE app.orgs SET subscription_tier = $1,
-         max_active_claims = CASE WHEN max_active_claims = 0 THEN 10 ELSE max_active_claims END,
-         max_monthly_claims = CASE WHEN max_monthly_claims = 0 THEN 30 ELSE max_monthly_claims END
-         WHERE id = $2`,
-        [tier, orgId]
+      // Sync org package & tier if currently on shared_intelligence or free_trial
+      const existingOrg = await queryOne<{ package_id: string | null }>(
+        `SELECT package_id FROM app.orgs WHERE id = $1`,
+        [orgId]
       );
+      if (!existingOrg?.package_id || existingOrg.package_id === "shared_intelligence" || existingOrg.package_id === "free_trial") {
+        const { adminAssignPackageToOrg } = await import("@/lib/coins");
+        const targetPkg = tier === "exclusive_zone" ? "exclusive_zone" : "pro_territory";
+        await adminAssignPackageToOrg({
+          actorId: actor.id,
+          orgId,
+          packageId: targetPkg,
+          reason: `Territory subscription assigned (${territoryId})`,
+        }).catch(() => {});
+      } else {
+        await query(
+          `UPDATE app.orgs SET subscription_tier = $1,
+           max_active_claims = CASE WHEN max_active_claims = 0 THEN 10 ELSE max_active_claims END,
+           max_monthly_claims = CASE WHEN max_monthly_claims = 0 THEN 30 ELSE max_monthly_claims END
+           WHERE id = $2`,
+          [tier, orgId]
+        );
+      }
 
       await recordActivity({
         actorId: actor.id,

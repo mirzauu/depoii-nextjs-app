@@ -22,6 +22,7 @@ import {
   Hourglass,
 } from "lucide-react";
 import { RealLogo } from "@/components/real-logo";
+import { getScopeCost, hasUnlockedScope } from "@/components/coins/unlock-gate";
 import { ScorePill, TierBadge } from "@/components/badges";
 import { Badge } from "@/components/ui/badge";
 import { DepoiiLoader } from "@/components/depoii-logo";
@@ -301,10 +302,18 @@ export default function Home() {
               n={3}
               icon={UserRound}
               question="Who do we contact?"
-              answer={topLead ? (topLead.organizationName || topLead.owner || "Verified Decision Maker") : (b.owner || "Property Owner")}
+              answer={
+                topLead
+                  ? hasUnlockedScope(topLead._unlock, "owner_entity")
+                    ? topLead.organizationName || topLead.owner || "Verified Decision Maker"
+                    : `Owner Locked · ${getScopeCost(topLead._unlock, "owner_entity", 3)} credits`
+                  : b.owner || "Owner Locked in Dossier"
+              }
               detail={
                 topLead
-                  ? `Owner of record for ${topLead.address}. ${topLead.decisionMaker ? `${topLead.decisionMaker} (${topLead.decisionTitle || "Executive"})` : "Deed entity and decision-maker contact roll."}`
+                  ? hasUnlockedScope(topLead._unlock, "owner_entity")
+                    ? `Owner of record for ${topLead.address}. ${topLead.decisionMaker ? `${topLead.decisionMaker} (${topLead.decisionTitle || "Executive"})` : "Deed entity and decision-maker contact roll."}`
+                    : `Priority property at ${topLead.address}. Open dossier to unlock deed owner, entity hierarchy & decision-maker contacts.`
                   : "Direct property deed owner & verified entity contact."
               }
               href={topLead?.parcelId ? `/parcels/${encodeURIComponent(topLead.parcelId)}${topLead.stormId ? `?storm=${encodeURIComponent(topLead.stormId)}` : ""}` : "/pipeline"}
@@ -390,121 +399,6 @@ export default function Home() {
               value={num(filteredOpportunities.length)}
             />
           </div>
-
-          <section data-tour="released-records">
-            <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <h2 className="text-lg font-semibold flex items-center gap-2">
-                  Released records
-                  {selectedZip && (
-                    <Badge variant="outline" className="text-xs gap-1 font-normal text-[#DE7272] border-[#DE7272]/30 bg-[#DE7272]/10">
-                      Filtered: ZIP {selectedZip}
-                      <button type="button" onClick={() => setSelectedZip(null)} className="hover:text-foreground">
-                        <X className="size-3" />
-                      </button>
-                    </Badge>
-                  )}
-                </h2>
-                {topZips.length > 0 && (
-                  <div className="flex flex-wrap items-center gap-1.5 pt-1 text-xs text-muted-foreground">
-                    <span className="text-[11px] font-medium">Filter by target ZIP:</span>
-                    {topZips.slice(0, 4).map((z) => (
-                      <button
-                        key={z.zip}
-                        type="button"
-                        onClick={() => setSelectedZip(selectedZip === z.zip ? null : z.zip)}
-                        className={cn(
-                          "rounded px-2 py-0.5 text-[11px] font-semibold transition-colors border",
-                          selectedZip === z.zip
-                            ? "bg-[#DE7272] text-white border-[#DE7272]"
-                            : "bg-muted/50 text-foreground border-border hover:bg-muted"
-                        )}
-                      >
-                        {z.zip} ({z.count})
-                      </button>
-                    ))}
-                    {selectedZip && (
-                      <button
-                        type="button"
-                        onClick={() => setSelectedZip(null)}
-                        className="text-[11px] font-semibold text-[#DE7272] hover:underline ml-1"
-                      >
-                        Reset
-                      </button>
-                    )}
-                  </div>
-                )}
-              </div>
-              <Link href="/pipeline" className="text-sm text-muted-foreground hover:text-foreground hover:underline shrink-0">Open pipeline</Link>
-            </div>
-            {filteredOpportunities.length === 0 ? (
-              <div className="rounded-lg border border-dashed border-border p-8 text-center space-y-3">
-                <p className="text-sm text-muted-foreground">
-                  {b.noActiveTerritory
-                    ? `No territory zone subscribed in ${city}. Subscribe to a territory to unlock active leads.`
-                    : `No released leads currently available in your subscribed territory in ${city}.`}
-                </p>
-                {b.noActiveTerritory && (
-                  <Link
-                    href="/territory"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
-                  >
-                    Browse available zones <ArrowRight className="h-3 w-3" />
-                  </Link>
-                )}
-              </div>
-            ) : (
-              <ul className="divide-y divide-border rounded-lg border border-border">
-                {filteredOpportunities.map((o) => {
-                  const href = o.parcelId ? `/parcels/${encodeURIComponent(o.parcelId)}${o.stormId ? `?storm=${encodeURIComponent(o.stormId)}` : ""}` : "/pipeline";
-                  const added = o.parcelId ? saved.has(o.parcelId) : false;
-                  return (
-                    <li key={o.parcelId || o.address} className="flex flex-wrap items-center gap-3 px-3 py-3">
-                      <ScorePill score={o.score} />
-                      {o.logoUrl ? (
-                        <RealLogo url={o.logoUrl} alt={o.organizationName || o.owner} size={24} />
-                      ) : null}
-                      <span className="min-w-0 flex-1">
-                        <div className="flex items-center gap-2">
-                          <Link href={href} className="block truncate font-medium hover:underline">{o.address}, {o.city}</Link>
-                          {o.websiteUrl && (
-                            <a
-                              href={o.websiteUrl}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="text-[10px] text-muted-foreground hover:text-foreground hover:underline inline-flex items-center gap-0.5 shrink-0"
-                              title={o.websiteUrl}
-                            >
-                              <span>Website</span>
-                              <ExternalLink className="size-2.5 opacity-60" />
-                            </a>
-                          )}
-                        </div>
-                        <span className="block truncate text-xs text-muted-foreground">{o.organizationName || o.owner || "Owner not on record"} · {num(o.roofSqft)} sq ft roof · nearest SPC report {o.hail} in · {o.permitStatus || "permit search not logged"}</span>
-                      </span>
-                      <span className="hidden sm:block"><TierBadge tier={tierOf(o.tier)} hail={o.hail} /></span>
-                      <span className="flex gap-2">
-                        <Link href={href} className="inline-flex h-8 items-center rounded-md border border-border px-2.5 text-xs hover:bg-muted">Open dossier</Link>
-                        <button
-                          type="button"
-                          disabled={!o.parcelId || added}
-                          onClick={() => add(o)}
-                          className={cn(
-                            "inline-flex h-8 items-center rounded-md px-2.5 text-xs font-semibold transition-colors disabled:opacity-50",
-                            added
-                              ? "border border-[#B4E4D6]/30 bg-[#B4E4D6]/10 text-[#B4E4D6]"
-                              : "bg-white text-neutral-950 hover:bg-neutral-100"
-                          )}
-                        >
-                          {added ? "In pipeline" : "Add to pipeline"}
-                        </button>
-                      </span>
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
-          </section>
 
           {b.competitor ? (
             <p className="text-sm text-muted-foreground">

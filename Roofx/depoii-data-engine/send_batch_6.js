@@ -1,0 +1,57 @@
+async (page) => {
+    const batch = [{"company": "Monaco Roofing", "to": ["kenneth@monacoroofing.com"], "subject": "Monaco Roofing territory data \u2014 40+ unmasked commercial roofs", "body": "Kenneth,\n\nI cross-referenced DFW municipal permit feeds, appraisal rolls, and storm observation archives across your primary operating territory.\n\nFor Monaco Roofing, we have shortlisted 40+ commercial properties in your service corridor with roofs over 25 years old and zero recent replacement filings:\n\n\u2022 2100 N Garland Ave (Garland commercial sector, 75040): 112,000 sq ft flex industrial center | Built 1991 | 35-year-old roof with zero recorded reroof filings | Verified storm proximity.\n\u2022 3400 E Northwest Hwy (East Dallas, 75220): 96,000 sq ft commercial warehouse | Built 1986 | Zero whole-building reroof permits on record in 26 years.\n\u2022 1500 S Town East Blvd (Mesquite commercial corridor, 75150): 84,000 sq ft retail strip center | Built 1993 | Original flat roof membrane with zero municipal replacements.\n\nFull ownership contacts and aerial scans are locked publicly. We are activating free pilot seats where your team gets this entire corridor 100% unmasked.\n\nYou can walk the live interactive tour and claim your territory seat here:\nhttps://depoii.com\n\nClick \"Request Pilot\" on the site and submit your team's details. I will configure your unmasked feed for Monaco Roofing so your estimators pre-qualify commercial prospects instantly.\n\nBest,\nAli Mirza\nFounder, Depoii\nhttps://depoii.com"}, {"company": "Great Lakes Roofing and Coating", "to": ["edwin@greatlakesroofingandcoating.com"], "subject": "Great Lakes Roofing territory data \u2014 40+ unmasked commercial roofs", "body": "Edwin,\n\nI cross-referenced North Texas municipal building inspection feeds, appraisal rolls, and severe weather archives across your commercial coating and reroof territory.\n\nFor Great Lakes Roofing and Coating, we have mapped 40+ commercial low-slope facilities with membranes 20\u201330+ years old ripe for coating restoration or reroofing:\n\n\u2022 1400 N Interstate 35E (Carrollton Industrial, 75006): 148,000 sq ft distribution facility | Built 1992 | 34-year-old TPO/BUR assembly with zero reroof filings | Hail observation nearby.\n\u2022 2800 E Plano Pkwy (Plano tech corridor, 75074): 110,000 sq ft flex industrial center | Built 1996 | Zero total reroof permits on file in 30 years.\n\u2022 10500 Harry Hines Blvd (Northwest Dallas, 75220): 92,000 sq ft commercial warehouse | Built 1988 | Last permitted patch 2001; 25+ years on current assembly.\n\nDecision-maker records and aerial footprints are locked on our public view. We are providing free pilot seats where your commercial team gets this territory 100% unmasked.\n\nYou can inspect the platform and claim your territory seat here:\nhttps://depoii.com\n\nClick \"Request Pilot\" on the homepage and submit your service radius. I will activate the live feed for Great Lakes Roofing so your team focuses on viable commercial opportunities.\n\nBest,\nAli Mirza\nFounder, Depoii\nhttps://depoii.com"}, {"company": "Spokane Roofing", "to": ["jeff@spokaneroofing.com"], "subject": "Spokane Roofing territory data \u2014 40+ unmasked commercial roofs", "body": "Jeff,\n\nI cross-referenced commercial appraisal district records, municipal building permit portals, and NOAA storm report feeds across your regional commercial territory.\n\nFor Spokane Roofing, we have pre-screened 40+ commercial facilities in your operating corridor with aging flat roofs and verified storm exposure:\n\n\u2022 1400 W Walnut Hill Ln (Las Colinas / Irving, 75038): 128,000 sq ft corporate flex center | Built 1994 | Zero whole-building reroof permits on file in 32 years | Documented hail swath nearby.\n\u2022 3333 N MacArthur Blvd (Irving commercial sector, 75062): 95,000 sq ft commercial retail/flex | Built 1988 | Original membrane system with verified storm point.\n\u2022 1800 Valley View Ln (Farmers Branch corridor, 75234): 140,000 sq ft industrial center | Built 1991 | Last recorded patch 2002; zero total replacements in 24 years.\n\nOn the public map, full owner entity details and high-resolution aerial scans are locked. We are activating free pilot seats where your estimating team gets this entire commercial sector 100% unmasked.\n\nYou can inspect the platform and claim your territory seat here:\nhttps://depoii.com\n\nClick \"Request Pilot\" on the site and submit your team's work email and target ZIP codes. I will unlock your unmasked territory workspace so your team starts from sourced commercial opportunities without manual record-pulling.\n\nBest,\nAli Mirza\nFounder, Depoii\nhttps://depoii.com"}, {"company": "Brink Roofing", "to": ["kyle@brinkroofing.com"], "subject": "Brink Roofing territory data \u2014 40+ unmasked commercial roofs", "body": "Kyle,\n\nI cross-referenced municipal permit portals, county appraisal rolls, and storm observation archives across your commercial service footprint.\n\nFor Brink Roofing, we have isolated 40+ commercial retail, flex, and industrial assets featuring roofs 20\u201330+ years old:\n\n\u2022 8380 Warren Pkwy (Frisco commercial corridor, 75034): 86,400 sq ft flex/office asset | Built 1999 | Zero municipal roofing permits filed since construction (27-year assembly).\n\u2022 6800 Preston Rd (Plano commercial strip, 75024): 105,000 sq ft retail center | Built 1993 | Zero whole-center reroof permits on file in 31 years | Storm observation logged.\n\u2022 15303 Dallas Pkwy (North Tollway Corridor, 75001): 118,500 sq ft corporate office asset | Built 1996 | Last recorded patch 2004; zero whole-membrane replacements in 22 years.\n\nOwner entity details and aerial scans are masked on our public view. We are reserving free pilot seats where Brink Roofing's estimating team gets this North DFW sector 100% unmasked.\n\nYou can tour the platform and claim your territory seat here:\nhttps://depoii.com\n\nClick \"Request Pilot\" on the site and enter your team's details. I will turn on the live unmasked feed for Brink Roofing so your estimators pre-qualify commercial opportunities instantly.\n\nBest,\nAli Mirza\nFounder, Depoii\nhttps://depoii.com"}, {"company": "Chandlers Roofing", "to": ["brian@chandlersroofing.com"], "subject": "Chandlers Roofing territory data \u2014 40+ unmasked commercial roofs", "body": "Brian,\n\nI cross-referenced commercial appraisal district records, municipal building permit portals, and NOAA storm report feeds across your regional commercial service territory.\n\nFor Chandlers Roofing, we have cataloged 40+ commercial warehouse, retail, and office facilities with unreplaced flat roofs 20\u201330+ years old:\n\n\u2022 1200 William D Tate Ave (Grapevine commercial, 76051): 82,000 sq ft commercial retail center | Built 1995 | Zero whole-center reroof permits on file in 31 years | Documented storm point.\n\u2022 2100 W Northwest Hwy (Grapevine commercial sector, 76051): 105,000 sq ft commercial center | Built 1992 | 34-year-old low-slope system with zero recorded reroofs.\n\u2022 1500 Minters Chapel Rd (Grapevine industrial, 76051): 94,500 sq ft warehouse complex | Built 1989 | Zero total membrane replacements on municipal record.\n\nDecision-maker records and aerial footprints are locked on our public view. We are holding free pilot seats where your commercial estimating department gets this territory 100% unmasked.\n\nYou can explore the live workspace and claim your territory seat here:\nhttps://depoii.com\n\nClick \"Request Pilot\" on the homepage and submit your team's details. I will configure your unmasked feed for Chandlers Roofing so your estimators qualify commercial prospects with verified public records.\n\nBest,\nAli Mirza\nFounder, Depoii\nhttps://depoii.com"}, {"company": "Maverick Roofing", "to": ["bruce@maverickroofing.com"], "subject": "Maverick Roofing territory data \u2014 40+ unmasked commercial roofs", "body": "Bruce,\n\nI cross-referenced DFW municipal permit inspection feeds, appraisal rolls, and severe weather archives across your commercial territory.\n\nFor Maverick Roofing, we have pre-qualified 40+ commercial properties in your service corridor with unreplaced roofs over 20 years old and verified hail exposure:\n\n\u2022 2500 E Loop 820 (Fort Worth commercial, 76119): 118,000 sq ft industrial center | Built 1990 | 36-year-old assembly with zero municipal reroof permits on record | Storm swath nearby.\n\u2022 4500 E Lancaster Ave (Fort Worth commercial, 76103): 86,000 sq ft commercial flex/retail | Built 1985 | Zero total membrane replacements on file in 25+ years.\n\u2022 3100 Interstate 20 (South DFW corridor, 76140): 132,000 sq ft warehouse complex | Built 1994 | Last recorded minor repair 2003; 23 years on current roof.\n\nOn the public map, full owner entity details and high-resolution aerial scans are locked. We are activating free pilot seats where your estimating team gets this entire commercial corridor 100% unmasked.\n\nYou can inspect the platform and claim your territory seat here:\nhttps://depoii.com\n\nClick \"Request Pilot\" on the site and submit your team's work email and target ZIP codes. I will unlock your unmasked territory workspace so your team starts from sourced commercial opportunities without manual record-pulling.\n\nBest,\nAli Mirza\nFounder, Depoii\nhttps://depoii.com"}];
+    const results = [];
+
+    for (let i = 0; i < batch.length; i++) {
+        const item = batch[i];
+        console.log(`Sending Batch 6 (${i+1}/${batch.length}): ${item.company}`);
+
+        // 1. Click Compose button
+        await page.evaluate(() => {
+            const compose = document.querySelector('div[role="button"][gh="cm"]');
+            if (compose) compose.click();
+        });
+        await page.waitForTimeout(2000);
+
+        // 2. Click To area to focus
+        await page.evaluate(() => {
+            const toRow = document.querySelector('div[name="to"], td[aria-label="To"]');
+            if (toRow) toRow.click();
+        });
+        await page.waitForTimeout(500);
+
+        // 3. Type emails
+        for (const email of item.to) {
+            await page.keyboard.type(email, { delay: 30 });
+            await page.keyboard.press('Enter');
+            await page.waitForTimeout(400);
+        }
+
+        // 4. Fill Subject
+        const subjectField = page.locator('input[name="subjectbox"]').first();
+        await subjectField.fill(item.subject);
+        await page.waitForTimeout(400);
+
+        // 5. Fill Body via evaluate into innerText
+        await page.evaluate((text) => {
+            const bodyEl = document.querySelector('div[aria-label="Message Body"], div[role="textbox"]');
+            if (bodyEl) {
+                bodyEl.focus();
+                bodyEl.innerText = text;
+                bodyEl.dispatchEvent(new Event('input', { bubbles: true }));
+            }
+        }, item.body);
+        await page.waitForTimeout(800);
+
+        // 6. Click Send
+        await page.evaluate(() => {
+            const sendBtn = document.querySelector('div[role="button"][data-tooltip*="Send"], div[role="button"].T-I.J-J5-Ji.aoO.v7.T-I-atl.L3');
+            if (sendBtn) sendBtn.click();
+        });
+        await page.waitForTimeout(3500);
+
+        results.push({ batch: 6, item: i + 1, company: item.company, to: item.to, status: 'SENT' });
+        await page.waitForTimeout(2000);
+    }
+    return results;
+}

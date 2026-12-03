@@ -1,0 +1,1298 @@
+[
+  {
+    "id": 1,
+    "company": "Shepherd Roofing & Renovations",
+    "city": "Dallas",
+    "decision_maker": "David Espinoza CRRL",
+    "first_name": "David",
+    "to_email": "david@shepherdroofingrenovations.com",
+    "learned_profile": {
+      "buildingType": "warehouses and commercial offices",
+      "sizeRange": "7k to 22k",
+      "area": "Dallas and DFW",
+      "evidence": "Observed 1 commercial record(s) in A_PERMIT_DB"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi David,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Shepherd Roofing & Renovations's work, you go after warehouses and commercial offices around 7k to 22k sq ft in Dallas and DFW. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 2,
+    "company": "Priority Contracting and Roofing",
+    "city": "Dallas",
+    "decision_maker": "Will Miller (Owner/CEO), Carlos Rodriguez CRRL",
+    "first_name": "Will",
+    "to_email": "office@priorityroofs.com",
+    "learned_profile": {
+      "buildingType": "commercial offices",
+      "sizeRange": "20k to 100k",
+      "area": "Fort Worth and DFW",
+      "evidence": "Observed 1 commercial record(s) in A_PERMIT_DB"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Will,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Priority Contracting and Roofing's work, you go after commercial offices around 20k to 100k sq ft in Fort Worth and DFW. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 3,
+    "company": "Blue Hammer Roofing",
+    "city": "Dallas",
+    "decision_maker": "Nehal Kaiser (Owner), Jason Peach CRRL",
+    "first_name": "Nehal",
+    "to_email": "nehal@bluehammerroofing.com",
+    "learned_profile": {
+      "buildingType": "commercial flat and TPO buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Dallas and DFW",
+      "evidence": "Profiled from RCAT + website (TPO/Flat=True)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Nehal,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Blue Hammer Roofing's work, you go after commercial flat and TPO buildings around 20k to 100k sq ft in Dallas and DFW. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 4,
+    "company": "Stronghouse Solutions, LLC",
+    "city": "Addison",
+    "decision_maker": "Ethan Vandercook CRRL",
+    "first_name": "Ethan",
+    "to_email": "customercare@stronghousebrands.com",
+    "learned_profile": {
+      "buildingType": "commercial buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Addison and the DFW metroplex",
+      "evidence": "Profiled from RCAT + website (Commercial & Storm)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Ethan,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Stronghouse Solutions, LLC's work, you go after commercial buildings around 20k to 100k sq ft in Addison and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 5,
+    "company": "Pro Builders Roofing LLC",
+    "city": "Richardson",
+    "decision_maker": "Jose Cavazos CRRL",
+    "first_name": "Jose",
+    "to_email": "info@probuildersroofing.com",
+    "learned_profile": {
+      "buildingType": "commercial flat and TPO buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Richardson and the DFW metroplex",
+      "evidence": "Profiled from RCAT + website (TPO/Flat=True)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Jose,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Pro Builders Roofing LLC's work, you go after commercial flat and TPO buildings around 20k to 100k sq ft in Richardson and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 6,
+    "company": "Eagle Feathers Roofing",
+    "city": "Coppell",
+    "decision_maker": "Theodore Johnson CRRL",
+    "first_name": "Theodore",
+    "to_email": "mitch@eaglefeathers.pro",
+    "learned_profile": {
+      "buildingType": "commercial flat and TPO buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Coppell and the DFW metroplex",
+      "evidence": "Profiled from RCAT + website (TPO/Flat=True)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Theodore,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Eagle Feathers Roofing's work, you go after commercial flat and TPO buildings around 20k to 100k sq ft in Coppell and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 7,
+    "company": "Alpha Exteriors and Construction, LLC",
+    "city": "Coppell",
+    "decision_maker": "Jesse Romero RRL",
+    "first_name": "Jesse",
+    "to_email": "info@alphaeac.com",
+    "learned_profile": {
+      "buildingType": "commercial flat and TPO buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Coppell and the DFW metroplex",
+      "evidence": "Profiled from RCAT + website (TPO/Flat=True)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Jesse,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Alpha Exteriors and Construction, LLC's work, you go after commercial flat and TPO buildings around 20k to 100k sq ft in Coppell and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 8,
+    "company": "HomeOver General Contractors",
+    "city": "Carrollton",
+    "decision_maker": "Josh Nelson",
+    "first_name": "Josh",
+    "to_email": "info@homeovercontractors.com",
+    "learned_profile": {
+      "buildingType": "commercial buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Carrollton and the DFW metroplex",
+      "evidence": "Profiled from RCAT + website (Commercial & Storm)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Josh,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of HomeOver General Contractors's work, you go after commercial buildings around 20k to 100k sq ft in Carrollton and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 9,
+    "company": "Pineapple Roofing LLC",
+    "city": "Lewisville",
+    "decision_maker": "Sione Moeakiola CRRL",
+    "first_name": "Sione",
+    "to_email": "support@pineappleroofingllc.com",
+    "learned_profile": {
+      "buildingType": "commercial flat and TPO buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Lewisville and the DFW metroplex",
+      "evidence": "Profiled from RCAT + website (TPO/Flat=True)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Sione,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Pineapple Roofing LLC's work, you go after commercial flat and TPO buildings around 20k to 100k sq ft in Lewisville and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 10,
+    "company": "Birch Roofing Systems",
+    "city": "Plano",
+    "decision_maker": "Christopher Birch CRRL",
+    "first_name": "Christopher",
+    "to_email": "cbirch@birchroofingsystems.com",
+    "learned_profile": {
+      "buildingType": "commercial buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Plano and the DFW metroplex",
+      "evidence": "Profiled from RCAT + website (Commercial & Storm)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Christopher,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Birch Roofing Systems's work, you go after commercial buildings around 20k to 100k sq ft in Plano and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 11,
+    "company": "Absolute Roofing & Waterproofing",
+    "city": "Lewisville",
+    "decision_maker": "Dustin Guess CRRL",
+    "first_name": "Dustin",
+    "to_email": "dustin@absoluterooftx.net",
+    "learned_profile": {
+      "buildingType": "commercial buildings",
+      "sizeRange": "1k to 100k",
+      "area": "Lewisville and the DFW metroplex",
+      "evidence": "Observed 1 commercial record(s) in B_WEB_CASE_STUDY"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Dustin,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Absolute Roofing & Waterproofing's work, you go after commercial buildings around 1k to 100k sq ft in Lewisville and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 12,
+    "company": "Summit Solutions Roofing and Construction",
+    "city": "The Colony",
+    "decision_maker": "Jason Nemes CRRL",
+    "first_name": "Jason",
+    "to_email": "jason@roofsbysummit.com",
+    "learned_profile": {
+      "buildingType": "commercial buildings",
+      "sizeRange": "5k to 20k",
+      "area": "The Colony and the DFW metroplex",
+      "evidence": "Observed 1 commercial record(s) in A_PERMIT_DB"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Jason,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Summit Solutions Roofing and Construction's work, you go after commercial buildings around 5k to 20k sq ft in The Colony and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 13,
+    "company": "JL Contractors DFW",
+    "city": "Allen",
+    "decision_maker": "Catherine Leone CRRL",
+    "first_name": "Catherine",
+    "to_email": "cathy@jlcontractorsdfw.com",
+    "learned_profile": {
+      "buildingType": "commercial buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Allen and the DFW metroplex",
+      "evidence": "Profiled from RCAT + website (Commercial & Storm)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Catherine,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of JL Contractors DFW's work, you go after commercial buildings around 20k to 100k sq ft in Allen and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 14,
+    "company": "T Rock Roofing & Construction LLC",
+    "city": "Flower Mound",
+    "decision_maker": "Aaron Sadler CRRL",
+    "first_name": "Aaron",
+    "to_email": "office@trockgc.com",
+    "learned_profile": {
+      "buildingType": "warehouses and commercial offices",
+      "sizeRange": "4k to 21k",
+      "area": "Flower Mound and the DFW metroplex",
+      "evidence": "Observed 3 commercial record(s) in A_PERMIT_SOCRATA"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Aaron,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of T Rock Roofing & Construction LLC's work, you go after warehouses and commercial offices around 4k to 21k sq ft in Flower Mound and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 15,
+    "company": "D. Bassett Roofing & Renovation, LLC",
+    "city": "Arlington",
+    "decision_maker": "Don Bassett CRRL",
+    "first_name": "Don",
+    "to_email": "don@dbassettroofing.com",
+    "learned_profile": {
+      "buildingType": "commercial buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Arlington and the DFW metroplex",
+      "evidence": "Profiled from RCAT + website (Commercial & Storm)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Don,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of D. Bassett Roofing & Renovation, LLC's work, you go after commercial buildings around 20k to 100k sq ft in Arlington and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 16,
+    "company": "Glick Roofing Systems LLC",
+    "city": "Arlington",
+    "decision_maker": "Ephraim Glick CRL",
+    "first_name": "Ephraim",
+    "to_email": "ephraim@glickroofing.com",
+    "learned_profile": {
+      "buildingType": "institutional buildings",
+      "sizeRange": "12k to 32k",
+      "area": "Arlington and the DFW metroplex",
+      "evidence": "Observed 2 commercial record(s) in B_WEB_CASE_STUDY"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Ephraim,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Glick Roofing Systems LLC's work, you go after institutional buildings around 12k to 32k sq ft in Arlington and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 17,
+    "company": "Luxe Roofing Solutions",
+    "city": "Frisco",
+    "decision_maker": "Zachary Grandell CRRL",
+    "first_name": "Zachary",
+    "to_email": "zgrandell@sbcglobal.net",
+    "learned_profile": {
+      "buildingType": "commercial buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Frisco and the DFW metroplex",
+      "evidence": "Profiled from RCAT + website (Commercial & Storm)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Zachary,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Luxe Roofing Solutions's work, you go after commercial buildings around 20k to 100k sq ft in Frisco and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 18,
+    "company": "Roof Time General Contractors",
+    "city": "Waxahachie",
+    "decision_maker": "Scott Laza CRRL",
+    "first_name": "Scott",
+    "to_email": "scott@rooftimegc.com",
+    "learned_profile": {
+      "buildingType": "commercial flat and TPO buildings",
+      "sizeRange": "33k to 62k",
+      "area": "Waxahachie and the DFW metroplex",
+      "evidence": "Observed 1 commercial record(s) in A_PERMIT_DB"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Scott,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Roof Time General Contractors's work, you go after commercial flat and TPO buildings around 33k to 62k sq ft in Waxahachie and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 19,
+    "company": "HK ROOFING",
+    "city": "Mansfield",
+    "decision_maker": "Hau Kieu CRRL",
+    "first_name": "Hau",
+    "to_email": "henry.kieu@hkroofingconstruction.com",
+    "learned_profile": {
+      "buildingType": "commercial flat and TPO buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Mansfield and the DFW metroplex",
+      "evidence": "Profiled from RCAT + website (TPO/Flat=True)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Hau,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of HK ROOFING's work, you go after commercial flat and TPO buildings around 20k to 100k sq ft in Mansfield and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 20,
+    "company": "Quick Roofing, LLC",
+    "city": "Kennedale",
+    "decision_maker": "Ken George CRRL",
+    "first_name": "Ken",
+    "to_email": "ken@quickroofing.com",
+    "learned_profile": {
+      "buildingType": "commercial buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Kennedale and the DFW metroplex",
+      "evidence": "Profiled from RCAT + website (Commercial & Storm)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Ken,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Quick Roofing, LLC's work, you go after commercial buildings around 20k to 100k sq ft in Kennedale and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 21,
+    "company": "Becker Roofing and Exteriors, LLC",
+    "city": "North Richland Hills",
+    "decision_maker": "Sean Becker CRRL",
+    "first_name": "Sean",
+    "to_email": "sean@brexteriors.com",
+    "learned_profile": {
+      "buildingType": "commercial flat and TPO buildings",
+      "sizeRange": "20k to 100k",
+      "area": "North Richland Hills and the DFW metroplex",
+      "evidence": "Profiled from RCAT + website (TPO/Flat=True)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Sean,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Becker Roofing and Exteriors, LLC's work, you go after commercial flat and TPO buildings around 20k to 100k sq ft in North Richland Hills and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 22,
+    "company": "S&B Roofing Company",
+    "city": "Keller",
+    "decision_maker": "Mrs. Cheryl L Fletcher",
+    "first_name": "Cheryl",
+    "to_email": "admin@snbroofing.com",
+    "learned_profile": {
+      "buildingType": "commercial flat and TPO buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Keller and the DFW metroplex",
+      "evidence": "Profiled from RCAT + website (TPO/Flat=True)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Cheryl,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of S&B Roofing Company's work, you go after commercial flat and TPO buildings around 20k to 100k sq ft in Keller and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 23,
+    "company": "Anderson Roofing, Inc.",
+    "city": "Bartonville",
+    "decision_maker": "Mark Anderson (Owner & President), Tina Anderson",
+    "first_name": "Mark",
+    "to_email": "mark@andersonroofstexas.com",
+    "learned_profile": {
+      "buildingType": "commercial flat and TPO buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Bartonville and the DFW metroplex",
+      "evidence": "Profiled from RCAT + website (TPO/Flat=True)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Mark,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Anderson Roofing, Inc.'s work, you go after commercial flat and TPO buildings around 20k to 100k sq ft in Bartonville and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 24,
+    "company": "Top Source, LLC",
+    "city": "Fort Worth",
+    "decision_maker": "John Mitchell CRRL",
+    "first_name": "John",
+    "to_email": "john@topsourcetx.com",
+    "learned_profile": {
+      "buildingType": "commercial buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Fort Worth and the DFW metroplex",
+      "evidence": "Profiled from RCAT + website (Commercial & Storm)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi John,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Top Source, LLC's work, you go after commercial buildings around 20k to 100k sq ft in Fort Worth and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 25,
+    "company": "DFW Roofing Pro, LLC",
+    "city": "Dallas",
+    "decision_maker": "BLAKE LUBY",
+    "first_name": "Blake",
+    "to_email": "blake@dfwroofingpro.com",
+    "learned_profile": {
+      "buildingType": "commercial flat and TPO buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Dallas and DFW",
+      "evidence": "Profiled from RCAT + website (TPO/Flat=True)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Blake,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of DFW Roofing Pro, LLC's work, you go after commercial flat and TPO buildings around 20k to 100k sq ft in Dallas and DFW. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 26,
+    "company": "Lone Star Roofing & General Contractors, LLC",
+    "city": "Dallas",
+    "decision_maker": "Mario Martinez",
+    "first_name": "Mario",
+    "to_email": "mariom@lonestarroofinggc.com",
+    "learned_profile": {
+      "buildingType": "commercial buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Dallas and DFW",
+      "evidence": "Profiled from RCAT + website (Commercial & Storm)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Mario,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Lone Star Roofing & General Contractors, LLC's work, you go after commercial buildings around 20k to 100k sq ft in Dallas and DFW. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 27,
+    "company": "StazOn Roofing, Inc.",
+    "city": "Dallas",
+    "decision_maker": "Paul Graham (President), Tori Cathcart",
+    "first_name": "Paul",
+    "to_email": "paulg@stazonroof.com",
+    "learned_profile": {
+      "buildingType": "warehouses and multifamily and commercial buildings",
+      "sizeRange": "5k to 20k",
+      "area": "Dallas and DFW",
+      "evidence": "Observed 2 commercial record(s) in A_PERMIT_DB"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Paul,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of StazOn Roofing, Inc.'s work, you go after warehouses and multifamily and commercial buildings around 5k to 20k sq ft in Dallas and DFW. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 28,
+    "company": "Storm Warrior Roofing & Construction LLC",
+    "city": "Dallas",
+    "decision_maker": "Luis Del Rio",
+    "first_name": "Luis",
+    "to_email": "info@stormwarriorroofing.com",
+    "learned_profile": {
+      "buildingType": "commercial buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Dallas and DFW",
+      "evidence": "Profiled from RCAT + website (Commercial & Storm)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Luis,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Storm Warrior Roofing & Construction LLC's work, you go after commercial buildings around 20k to 100k sq ft in Dallas and DFW. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 29,
+    "company": "Phoenix Contracting Solutions",
+    "city": "Plano",
+    "decision_maker": "Tyler Thomson",
+    "first_name": "Tyler",
+    "to_email": "tyler@phoenixdfw.com",
+    "learned_profile": {
+      "buildingType": "commercial buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Plano and the DFW metroplex",
+      "evidence": "Profiled from RCAT + website (Commercial & Storm)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Tyler,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Phoenix Contracting Solutions's work, you go after commercial buildings around 20k to 100k sq ft in Plano and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 30,
+    "company": "Longhorn Commercial Roofing, LLC",
+    "city": "Irving",
+    "decision_maker": "Renee' Urso",
+    "first_name": "Renee",
+    "to_email": "info@longhorncr.com",
+    "learned_profile": {
+      "buildingType": "commercial flat and TPO buildings",
+      "sizeRange": "6k to 21k",
+      "area": "Irving and the DFW metroplex",
+      "evidence": "Observed 2 commercial record(s) in B_WEB_CASE_STUDY"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Renee,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Longhorn Commercial Roofing, LLC's work, you go after commercial flat and TPO buildings around 6k to 21k sq ft in Irving and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 31,
+    "company": "X Roofing & Solar",
+    "city": "Irving",
+    "decision_maker": "Nelly Benitez",
+    "first_name": "Nelly",
+    "to_email": "info@xroofingandsolar.com",
+    "learned_profile": {
+      "buildingType": "warehouses",
+      "sizeRange": "30k to 80k",
+      "area": "Irving and the DFW metroplex",
+      "evidence": "Observed 1 commercial record(s) in B_WEB_CASE_STUDY"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Nelly,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of X Roofing & Solar's work, you go after warehouses around 30k to 80k sq ft in Irving and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 32,
+    "company": "Hummer & Haul Services",
+    "city": "Garland",
+    "decision_maker": "Cesar Baez",
+    "first_name": "Cesar",
+    "to_email": "info@hhroofers.com",
+    "learned_profile": {
+      "buildingType": "commercial buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Garland and the DFW metroplex",
+      "evidence": "Profiled from RCAT + website (Commercial & Storm)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Cesar,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Hummer & Haul Services's work, you go after commercial buildings around 20k to 100k sq ft in Garland and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 33,
+    "company": "ER Roofing & General Contractors LLC",
+    "city": "",
+    "decision_maker": "Cesar Ramirez",
+    "first_name": "Cesar",
+    "to_email": "NO_PUBLIC_EMAIL",
+    "learned_profile": {
+      "buildingType": "commercial buildings",
+      "sizeRange": "20k to 100k",
+      "area": "the DFW metroplex",
+      "evidence": "Profiled from RCAT + website (Commercial & Storm)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Cesar,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of ER Roofing & General Contractors LLC's work, you go after commercial buildings around 20k to 100k sq ft in the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 34,
+    "company": "Hammertime General Contracting",
+    "city": "Addison",
+    "decision_maker": "John Bloom",
+    "first_name": "John",
+    "to_email": "hello@hammertime.co",
+    "learned_profile": {
+      "buildingType": "commercial buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Addison and the DFW metroplex",
+      "evidence": "Profiled from RCAT + website (Commercial & Storm)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi John,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Hammertime General Contracting's work, you go after commercial buildings around 20k to 100k sq ft in Addison and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 35,
+    "company": "Roof Rx, Inc",
+    "city": "Dallas",
+    "decision_maker": "Justin Baker",
+    "first_name": "Justin",
+    "to_email": "info@roofrxdfw.com",
+    "learned_profile": {
+      "buildingType": "commercial buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Dallas and DFW",
+      "evidence": "Profiled from RCAT + website (Commercial & Storm)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Justin,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Roof Rx, Inc's work, you go after commercial buildings around 20k to 100k sq ft in Dallas and DFW. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 36,
+    "company": "Mesquite Roofing & Construction",
+    "city": "Mesquite",
+    "decision_maker": "Gerald Woods",
+    "first_name": "Gerald",
+    "to_email": "mesquiteroofingandconstruction@gmail.com",
+    "learned_profile": {
+      "buildingType": "commercial buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Mesquite and the DFW metroplex",
+      "evidence": "Profiled from RCAT + website (Commercial & Storm)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Gerald,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Mesquite Roofing & Construction's work, you go after commercial buildings around 20k to 100k sq ft in Mesquite and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 37,
+    "company": "Sunrax Roofing & General Contractors LLC",
+    "city": "Mckinney",
+    "decision_maker": "Izhar Ahmad",
+    "first_name": "Izhar",
+    "to_email": "info@sunraxroofing.com",
+    "learned_profile": {
+      "buildingType": "commercial flat and TPO buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Mckinney and the DFW metroplex",
+      "evidence": "Profiled from RCAT + website (TPO/Flat=True)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Izhar,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Sunrax Roofing & General Contractors LLC's work, you go after commercial flat and TPO buildings around 20k to 100k sq ft in Mckinney and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 38,
+    "company": "Nelson Roofing Company",
+    "city": "Dallas",
+    "decision_maker": "Mark Nelson",
+    "first_name": "Mark",
+    "to_email": "nelsonroofingcompany@gmail.com",
+    "learned_profile": {
+      "buildingType": "commercial flat and TPO buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Dallas and DFW",
+      "evidence": "Profiled from RCAT + website (TPO/Flat=True)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Mark,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Nelson Roofing Company's work, you go after commercial flat and TPO buildings around 20k to 100k sq ft in Dallas and DFW. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 39,
+    "company": "JA Construction Services",
+    "city": "Dallas",
+    "decision_maker": "Susan Briggeman",
+    "first_name": "Susan",
+    "to_email": "NO_PUBLIC_EMAIL",
+    "learned_profile": {
+      "buildingType": "commercial buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Dallas and DFW",
+      "evidence": "Profiled from RCAT + website (Commercial & Storm)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Susan,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of JA Construction Services's work, you go after commercial buildings around 20k to 100k sq ft in Dallas and DFW. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 40,
+    "company": "Rushing Roofing & Contracting LLC",
+    "city": "Richardson",
+    "decision_maker": "Isaac Rushing",
+    "first_name": "Isaac",
+    "to_email": "rushingroofingllc@gmail.com",
+    "learned_profile": {
+      "buildingType": "commercial buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Richardson and the DFW metroplex",
+      "evidence": "Profiled from RCAT + website (Commercial & Storm)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Isaac,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Rushing Roofing & Contracting LLC's work, you go after commercial buildings around 20k to 100k sq ft in Richardson and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 41,
+    "company": "Blue Roofing, LLC",
+    "city": "Carrollton",
+    "decision_maker": "Andrew Holden",
+    "first_name": "Andrew",
+    "to_email": "andrew@roof.blue",
+    "learned_profile": {
+      "buildingType": "multifamily and commercial buildings",
+      "sizeRange": "5k to 20k",
+      "area": "Dallas and Carrollton",
+      "evidence": "Observed 2 commercial record(s) in B_WEB_CASE_STUDY"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Andrew,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Blue Roofing, LLC's work, you go after multifamily and commercial buildings around 5k to 20k sq ft in Dallas and Carrollton. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 42,
+    "company": "Precision Reconstruction Group, LLC",
+    "city": "Sunnyvale",
+    "decision_maker": "Terra Nix",
+    "first_name": "Terra",
+    "to_email": "info@precisionreconstructiongroup.com",
+    "learned_profile": {
+      "buildingType": "commercial offices and multifamily and commercial buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Sunnyvale and the DFW metroplex",
+      "evidence": "Observed 2 commercial record(s) in B_WEB_CASE_STUDY"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Terra,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Precision Reconstruction Group, LLC's work, you go after commercial offices and multifamily and commercial buildings around 20k to 100k sq ft in Sunnyvale and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 43,
+    "company": "CLC Roofing, Inc.",
+    "city": "Coppell",
+    "decision_maker": "Chad Cross",
+    "first_name": "Chad",
+    "to_email": "info@clcroofing.com",
+    "learned_profile": {
+      "buildingType": "commercial flat and TPO buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Coppell and the DFW metroplex",
+      "evidence": "Profiled from RCAT + website (TPO/Flat=True)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Chad,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of CLC Roofing, Inc.'s work, you go after commercial flat and TPO buildings around 20k to 100k sq ft in Coppell and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 44,
+    "company": "JayCo Roofing and Restoration, LLC",
+    "city": "Arlington",
+    "decision_maker": "Jay Akin",
+    "first_name": "Jay",
+    "to_email": "info@jaycoroofing.com",
+    "learned_profile": {
+      "buildingType": "commercial buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Arlington and the DFW metroplex",
+      "evidence": "Profiled from RCAT + website (Commercial & Storm)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Jay,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of JayCo Roofing and Restoration, LLC's work, you go after commercial buildings around 20k to 100k sq ft in Arlington and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 45,
+    "company": "Riddle Brothers Roofing and Construction",
+    "city": "Rowlett",
+    "decision_maker": "Zack Riddle",
+    "first_name": "Zack",
+    "to_email": "info@rbrc.net",
+    "learned_profile": {
+      "buildingType": "commercial buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Rowlett and the DFW metroplex",
+      "evidence": "Profiled from RCAT + website (Commercial & Storm)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Zack,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Riddle Brothers Roofing and Construction's work, you go after commercial buildings around 20k to 100k sq ft in Rowlett and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 46,
+    "company": "3 Kings Roofing LLC",
+    "city": "Plano",
+    "decision_maker": "Dustin Cates",
+    "first_name": "Dustin",
+    "to_email": "dustin@3kingsroofing.com",
+    "learned_profile": {
+      "buildingType": "commercial buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Plano and the DFW metroplex",
+      "evidence": "Profiled from RCAT + website (Commercial & Storm)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Dustin,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of 3 Kings Roofing LLC's work, you go after commercial buildings around 20k to 100k sq ft in Plano and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 47,
+    "company": "Authentic Roofing",
+    "city": "Plano",
+    "decision_maker": "Samuel Hernandez",
+    "first_name": "Samuel",
+    "to_email": "info@authenticroofing.net",
+    "learned_profile": {
+      "buildingType": "commercial buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Plano and the DFW metroplex",
+      "evidence": "Profiled from RCAT + website (Commercial & Storm)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Samuel,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Authentic Roofing's work, you go after commercial buildings around 20k to 100k sq ft in Plano and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 48,
+    "company": "Up To Date Roofing and Construction, LLC",
+    "city": "Sachse",
+    "decision_maker": "James Roidt",
+    "first_name": "James",
+    "to_email": "james@uptodateroofing.com",
+    "learned_profile": {
+      "buildingType": "commercial flat and TPO buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Sachse and the DFW metroplex",
+      "evidence": "Profiled from RCAT + website (TPO/Flat=True)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi James,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Up To Date Roofing and Construction, LLC's work, you go after commercial flat and TPO buildings around 20k to 100k sq ft in Sachse and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 49,
+    "company": "Redbird Roofing",
+    "city": "Plano",
+    "decision_maker": "Wes Schulte",
+    "first_name": "Wes",
+    "to_email": "sales@redbirdroofingtx.com",
+    "learned_profile": {
+      "buildingType": "commercial buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Plano and the DFW metroplex",
+      "evidence": "Profiled from RCAT + website (Commercial & Storm)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Wes,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Redbird Roofing's work, you go after commercial buildings around 20k to 100k sq ft in Plano and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 50,
+    "company": "Reign Roofing and Construction, LLC",
+    "city": "Plano",
+    "decision_maker": "Zev Bailey",
+    "first_name": "Zev",
+    "to_email": "company@reignroofing.net",
+    "learned_profile": {
+      "buildingType": "commercial flat and TPO buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Plano and the DFW metroplex",
+      "evidence": "Profiled from RCAT + website (TPO/Flat=True)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Zev,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Reign Roofing and Construction, LLC's work, you go after commercial flat and TPO buildings around 20k to 100k sq ft in Plano and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 51,
+    "company": "MyPro Construction and Roofing",
+    "city": "Arlington",
+    "decision_maker": "Josh Conatser",
+    "first_name": "Josh",
+    "to_email": "office@myproconstruction.com",
+    "learned_profile": {
+      "buildingType": "warehouses and commercial offices",
+      "sizeRange": "40k to 466k",
+      "area": "Dallas and Fort Worth",
+      "evidence": "Observed 2 commercial record(s) in A_PERMIT_DB"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Josh,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of MyPro Construction and Roofing's work, you go after warehouses and commercial offices around 40k to 466k sq ft in Dallas and Fort Worth. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 52,
+    "company": "REVIVE Contracting, LLC",
+    "city": "Plano",
+    "decision_maker": "Alexander Cordova",
+    "first_name": "Alexander",
+    "to_email": "info@revivingtoday.com",
+    "learned_profile": {
+      "buildingType": "commercial buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Plano and the DFW metroplex",
+      "evidence": "Profiled from RCAT + website (Commercial & Storm)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Alexander,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of REVIVE Contracting, LLC's work, you go after commercial buildings around 20k to 100k sq ft in Plano and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 53,
+    "company": "Sonova Construction",
+    "city": "Plano",
+    "decision_maker": "Andrew Rettke",
+    "first_name": "Andrew",
+    "to_email": "info@sonovaconstruction.com",
+    "learned_profile": {
+      "buildingType": "commercial buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Plano and the DFW metroplex",
+      "evidence": "Profiled from RCAT + website (Commercial & Storm)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Andrew,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Sonova Construction's work, you go after commercial buildings around 20k to 100k sq ft in Plano and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 54,
+    "company": "Lone Oak Roofing & Construction LLC",
+    "city": "Grapevine",
+    "decision_maker": "Dean Taylor",
+    "first_name": "Dean",
+    "to_email": "info@loneoakroofing.com",
+    "learned_profile": {
+      "buildingType": "commercial buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Grapevine and the DFW metroplex",
+      "evidence": "Profiled from RCAT + website (Commercial & Storm)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Dean,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Lone Oak Roofing & Construction LLC's work, you go after commercial buildings around 20k to 100k sq ft in Grapevine and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 55,
+    "company": "HTX Roofing and Exteriors",
+    "city": "Heath",
+    "decision_maker": "Christian Lyday",
+    "first_name": "Christian",
+    "to_email": "christian@roofwithhtx.com",
+    "learned_profile": {
+      "buildingType": "commercial buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Heath and the DFW metroplex",
+      "evidence": "Profiled from RCAT + website (Commercial & Storm)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Christian,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of HTX Roofing and Exteriors's work, you go after commercial buildings around 20k to 100k sq ft in Heath and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 56,
+    "company": "Divine Construct LLC",
+    "city": "Plano",
+    "decision_maker": "Garett Howell",
+    "first_name": "Garett",
+    "to_email": "info@divineconstruct.com",
+    "learned_profile": {
+      "buildingType": "warehouses",
+      "sizeRange": "5k to 20k",
+      "area": "Plano and the DFW metroplex",
+      "evidence": "Observed 2 commercial record(s) in A_PERMIT_DB"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Garett,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Divine Construct LLC's work, you go after warehouses around 5k to 20k sq ft in Plano and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 57,
+    "company": "Precision Roofing Group",
+    "city": "Heath",
+    "decision_maker": "Justin Ruggiano",
+    "first_name": "Justin",
+    "to_email": "info@theprecisionroofinggroup.com",
+    "learned_profile": {
+      "buildingType": "commercial flat and TPO buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Heath and the DFW metroplex",
+      "evidence": "Profiled from RCAT + website (TPO/Flat=True)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Justin,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Precision Roofing Group's work, you go after commercial flat and TPO buildings around 20k to 100k sq ft in Heath and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 58,
+    "company": "JP Rodriguez Construction Inc",
+    "city": "Wylie",
+    "decision_maker": "Juan Rodriguez",
+    "first_name": "Juan",
+    "to_email": "juanito@jprconstructioninc.com",
+    "learned_profile": {
+      "buildingType": "commercial buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Wylie and the DFW metroplex",
+      "evidence": "Observed 1 commercial record(s) in A_PERMIT_SOCRATA"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Juan,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of JP Rodriguez Construction Inc's work, you go after commercial buildings around 20k to 100k sq ft in Wylie and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 59,
+    "company": "Helsley Roofing Company",
+    "city": "Plano",
+    "decision_maker": "Alan Helsley",
+    "first_name": "Alan",
+    "to_email": "info@helsleyroofing.com",
+    "learned_profile": {
+      "buildingType": "multifamily and commercial buildings",
+      "sizeRange": "3k to 11k",
+      "area": "Plano and the DFW metroplex",
+      "evidence": "Observed 2 commercial record(s) in A_PERMIT_DB"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Alan,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Helsley Roofing Company's work, you go after multifamily and commercial buildings around 3k to 11k sq ft in Plano and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 60,
+    "company": "Greenco Construction Services",
+    "city": "Lewisville",
+    "decision_maker": "Matt Browning",
+    "first_name": "Matt",
+    "to_email": "contact@greencoservices.com",
+    "learned_profile": {
+      "buildingType": "commercial flat and TPO buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Lewisville and the DFW metroplex",
+      "evidence": "Profiled from RCAT + website (TPO/Flat=True)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Matt,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Greenco Construction Services's work, you go after commercial flat and TPO buildings around 20k to 100k sq ft in Lewisville and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 61,
+    "company": "NTC Roofing",
+    "city": "Rockwall",
+    "decision_maker": "David Prokop",
+    "first_name": "David",
+    "to_email": "david@ntxcroofing.com",
+    "learned_profile": {
+      "buildingType": "commercial buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Rockwall and the DFW metroplex",
+      "evidence": "Profiled from RCAT + website (Commercial & Storm)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi David,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of NTC Roofing's work, you go after commercial buildings around 20k to 100k sq ft in Rockwall and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 62,
+    "company": "Rainstone Roofing Company, LLC",
+    "city": "Dalworthington Gardens",
+    "decision_maker": "Gabriel Sutton",
+    "first_name": "Gabriel",
+    "to_email": "info@rainstoneroofing.com",
+    "learned_profile": {
+      "buildingType": "commercial buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Dalworthington Gardens and the DFW metroplex",
+      "evidence": "Profiled from RCAT + website (Commercial & Storm)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Gabriel,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Rainstone Roofing Company, LLC's work, you go after commercial buildings around 20k to 100k sq ft in Dalworthington Gardens and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 63,
+    "company": "Montesco General Contractors LLC",
+    "city": "Arlington",
+    "decision_maker": "Mirian Valenzuela",
+    "first_name": "Mirian",
+    "to_email": "admin@montescogc.com",
+    "learned_profile": {
+      "buildingType": "commercial flat and TPO buildings",
+      "sizeRange": "5k to 20k",
+      "area": "Arlington and the DFW metroplex",
+      "evidence": "Observed 1 commercial record(s) in A_PERMIT_DB"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Mirian,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Montesco General Contractors LLC's work, you go after commercial flat and TPO buildings around 5k to 20k sq ft in Arlington and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 64,
+    "company": "Optic Home Solutions",
+    "city": "The Colony",
+    "decision_maker": "Randall Ware",
+    "first_name": "Randall",
+    "to_email": "randall.opticsolutions@gmail.com",
+    "learned_profile": {
+      "buildingType": "commercial buildings",
+      "sizeRange": "20k to 100k",
+      "area": "The Colony and the DFW metroplex",
+      "evidence": "Profiled from RCAT + website (Commercial & Storm)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Randall,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Optic Home Solutions's work, you go after commercial buildings around 20k to 100k sq ft in The Colony and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 65,
+    "company": "Red White and Roofing",
+    "city": "Midlothian",
+    "decision_maker": "Jacob Rash",
+    "first_name": "Jacob",
+    "to_email": "sales@redwhiteandroofing.com",
+    "learned_profile": {
+      "buildingType": "commercial buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Midlothian and the DFW metroplex",
+      "evidence": "Profiled from RCAT + website (Commercial & Storm)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Jacob,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Red White and Roofing's work, you go after commercial buildings around 20k to 100k sq ft in Midlothian and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 66,
+    "company": "Texas Roofing & Construction Inc.",
+    "city": "Wylie",
+    "decision_maker": "Josh Taylor",
+    "first_name": "Josh",
+    "to_email": "sales@roofingnorthtexas.com",
+    "learned_profile": {
+      "buildingType": "commercial flat and TPO buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Collin County and DFW",
+      "evidence": "Observed 1 commercial record(s) in B_WEB_CASE_STUDY"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Josh,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Texas Roofing & Construction Inc.'s work, you go after commercial flat and TPO buildings around 20k to 100k sq ft in Collin County and DFW. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 67,
+    "company": "Presidio Roofing Company of Flower Mound",
+    "city": "Flower Mound",
+    "decision_maker": "Roberto \"Robbie\" R. Thomae Jr. (Co-Owner/CFO), Michael \"Mike\" R. Condren (Co-Owner), Nicholas \"Nick\" D. Van Slyke (Co-Owner), Tom Grems (DFW GM)",
+    "first_name": "Roberto",
+    "to_email": "NO_PUBLIC_EMAIL",
+    "learned_profile": {
+      "buildingType": "commercial flat and TPO buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Flower Mound and the DFW metroplex",
+      "evidence": "Observed 2 commercial record(s) in A_PERMIT_SQLITE"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Roberto,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Presidio Roofing Company of Flower Mound's work, you go after commercial flat and TPO buildings around 20k to 100k sq ft in Flower Mound and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 68,
+    "company": "Deluxe Roofing and Construction, LLC",
+    "city": "North Richland Hills",
+    "decision_maker": "Chad Hughes",
+    "first_name": "Chad",
+    "to_email": "chad@deluxeroofingdfw.com",
+    "learned_profile": {
+      "buildingType": "commercial buildings",
+      "sizeRange": "20k to 100k",
+      "area": "North Richland Hills and the DFW metroplex",
+      "evidence": "Profiled from RCAT + website (Commercial & Storm)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Chad,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Deluxe Roofing and Construction, LLC's work, you go after commercial buildings around 20k to 100k sq ft in North Richland Hills and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 69,
+    "company": "Gotcha Covered Contracting",
+    "city": "Richland Hills",
+    "decision_maker": "Chris Willis",
+    "first_name": "Chris",
+    "to_email": "NO_PUBLIC_EMAIL",
+    "learned_profile": {
+      "buildingType": "commercial flat and TPO buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Richland Hills and the DFW metroplex",
+      "evidence": "Profiled from RCAT + website (TPO/Flat=True)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Chris,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Gotcha Covered Contracting's work, you go after commercial flat and TPO buildings around 20k to 100k sq ft in Richland Hills and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 70,
+    "company": "Mike Huddleston Roofing Systems, LLC",
+    "city": "Mansfield",
+    "decision_maker": "Mike Huddleston (Owner), Elizabeth English (RCAT Rep)",
+    "first_name": "Mike",
+    "to_email": "ladder@mhhroofing.com",
+    "learned_profile": {
+      "buildingType": "commercial flat and TPO buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Mansfield and the DFW metroplex",
+      "evidence": "Profiled from RCAT + website (TPO/Flat=True)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Mike,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Mike Huddleston Roofing Systems, LLC's work, you go after commercial flat and TPO buildings around 20k to 100k sq ft in Mansfield and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 71,
+    "company": "High Performance Restoration, LLC",
+    "city": "Frisco",
+    "decision_maker": "Heidi Black",
+    "first_name": "Heidi",
+    "to_email": "info@hprtexas.com",
+    "learned_profile": {
+      "buildingType": "institutional buildings",
+      "sizeRange": "11k to 22k",
+      "area": "Plano and Frisco",
+      "evidence": "Observed 4 commercial record(s) in A_PERMIT_SQLITE"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Heidi,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of High Performance Restoration, LLC's work, you go after institutional buildings around 11k to 22k sq ft in Plano and Frisco. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 72,
+    "company": "Jimco Roofing",
+    "city": "Mansfield",
+    "decision_maker": "Jeff Hottenroth",
+    "first_name": "Jeff",
+    "to_email": "NO_PUBLIC_EMAIL",
+    "learned_profile": {
+      "buildingType": "commercial buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Mansfield and the DFW metroplex",
+      "evidence": "Profiled from RCAT + website (Commercial & Storm)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Jeff,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Jimco Roofing's work, you go after commercial buildings around 20k to 100k sq ft in Mansfield and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 73,
+    "company": "Status Roofing LLC",
+    "city": "Frisco",
+    "decision_maker": "Kyle Reed",
+    "first_name": "Kyle",
+    "to_email": "kyle@statusroofingllc.com",
+    "learned_profile": {
+      "buildingType": "commercial flat and TPO buildings",
+      "sizeRange": "5k to 20k",
+      "area": "Frisco and the DFW metroplex",
+      "evidence": "Observed 1 commercial record(s) in A_PERMIT_SQLITE"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Kyle,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Status Roofing LLC's work, you go after commercial flat and TPO buildings around 5k to 20k sq ft in Frisco and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 74,
+    "company": "Rowley Roofing & Construction, Inc.",
+    "city": "Frisco",
+    "decision_maker": "Mandi Rowley",
+    "first_name": "Mandi",
+    "to_email": "info@rowleyroofing.com",
+    "learned_profile": {
+      "buildingType": "commercial buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Frisco and the DFW metroplex",
+      "evidence": "Profiled from RCAT + website (Commercial & Storm)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Mandi,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Rowley Roofing & Construction, Inc.'s work, you go after commercial buildings around 20k to 100k sq ft in Frisco and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 75,
+    "company": "Radiant Roofing",
+    "city": "Frisco",
+    "decision_maker": "Shane Boscamp",
+    "first_name": "Shane",
+    "to_email": "NO_PUBLIC_EMAIL",
+    "learned_profile": {
+      "buildingType": "commercial flat and TPO buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Frisco and the DFW metroplex",
+      "evidence": "Profiled from RCAT + website (TPO/Flat=True)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Shane,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Radiant Roofing's work, you go after commercial flat and TPO buildings around 20k to 100k sq ft in Frisco and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 76,
+    "company": "Dorsey's Unlimited Construction",
+    "city": "Kennedale",
+    "decision_maker": "Brian Dorsey",
+    "first_name": "Brian",
+    "to_email": "info@dorseysales.com",
+    "learned_profile": {
+      "buildingType": "commercial flat and TPO buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Kennedale and the DFW metroplex",
+      "evidence": "Profiled from RCAT + website (TPO/Flat=True)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Brian,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Dorsey's Unlimited Construction's work, you go after commercial flat and TPO buildings around 20k to 100k sq ft in Kennedale and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 77,
+    "company": "41:10 Construction Group, LLC",
+    "city": "Keller",
+    "decision_maker": "Ross Graham",
+    "first_name": "Ross",
+    "to_email": "info@4110construction.com",
+    "learned_profile": {
+      "buildingType": "commercial buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Keller and the DFW metroplex",
+      "evidence": "Profiled from RCAT + website (Commercial & Storm)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Ross,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of 41:10 Construction Group, LLC's work, you go after commercial buildings around 20k to 100k sq ft in Keller and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 78,
+    "company": "Waters Custom Roofing Inc",
+    "city": "Fort Worth",
+    "decision_maker": "Donnie Waters",
+    "first_name": "Donnie",
+    "to_email": "donniewaters@att.net",
+    "learned_profile": {
+      "buildingType": "commercial flat and TPO buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Fort Worth and the DFW metroplex",
+      "evidence": "Profiled from RCAT + website (TPO/Flat=True)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Donnie,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Waters Custom Roofing Inc's work, you go after commercial flat and TPO buildings around 20k to 100k sq ft in Fort Worth and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 79,
+    "company": "Kennedy Restoration and Roofing, LLC",
+    "city": "Fort Worth",
+    "decision_maker": "Kevin Hughes",
+    "first_name": "Kevin",
+    "to_email": "customerservice@kennedyroofs.com",
+    "learned_profile": {
+      "buildingType": "commercial offices",
+      "sizeRange": "113k to 221k",
+      "area": "Fort Worth and the DFW metroplex",
+      "evidence": "Observed 1 commercial record(s) in A_PERMIT_DB"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Kevin,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Kennedy Restoration and Roofing, LLC's work, you go after commercial offices around 113k to 221k sq ft in Fort Worth and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 80,
+    "company": "Bauer Roofing and Construction",
+    "city": "Corinth",
+    "decision_maker": "Travis Brann",
+    "first_name": "Travis",
+    "to_email": "roofing@bauercontracting.com",
+    "learned_profile": {
+      "buildingType": "commercial buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Corinth and the DFW metroplex",
+      "evidence": "Profiled from RCAT + website (Commercial & Storm)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Travis,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of Bauer Roofing and Construction's work, you go after commercial buildings around 20k to 100k sq ft in Corinth and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  },
+  {
+    "id": 81,
+    "company": "RoofDog LLC",
+    "city": "Argyle",
+    "decision_maker": "Bobby Jones",
+    "first_name": "Bobby",
+    "to_email": "woof@roofdog.com",
+    "learned_profile": {
+      "buildingType": "commercial buildings",
+      "sizeRange": "20k to 100k",
+      "area": "Argyle and the DFW metroplex",
+      "evidence": "Profiled from RCAT + website (Commercial & Storm)"
+    },
+    "subject": "4400 Alpha Rd: 116k sq ft commercial warehouse",
+    "body": "Hi Bobby,\n\nI'm Alimirsa, founder of Depoii. We help Dallas roofing companies find commercial buildings that need roof work, so you hear about them early.\n\nFrom what I've seen of RoofDog LLC's work, you go after commercial buildings around 20k to 100k sq ft in Argyle and the DFW metroplex. Based on that, we have 4400 Alpha Rd, a 116k sq ft commercial warehouse in North Dallas (Farmers Branch) that looks ready for a new roof.\n\nCan I send it over? (If you're targeting a different roof size or system right now, a rough idea is enough and I'll find one that fits.)\n\nAlimirsa\nFounder, Depoii\nReply \"stop\" and I won't write again."
+  }
+]

@@ -1,5 +1,12 @@
 import { query, queryOne } from "@/lib/pg";
 import { recordActivity } from "@/lib/activity";
+import {
+  InsufficientCoinsError,
+  recordOrgUnlock,
+  refundReservation,
+  reserveCoins,
+  type CoinWallet,
+} from "@/lib/coins";
 import { findTerritoryForParcel, getOrgTier, hasActiveSubscription } from "@/lib/territories";
 
 /**
@@ -66,8 +73,14 @@ export interface ClaimActivity {
 }
 
 export type ClaimResult =
-  | { ok: true; claim: Claim }
-  | { ok: false; error: string; code: "NO_SUBSCRIPTION" | "ALREADY_CLAIMED" | "MAX_ACTIVE" | "MAX_MONTHLY" | "NOT_FOUND" | "WRONG_TIER" | "UNKNOWN" };
+  | { ok: true; claim: Claim; coinsSpent: number; wallet: CoinWallet }
+  | {
+      ok: false;
+      error: string;
+      code: "NO_SUBSCRIPTION" | "ALREADY_CLAIMED" | "MAX_ACTIVE" | "MAX_MONTHLY" | "NOT_FOUND" | "WRONG_TIER" | "INSUFFICIENT_COINS" | "UNKNOWN";
+      requiredCoins?: number;
+      availableCoins?: number;
+    };
 
 // ─── Row types ────────────────────────────────────────────────
 
@@ -101,7 +114,7 @@ function mapClaim(r: ClaimRow): Claim {
 
 // ─── Claim operations ─────────────────────────────────────────
 
-/** Claim a property. Enforces all business rules. */
+/** Claim a property. Enforces territory tier, claim caps, and coin deduction. */
 export async function claimProperty(
   orgId: string,
   parcelId: string,
@@ -109,13 +122,13 @@ export async function claimProperty(
   isSuperadmin = false,
 ): Promise<ClaimResult> {
   // 1. Check org tier
-  let orgTier = await getOrgTier(orgId);
+  const orgTier = await getOrgTier(orgId);
   if (!orgTier) return { ok: false, error: "Organization not found.", code: "NOT_FOUND" };
-  if (orgTier.tier === "shared_intelligence" || orgTier.maxActiveClaims === 0) {
-    orgTier = {
-      tier: "pro_territory",
-      maxActiveClaims: 15,
-      maxMonthlyClaims: 50,
+  if (!isSuperadmin && (orgTier.tier === "shared_intelligence" || orgTier.maxActiveClaims <= 0)) {
+    return {
+      ok: false,
+      error: "Your current package does not include Exclusive Claim-Locks. Upgrade to Pro Territory or Exclusive Zone.",
+      code: "WRONG_TIER",
     };
   }
 
@@ -157,36 +170,64 @@ export async function claimProperty(
   }
 
   // 5. Check active claims count
-  const activeCount = await queryOne<{ cnt: string }>(
-    `SELECT COUNT(*)::text AS cnt FROM app.property_claims WHERE claimed_by_org_id = $1 AND status = 'active'`,
-    [orgId],
-  );
-  if (parseInt(activeCount?.cnt || "0") >= orgTier.maxActiveClaims) {
-    return {
-      ok: false,
-      error: `You have reached your maximum of ${orgTier.maxActiveClaims} active claims. Release or work an existing claim first.`,
-      code: "MAX_ACTIVE",
-    };
+  if (!isSuperadmin) {
+    const activeCount = await queryOne<{ cnt: string }>(
+      `SELECT COUNT(*)::text AS cnt FROM app.property_claims WHERE claimed_by_org_id = $1 AND status = 'active'`,
+      [orgId],
+    );
+    if (parseInt(activeCount?.cnt || "0") >= orgTier.maxActiveClaims) {
+      return {
+        ok: false,
+        error: `You have reached your maximum of ${orgTier.maxActiveClaims} active claims. Release or work an existing claim first.`,
+        code: "MAX_ACTIVE",
+      };
+    }
+
+    // 6. Check monthly claims count
+    const currentMonth = new Date().toISOString().slice(0, 7);
+    const monthlyCount = await queryOne<{ claims_used: number }>(
+      `SELECT claims_used FROM app.claim_counters WHERE org_id = $1 AND month = $2`,
+      [orgId, currentMonth],
+    );
+    if ((monthlyCount?.claims_used || 0) >= orgTier.maxMonthlyClaims) {
+      return {
+        ok: false,
+        error: `You have used all ${orgTier.maxMonthlyClaims} claims for this month. Claims reset on the 1st.`,
+        code: "MAX_MONTHLY",
+      };
+    }
   }
 
-  // 6. Check monthly claims count
-  const currentMonth = new Date().toISOString().slice(0, 7); // '2026-10'
-  const monthlyCount = await queryOne<{ claims_used: number }>(
-    `SELECT claims_used FROM app.claim_counters WHERE org_id = $1 AND month = $2`,
-    [orgId, currentMonth],
-  );
-  if ((monthlyCount?.claims_used || 0) >= orgTier.maxMonthlyClaims) {
-    return {
-      ok: false,
-      error: `You have used all ${orgTier.maxMonthlyClaims} claims for this month. Claims reset on the 1st.`,
-      code: "MAX_MONTHLY",
-    };
+  // 7. Atomically reserve coins for claim_lock before inserting claim
+  let reservation;
+  try {
+    reservation = await reserveCoins({
+      orgId,
+      userId,
+      isSuperAdmin: isSuperadmin,
+      actionKey: "claim_lock",
+      targetType: "parcel",
+      targetId: parcelId,
+      metadata: { territoryId },
+    });
+  } catch (err) {
+    if (err instanceof InsufficientCoinsError) {
+      return {
+        ok: false,
+        error: err.message,
+        code: "INSUFFICIENT_COINS",
+        requiredCoins: err.requiredCoins,
+        availableCoins: err.availableCoins,
+      };
+    }
+    return { ok: false, error: err instanceof Error ? err.message : "Failed to reserve coins.", code: "UNKNOWN" };
   }
 
-  // 7. Create the claim
+  // 8. Create the claim
   const now = new Date();
   const expiresAt = new Date(now.getTime() + CLAIM_TTL_DAYS * 24 * 60 * 60 * 1000);
   const activityDeadline = new Date(now.getTime() + ACTIVITY_DEADLINE_DAYS * 24 * 60 * 60 * 1000);
+  const currentMonth = now.toISOString().slice(0, 7);
 
   try {
     const row = await queryOne<ClaimRow>(
@@ -197,27 +238,62 @@ export async function claimProperty(
       [parcelId, territoryId, orgId, now.toISOString(), expiresAt.toISOString(), activityDeadline.toISOString()],
     );
 
-    if (!row) return { ok: false, error: "Failed to create claim.", code: "UNKNOWN" };
+    if (!row) {
+      await refundReservation({
+        orgId,
+        actorUserId: userId,
+        ledgerId: reservation.ledgerId,
+        deltaMonthly: reservation.deltaMonthly,
+        deltaBonus: reservation.deltaBonus,
+        reason: "claim_failed_refund",
+        actionKey: "claim_lock",
+        targetType: "parcel",
+        targetId: parcelId,
+      });
+      return { ok: false, error: "Failed to create claim.", code: "UNKNOWN" };
+    }
 
-    // 8. Increment monthly counter
+    // 9. Increment monthly counter & record claim_lock unlock
     await query(
       `INSERT INTO app.claim_counters (org_id, month, claims_used) VALUES ($1, $2, 1)
        ON CONFLICT (org_id, month) DO UPDATE SET claims_used = app.claim_counters.claims_used + 1`,
       [orgId, currentMonth],
     );
 
-    // 9. Record activity
+    await recordOrgUnlock({
+      orgId,
+      userId,
+      targetType: "parcel",
+      targetId: parcelId,
+      scope: "claim_lock",
+      coinsSpent: reservation.coinsSpent,
+      metadata: { claimId: row.id, territoryId },
+    }).catch(() => {});
+
+    // 10. Record activity
     await recordActivity({
       actorId: userId,
       orgId,
       action: "claim.created",
       targetType: "property_claim",
       targetId: row.id,
-      detail: { parcelId, territoryId },
+      detail: { parcelId, territoryId, coinsSpent: reservation.coinsSpent },
     });
 
-    return { ok: true, claim: mapClaim(row) };
+    return { ok: true, claim: mapClaim(row), coinsSpent: reservation.coinsSpent, wallet: reservation.wallet };
   } catch (e) {
+    await refundReservation({
+      orgId,
+      actorUserId: userId,
+      ledgerId: reservation.ledgerId,
+      deltaMonthly: reservation.deltaMonthly,
+      deltaBonus: reservation.deltaBonus,
+      reason: "claim_race_refund",
+      actionKey: "claim_lock",
+      targetType: "parcel",
+      targetId: parcelId,
+    }).catch(() => {});
+
     const msg = e instanceof Error ? e.message : "Claim failed.";
     // Unique index violation = race condition (someone else claimed it first)
     if (msg.includes("idx_one_active_claim")) {

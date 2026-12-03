@@ -117,6 +117,8 @@ async function ensureSuperAdmin(): Promise<void> {
     [userId, email, hashPassword(password), "Super admin", now],
   );
   await query(`insert into app.memberships (org_id, user_id, role) values ($1,$2,$3) on conflict do nothing`, [orgId, userId, "owner"]);
+  const { assignPackageToNewOrg } = await import("@/lib/coins");
+  await assignPackageToNewOrg(orgId, "exclusive_zone").catch(() => {});
 }
 
 export async function ensurePilotOrg(): Promise<void> {
@@ -129,7 +131,7 @@ export async function ensurePilotOrg(): Promise<void> {
     const password = process.env.DEPOII_PILOT_PASSWORD || "depoii-pilot";
     const now = new Date().toISOString();
     await query(
-      `insert into app.orgs (id, name, disabled, created_at, subscription_tier, max_active_claims, max_monthly_claims) values ($1,$2,0,$3,'pro_territory',15,50)`,
+      `insert into app.orgs (id, name, disabled, created_at, subscription_tier, max_active_claims, max_monthly_claims) values ($1,$2,0,$3,'pro_territory',3,10)`,
       [orgId, "Pilot", now],
     );
     await query(
@@ -137,16 +139,9 @@ export async function ensurePilotOrg(): Promise<void> {
       [userId, email, hashPassword(password), "Pilot rep", now],
     );
     await query(`insert into app.memberships (org_id, user_id, role) values ($1,$2,$3)`, [orgId, userId, "owner"]);
+    const { assignPackageToNewOrg } = await import("@/lib/coins");
+    await assignPackageToNewOrg(orgId, "free_trial").catch(() => {});
   }
-  try {
-    await query(`
-      UPDATE app.orgs
-      SET subscription_tier = 'pro_territory',
-          max_active_claims = 15,
-          max_monthly_claims = 50
-      WHERE subscription_tier = 'shared_intelligence' OR max_active_claims = 0 OR max_active_claims IS NULL
-    `);
-  } catch {}
   await ensureSuperAdmin();
 }
 
@@ -329,16 +324,31 @@ export async function verifyLoginOtp(emailInput: string, codeInput: string): Pro
 export function isOtpBypassEmail(emailInput: string): boolean {
   const email = emailInput.trim().toLowerCase();
   const superadminEmail = process.env.DEPOII_SUPERADMIN_EMAIL?.trim().toLowerCase();
-  return email === "admin@depoii.local" || (Boolean(superadminEmail) && email === superadminEmail);
+  if (email === "admin@depoii.local" || (Boolean(superadminEmail) && email === superadminEmail)) {
+    return true;
+  }
+  if (process.env.NODE_ENV !== "production") {
+    const devEmails = (process.env.DEPOII_DEV_BYPASS_EMAILS || "mirzamailbox0@gmail.com")
+      .split(",")
+      .map((e) => e.trim().toLowerCase())
+      .filter(Boolean);
+    if (devEmails.includes(email)) return true;
+  }
+  return false;
 }
 
-export async function loginWithoutOtp(emailInput: string): Promise<SignInResult> {
+export async function loginWithoutOtp(emailInput: string): Promise<VerifyLoginOtpResult> {
   if (!pgConfigured()) return { error: "Database not configured yet. Set DATABASE_URL in .env." };
   await ensurePilotOrg();
   await ensureSuperAdmin();
   const email = emailInput.trim().toLowerCase();
   const row = await accountBy(`lower(u.email) = $1`, email);
-  if (!row) return { error: "No account found for that email." };
+  if (!row) {
+    if (process.env.NODE_ENV !== "production" && isOtpBypassEmail(email)) {
+      return { needsOnboarding: true, email };
+    }
+    return { error: "No account found for that email." };
+  }
   const blocked = blockedReason(row);
   if (blocked) return { error: blocked };
   return completeSignIn(row, "auth.bypass_sign_in");
@@ -792,7 +802,7 @@ export async function signUp(input: { name?: string; organization?: string; emai
     await client.query("begin");
     try {
       await client.query(
-        `insert into app.orgs (id, name, disabled, created_at, subscription_tier, max_active_claims, max_monthly_claims) values ($1,$2,0,$3,'pro_territory',15,50)`,
+        `insert into app.orgs (id, name, disabled, created_at, subscription_tier, max_active_claims, max_monthly_claims) values ($1,$2,0,$3,'pro_territory',3,10)`,
         [orgId, organization, now],
       );
       const id = await createUser(orgId, email, password, name, "owner");
@@ -803,6 +813,8 @@ export async function signUp(input: { name?: string; organization?: string; emai
       throw err;
     }
   });
+  const { assignPackageToNewOrg } = await import("@/lib/coins");
+  await assignPackageToNewOrg(orgId, "free_trial").catch(() => {});
   const row = await accountBy(`u.id = $1`, userId);
   await rememberVisit(userId, true);
   const user = sessionFrom(row as AccountRow);
@@ -1086,7 +1098,7 @@ export async function completeOnboarding(input: CompleteOnboardingInput): Promis
     try {
       await client.query(
         `insert into app.orgs (id, name, website, disabled, created_at, subscription_tier, max_active_claims, max_monthly_claims)
-         values ($1, $2, $3, 0, $4, 'pro_territory', 15, 50)`,
+         values ($1, $2, $3, 0, $4, 'pro_territory', 3, 10)`,
         [orgId, orgName, website || null, nowIso],
       );
       const newId = await createUser(
@@ -1110,6 +1122,8 @@ export async function completeOnboarding(input: CompleteOnboardingInput): Promis
     }
   });
 
+  const { assignPackageToNewOrg } = await import("@/lib/coins");
+  await assignPackageToNewOrg(orgId, "free_trial").catch(() => {});
   const createdRow = await accountBy(`u.id = $1`, userId);
   if (!createdRow) return { error: "Failed to create account." };
   return completeSignIn(createdRow, "auth.onboarding_complete");

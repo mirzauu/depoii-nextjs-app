@@ -12,10 +12,13 @@ import {
   Lock,
 } from "lucide-react";
 import { ContractorLink } from "@/components/contractor-link";
+import { UnlockActionButton, UnlockGate, getScopeCost, hasUnlockedScope } from "@/components/coins/unlock-gate";
+import { PropertyTimeline } from "@/components/property-timeline";
 import { RoofTimeline } from "@/components/roof-timeline";
 import { useEngine } from "@/components/use-engine";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { mapParcelDossier } from "@/lib/engine-api";
+import { isRoofPermitForStats } from "@/lib/property-timeline";
 import { num, usd, shortDate } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
@@ -66,9 +69,21 @@ export function ParcelDetailDrawer({
   );
   const p = parcel.data;
 
-  const currentYear = 2026;
+  const currentYear = new Date().getFullYear();
   const hasPermits = Boolean(p?.permits && p.permits.length > 0);
-  const latestPermit = hasPermits ? p!.permits[0] : null;
+  const roofPermitsOnly = (p?.permits || []).filter((x) =>
+    isRoofPermitForStats({
+      id: x.id,
+      permitNumber: x.permitNumber,
+      issueDate: x.issued,
+      category: x.category,
+      tradeCategory: x.tradeCategory,
+      permitScope: x.permitScope,
+      scopeDescription: x.scope,
+      contractorName: x.contractor,
+    }),
+  );
+  const latestPermit = roofPermitsOnly[0] ?? null;
   const permitYear = latestPermit?.issued ? parseInt(latestPermit.issued.slice(0, 4), 10) : null;
   const cadYear = p?.yearBuilt && p.yearBuilt > 0 ? p.yearBuilt : null;
   const isPermitDerived = Boolean(permitYear && permitYear > 0);
@@ -265,8 +280,31 @@ export function ParcelDetailDrawer({
                 </dl>
               </Section>
 
-              {/* 5-Year Roof Imagery Timeline */}
-              <RoofTimeline lat={p.lat} lng={p.lng} address={p.address} parcelId={p.id} />
+              {/* 5-Year Roof Imagery Timeline & Chronological Property Timeline */}
+              <UnlockGate
+                meta={p._unlock}
+                scope="timeline_permits_aerial"
+                targetType="parcel"
+                targetId={p.id}
+                title="Aerial History & Property Timeline Locked"
+                description="Unlock 2020–2024 rooftop imagery and chronological storm & permit timeline."
+                highlights={[
+                  "2020–2024 Roof Aerials",
+                  "Property Timeline",
+                ]}
+                onUnlocked={parcel.retry}
+              >
+                <RoofTimeline lat={p.lat} lng={p.lng} address={p.address} parcelId={p.id} />
+
+                {/* Chronological Property Timeline */}
+                {p.timeline && p.timeline.events.length > 0 && (
+                  <Section title="Property Timeline">
+                    <div className="rounded-lg border border-border/70 bg-card/50 p-3.5">
+                      <PropertyTimeline timeline={p.timeline} compact={true} />
+                    </div>
+                  </Section>
+                )}
+              </UnlockGate>
 
               {/* Parcel & Building Specs */}
               <Section title="Parcel">
@@ -284,7 +322,7 @@ export function ParcelDetailDrawer({
                   <DetailRow label="Stories" value={p.stories || null} />
                   <DetailRow label="CAD value" value={p.valuation ? usd(p.valuation) : null} />
                   <DetailRow label="Improvements" value={p.improvementValuation ? usd(p.improvementValuation) : null} />
-                  <DetailRow label="Account" value={p.account || p.id} />
+                  <DetailRow label="Account" value={hasUnlockedScope(p._unlock, "owner_entity") ? (p.account || p.id) : "Locked (Unlock Owner)"} />
                   <DetailRow label="Parcel ID" value={p.id} />
                   <DetailRow label="CAD source" value={p.source} />
                   <DetailRow
@@ -318,6 +356,15 @@ export function ParcelDetailDrawer({
 
               {/* Contacts & Decision Makers */}
               <Section title="Contacts & Decision Makers">
+                <UnlockGate
+                  meta={p._unlock}
+                  scope="owner_entity"
+                  targetType="parcel"
+                  targetId={p.id}
+                  title="Owner & Corporate Decision Makers Locked"
+                  description="Unlock deed owner name, mailing address, SOS corporate officers, and decision-maker channels."
+                  onUnlocked={parcel.retry}
+                >
                 {contactsList.length ? (
                   <ul className="space-y-3 text-sm">
                     {contactsList.map((c, i) => (
@@ -362,7 +409,7 @@ export function ParcelDetailDrawer({
                         )}
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 border-t border-border/40 text-xs">
-                          {c.phone && (
+                          {c.phone ? (
                             <a
                               href={`tel:${c.phone}`}
                               className="inline-flex items-center gap-1.5 text-foreground hover:text-[#B4E4D6] transition-colors font-mono"
@@ -370,8 +417,17 @@ export function ParcelDetailDrawer({
                               <Phone className="h-3.5 w-3.5 text-[#B4E4D6] shrink-0" />
                               <span>{c.phone}</span>
                             </a>
-                          )}
-                          {c.email && (
+                          ) : !hasUnlockedScope(p._unlock, "contact_phone") && i === 0 && p.contact?.hasPhone ? (
+                            <UnlockActionButton
+                              targetType="parcel"
+                              targetId={p.id}
+                              actionKey="contact_phone"
+                              label="Reveal Phone"
+                              cost={getScopeCost(p._unlock, "contact_phone", 10)}
+                              onUnlocked={parcel.retry}
+                            />
+                          ) : null}
+                          {c.email ? (
                             <a
                               href={`mailto:${c.email}`}
                               className="inline-flex items-center gap-1.5 text-foreground hover:text-[#FFCA88] transition-colors truncate"
@@ -380,7 +436,16 @@ export function ParcelDetailDrawer({
                               <Mail className="h-3.5 w-3.5 text-[#FFCA88] shrink-0" />
                               <span className="truncate">{c.email}</span>
                             </a>
-                          )}
+                          ) : !hasUnlockedScope(p._unlock, "contact_email") && i === 0 && p.contact?.hasEmail ? (
+                            <UnlockActionButton
+                              targetType="parcel"
+                              targetId={p.id}
+                              actionKey="contact_email"
+                              label="Reveal Email"
+                              cost={getScopeCost(p._unlock, "contact_email", 2)}
+                              onUnlocked={parcel.retry}
+                            />
+                          ) : null}
                           {c.website && (
                             <a
                               href={c.website}
@@ -413,6 +478,7 @@ export function ParcelDetailDrawer({
                     </p>
                   </div>
                 )}
+                </UnlockGate>
               </Section>
 
               {/* Legal Entity / Secretary of State (if present) */}
@@ -488,12 +554,19 @@ export function ParcelDetailDrawer({
                   <DetailRow label="Ingestion stream" value={p.dataProvenance || "Direct public records warehouse"} />
                   <DetailRow label="Audit date" value={p.provenanceDate || p.retrievedAt || null} />
                 </dl>
-                <div className="mt-4 pt-3 border-t border-border/60">
+                <div className="mt-4 pt-3 border-t border-border/60 flex flex-wrap items-center gap-4">
                   <Link
                     href={`/parcels/${encodeURIComponent(p.id)}?from=roof-aging`}
                     className="inline-flex items-center gap-1.5 text-sm underline hover:text-foreground font-medium"
                   >
                     <span>Open full lead dossier</span>
+                    <ExternalLink className="size-3.5" />
+                  </Link>
+                  <Link
+                    href={`/property/${encodeURIComponent(p.id)}/brief`}
+                    className="inline-flex items-center gap-1.5 text-sm underline hover:text-foreground font-medium"
+                  >
+                    <span>Printable Property Brief</span>
                     <ExternalLink className="size-3.5" />
                   </Link>
                 </div>

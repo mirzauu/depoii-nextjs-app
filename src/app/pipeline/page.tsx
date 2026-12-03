@@ -30,6 +30,8 @@ import { useDepoiiState } from "@/components/depoii-provider";
 import { useEngine } from "@/components/use-engine";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { ParcelDossierView } from "@/components/parcel-dossier-view";
+import { InlineUnlockChip, getScopeCost, hasUnlockedScope } from "@/components/coins/unlock-gate";
+import { refreshMe } from "@/hooks/use-me";
 import { Button } from "@/components/ui/button";
 import { SERVED_AREAS } from "@/lib/us-areas";
 import { mapBrief, type MondayBrief } from "@/lib/engine-api";
@@ -272,9 +274,8 @@ export default function PipelinePage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
 
-  // Interactive phone & email access
-  const [unlockedPhones, setUnlockedPhones] = useState<Set<string>>(new Set());
-  const [unlockedEmails, setUnlockedEmails] = useState<Set<string>>(new Set());
+  // Interactive coin unlocks
+  const [unlockingCell, setUnlockingCell] = useState<{ id: string; scope: string } | null>(null);
 
   // Original filters state
   const [shared, setShared] = useState<SharedLead[]>([]);
@@ -390,12 +391,28 @@ export default function PipelinePage() {
     });
   };
 
-  const unlockPhone = (id: string) => {
-    setUnlockedPhones((prev) => new Set(prev).add(id));
-  };
-
-  const unlockEmail = (id: string) => {
-    setUnlockedEmails((prev) => new Set(prev).add(id));
+  const triggerCellUnlock = async (
+    parcelId: string,
+    actionKey: "owner_entity" | "contact_email" | "contact_phone"
+  ) => {
+    if (!parcelId || unlockingCell) return;
+    setUnlockingCell({ id: parcelId, scope: actionKey });
+    try {
+      const res = await fetch("/api/coins/unlock", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ targetType: "parcel", targetId: parcelId, actionKey }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        alert(data.error || "Unable to unlock with coins. Check your Coin Wallet.");
+        return;
+      }
+      await refreshMe().catch(() => {});
+      brief.retry();
+    } finally {
+      setUnlockingCell(null);
+    }
   };
 
   const saveLead = async (o: Lead, next: Partial<SharedLead> & { stage?: string }) => {
@@ -458,6 +475,7 @@ export default function PipelinePage() {
     setClaimPending(false);
     loadClaims();
     if (claimedCount > 0) {
+      void refreshMe().catch(() => {});
       setClaimSuccessMsg(`Claimed ${claimedCount} property${claimedCount > 1 ? "ies" : ""}! Locked to your company for 21 days.`);
     } else if (lastError) {
       alert(lastError);
@@ -473,6 +491,7 @@ export default function PipelinePage() {
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok) {
+        void refreshMe().catch(() => {});
         setClaimSuccessMsg(`Successfully claimed ${o.address || "property"}! Locked for 21 days.`);
         saveLead(o, { stage: "Claimed" });
         loadClaims();
@@ -536,9 +555,6 @@ export default function PipelinePage() {
                 {jurisdiction}
               </span>
             </div>
-            <p className="text-xs font-medium text-rose-600 dark:text-[#DE7272]">
-              Manage your claimed off-market commercial targets, track property owner outreach, and organize takeoff stages.
-            </p>
           </div>
 
           <div className="flex items-center gap-2">
@@ -1086,8 +1102,15 @@ export default function PipelinePage() {
                     const record = recordOf(o);
                     const isSaved = Boolean(record);
                     const hasClaim = claims.has(o.parcelId);
-                    const isPhoneUnlocked = unlockedPhones.has(o.parcelId);
-                    const isEmailUnlocked = unlockedEmails.has(o.parcelId);
+                    const isOwnerUnlocked = hasUnlockedScope(o._unlock, "owner_entity");
+                    const isPhoneUnlocked = hasUnlockedScope(o._unlock, "contact_phone");
+                    const isEmailUnlocked = hasUnlockedScope(o._unlock, "contact_email");
+                    const ownerCost = getScopeCost(o._unlock, "owner_entity", 3);
+                    const phoneCost = getScopeCost(o._unlock, "contact_phone", 10);
+                    const emailCost = getScopeCost(o._unlock, "contact_email", 2);
+                    const hasOwnerAvail = o._unlock?.availability?.hasOwnerEntity !== false;
+                    const hasPhoneAvail = o._unlock?.availability?.hasPhone !== false;
+                    const hasEmailAvail = o._unlock?.availability?.hasEmail !== false;
                     const href = o.parcelId
                       ? `/parcels/${encodeURIComponent(o.parcelId)}${o.stormId ? `?storm=${encodeURIComponent(o.stormId)}` : ""}`
                       : "/pipeline";
@@ -1158,30 +1181,46 @@ export default function PipelinePage() {
 
                         {/* 3. Owner */}
                         <td className="px-4 py-2 h-14 align-middle text-[12px] min-w-[260px] whitespace-nowrap">
-                          <div className="flex items-center gap-2">
-                            {o.logoUrl ? (
-                              <RealLogo url={o.logoUrl} alt={o.organizationName || o.owner} size={20} />
-                            ) : null}
-                            <div className="flex flex-col min-w-0">
-                              <span className="truncate font-medium text-foreground group-hover:text-foreground transition-colors">
-                                {o.organizationName || o.owner || "—"}
-                              </span>
-                              {o.websiteUrl ? (
-                                <a
-                                  href={o.websiteUrl}
-                                  target="_blank"
-                                  rel="noreferrer"
-                                  className="text-[10px] text-sky-600 dark:text-sky-400 hover:underline flex items-center gap-1 font-mono"
-                                  title={o.websiteUrl}
-                                >
-                                  <span>{o.websiteUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")}</span>
-                                  <ExternalLink className="size-2.5 opacity-60" />
-                                </a>
-                              ) : o.organizationName && o.owner && o.organizationName !== o.owner ? (
-                                <span className="text-[10px] text-muted-foreground dark:text-neutral-500 truncate">{o.owner}</span>
+                          {isOwnerUnlocked ? (
+                            <div className="flex items-center gap-2">
+                              {o.logoUrl ? (
+                                <RealLogo url={o.logoUrl} alt={o.organizationName || o.owner} size={20} />
                               ) : null}
+                              <div className="flex flex-col min-w-0">
+                                <span className="truncate font-medium text-foreground group-hover:text-foreground transition-colors">
+                                  {o.organizationName || o.owner || "—"}
+                                </span>
+                                {o.websiteUrl ? (
+                                  <a
+                                    href={o.websiteUrl}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    onClick={(e) => e.stopPropagation()}
+                                    className="text-[10px] text-sky-600 dark:text-sky-400 hover:underline flex items-center gap-1 font-mono"
+                                    title={o.websiteUrl}
+                                  >
+                                    <span>{o.websiteUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")}</span>
+                                    <ExternalLink className="size-2.5 opacity-60" />
+                                  </a>
+                                ) : o.organizationName && o.owner && o.organizationName !== o.owner ? (
+                                  <span className="text-[10px] text-muted-foreground dark:text-neutral-500 truncate">{o.owner}</span>
+                                ) : null}
+                              </div>
                             </div>
-                          </div>
+                          ) : hasOwnerAvail ? (
+                            <InlineUnlockChip
+                              label="Owner"
+                              cost={ownerCost}
+                              loading={unlockingCell?.id === o.parcelId && unlockingCell.scope === "owner_entity"}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                void triggerCellUnlock(o.parcelId, "owner_entity");
+                              }}
+                              title="Spend coins to reveal deed owner & entity"
+                            />
+                          ) : (
+                            <span className="text-muted-foreground">—</span>
+                          )}
                         </td>
 
                         {/* 4. Contact / Decision maker */}
@@ -1189,60 +1228,83 @@ export default function PipelinePage() {
                           <div className="flex flex-col text-xs leading-tight gap-1.5">
                             <div className="flex items-center gap-1.5">
                               <span className="font-medium text-foreground group-hover:text-foreground transition-colors truncate">
-                                {o.decisionMaker || "Property Contact"}
+                                {o.decisionMaker || (isOwnerUnlocked ? "Property Contact" : "Protected Contact")}
                               </span>
                             </div>
                             <div className="flex items-center gap-1.5 flex-wrap">
                               {/* Phone Access / Display */}
                               {isPhoneUnlocked ? (
-                                <a
-                                  href={`tel:${o.phone || ""}`}
-                                  onClick={(e) => e.stopPropagation()}
-                                  className="font-mono text-[11px] text-emerald-700 dark:text-emerald-400 font-medium hover:underline inline-flex items-center gap-1"
-                                  title="Click to call"
-                                >
-                                  <Phone className="size-2.5" />
-                                  <span>{o.phone || "Available on request"}</span>
-                                </a>
+                                o.phone ? (
+                                  <a
+                                    href={`tel:${o.phone}`}
+                                    onClick={(e) => e.stopPropagation()}
+                                    className="font-mono text-[11px] text-emerald-700 dark:text-emerald-400 font-medium hover:underline inline-flex items-center gap-1"
+                                    title="Click to call"
+                                  >
+                                    <Phone className="size-2.5" />
+                                    <span>{o.phone}</span>
+                                  </a>
+                                ) : (
+                                  <span className="text-[10px] text-muted-foreground font-mono">No phone on record</span>
+                                )
+                              ) : hasPhoneAvail ? (
+                                <InlineUnlockChip
+                                  icon="phone"
+                                  cost={phoneCost}
+                                  loading={unlockingCell?.id === o.parcelId && unlockingCell.scope === "contact_phone"}
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    void triggerCellUnlock(o.parcelId, "contact_phone");
+                                  }}
+                                />
                               ) : (
-                                <button
-                                  type="button"
-                                  onClick={(e) => { e.stopPropagation(); unlockPhone(o.parcelId); }}
-                                  className="inline-flex size-6 items-center justify-center rounded bg-neutral-100 dark:bg-[#16171d] border border-neutral-300 dark:border-neutral-700/80 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-200 dark:hover:bg-neutral-800 hover:text-neutral-900 dark:hover:text-white transition-colors"
-                                  title="Access phone number"
-                                >
-                                  <Phone className="size-3" />
-                                </button>
+                                <span className="text-[10px] text-muted-foreground">No #</span>
                               )}
 
                               {/* Email Access / Display */}
                               {isEmailUnlocked ? (
-                                <a
-                                  href={`mailto:${o.email || ""}`}
-                                  onClick={(e) => e.stopPropagation()}
-                                  className="font-mono text-[11px] text-sky-700 dark:text-sky-400 font-medium hover:underline inline-flex items-center gap-1"
-                                  title="Click to email"
-                                >
-                                  <Mail className="size-2.5" />
-                                  <span>{o.email || "Available on request"}</span>
-                                </a>
+                                o.email ? (
+                                  <a
+                                    href={`mailto:${o.email}`}
+                                    onClick={(e) => e.stopPropagation()}
+                                    className="font-mono text-[11px] text-sky-700 dark:text-sky-400 font-medium hover:underline inline-flex items-center gap-1"
+                                    title="Click to email"
+                                  >
+                                    <Mail className="size-2.5" />
+                                    <span>{o.email}</span>
+                                  </a>
+                                ) : (
+                                  <span className="text-[10px] text-muted-foreground font-mono">No email on record</span>
+                                )
+                              ) : hasEmailAvail ? (
+                                <InlineUnlockChip
+                                  icon="mail"
+                                  cost={emailCost}
+                                  loading={unlockingCell?.id === o.parcelId && unlockingCell.scope === "contact_email"}
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    void triggerCellUnlock(o.parcelId, "contact_email");
+                                  }}
+                                />
                               ) : (
-                                <button
-                                  type="button"
-                                  onClick={(e) => { e.stopPropagation(); unlockEmail(o.parcelId); }}
-                                  className="inline-flex size-6 items-center justify-center rounded bg-neutral-100 dark:bg-[#16171d] border border-neutral-300 dark:border-neutral-700/80 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-200 dark:hover:bg-neutral-800 hover:text-neutral-900 dark:hover:text-white transition-colors"
-                                  title="Access email address"
-                                >
-                                  <Mail className="size-3" />
-                                </button>
+                                <span className="text-[10px] text-muted-foreground">No email</span>
                               )}
                             </div>
                           </div>
                         </td>
 
                         {/* 5. Mailing address */}
-                        <td className="px-4 py-2 h-14 align-middle text-[12px] min-w-[240px] truncate whitespace-nowrap text-muted-foreground dark:text-neutral-400" title={o.ownerMail || "No mailing address"}>
-                          {o.ownerMail || "—"}
+                        <td className="px-4 py-2 h-14 align-middle text-[12px] min-w-[240px] truncate whitespace-nowrap text-muted-foreground dark:text-neutral-400" title={isOwnerUnlocked ? (o.ownerMail || "No mailing address") : "Unlock Owner Entity to reveal mailing address"}>
+                          {isOwnerUnlocked ? (
+                            o.ownerMail || "—"
+                          ) : o._unlock?.availability?.hasOwnerAddress === false ? (
+                            "—"
+                          ) : (
+                            <span className="inline-flex items-center gap-1 text-[11px] text-muted-foreground/70">
+                              <Lock className="size-2.5 text-amber-500/80" />
+                              <span>Mailing Locked</span>
+                            </span>
+                          )}
                         </td>
 
                         {/* 6. City */}

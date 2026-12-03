@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
-import { HardHat, CheckCircle2, ExternalLink, Unlink, ShieldCheck } from "lucide-react";
+import { HardHat, CheckCircle2, ExternalLink, Unlink, Coins } from "lucide-react";
 import { PageHeader } from "@/components/app-shell";
 import { ActivityTable, UserManager, adminFetch, type ActivityItem, type AdminOrg, type AdminUser } from "@/components/admin-ui";
 import { AdminContractorLinkDialog } from "@/components/admin/admin-contractor-link-dialog";
@@ -11,6 +11,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import type { CreditLedgerEntry, PackageDefinition } from "@/lib/coins";
 
 type Detail = {
   org: AdminOrg;
@@ -18,6 +19,8 @@ type Detail = {
   leads: { id: string; address: string; city: string; stage: string; assignee: string; score: number; price: number; updatedAt: string }[];
   outcomes: { id: string; parcelId: string; stormId: string; loggedAt: string; predictedScore: number; scope: string; contractValue: number }[];
   activity: ActivityItem[];
+  ledger?: CreditLedgerEntry[];
+  packages?: PackageDefinition[];
 };
 
 export default function OrganizationDetailPage() {
@@ -28,6 +31,11 @@ export default function OrganizationDetailPage() {
   const [showLinkDialog, setShowLinkDialog] = useState(false);
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
+  const [selectedPkgId, setSelectedPkgId] = useState("pro_territory");
+  const [coinBucket, setCoinBucket] = useState<"bonus" | "monthly">("bonus");
+  const [coinDelta, setCoinDelta] = useState(500);
+  const [coinReason, setCoinReason] = useState("");
+  const [coinNotice, setCoinNotice] = useState("");
 
   const load = useCallback(() => {
     if (!id) return;
@@ -35,10 +43,58 @@ export default function OrganizationDetailPage() {
       .then((body) => {
         setDetail(body);
         setName(body.org.name);
+        setSelectedPkgId(body.org.packageId || body.org.subscriptionTier || "pro_territory");
       })
       .catch((err: Error) => setError(err.message));
     adminFetch<AdminOrg[]>("/api/admin/orgs").then(setOrgs).catch(() => setOrgs([]));
   }, [id]);
+
+  const assignPackage = async () => {
+    setError("");
+    setCoinNotice("");
+    setPending(true);
+    try {
+      await adminFetch(`/api/admin/orgs/${id}/coins`, {
+        method: "POST",
+        body: JSON.stringify({
+          action: "assign_package",
+          packageId: selectedPkgId,
+          resetMonthlyCoins: true,
+          reason: coinReason || "Admin package update",
+        }),
+      });
+      setCoinNotice("Package updated and monthly coins provisioned.");
+      load();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not assign package.");
+    } finally {
+      setPending(false);
+    }
+  };
+
+  const adjustCoins = async () => {
+    setError("");
+    setCoinNotice("");
+    setPending(true);
+    try {
+      await adminFetch(`/api/admin/orgs/${id}/coins`, {
+        method: "POST",
+        body: JSON.stringify({
+          action: "adjust_coins",
+          bucket: coinBucket,
+          delta: coinDelta,
+          reason: coinReason || "Admin manual adjustment",
+        }),
+      });
+      setCoinNotice(`${coinDelta > 0 ? "+" : ""}${coinDelta} ${coinBucket} coins applied.`);
+      setCoinReason("");
+      load();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not adjust coins.");
+    } finally {
+      setPending(false);
+    }
+  };
 
   useEffect(() => { load(); }, [load]);
 
@@ -156,6 +212,78 @@ export default function OrganizationDetailPage() {
         </section>
       )}
 
+      {org && (
+        <section className="px-4 lg:px-8">
+          <div className="rounded-xl border border-border/70 bg-card/40 p-4 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div className="flex items-center gap-2">
+                  <Coins className="size-4 text-amber-400" />
+                  <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                    Package &amp; Coin Wallet
+                  </span>
+                  <Badge variant="outline" className="text-xs font-mono">
+                    {org.packageName || org.subscriptionTier || "Unassigned"}
+                  </Badge>
+                </div>
+                <p className="text-lg font-bold tabular-nums mt-1">
+                  {(org.totalCoins ?? 0).toLocaleString()} total coins
+                  <span className="text-xs font-normal text-muted-foreground ml-2">
+                    ({org.monthlyCoins ?? 0} monthly + {org.bonusCoins ?? 0} bonus · {org.maxActiveClaims ?? 0} max active locks)
+                  </span>
+                </p>
+              </div>
+              {coinNotice && <span className="text-xs text-emerald-400 font-medium">{coinNotice}</span>}
+            </div>
+
+            <div className="grid gap-3 md:grid-cols-2">
+              <div className="flex flex-wrap items-center gap-2 rounded-lg border border-border/60 p-3">
+                <select
+                  value={selectedPkgId}
+                  onChange={(e) => setSelectedPkgId(e.target.value)}
+                  className="h-8 flex-1 min-w-[180px] rounded-md border border-border bg-background px-2.5 text-xs"
+                >
+                  {(detail?.packages || []).map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.name} ({p.monthlyCoins.toLocaleString()} coins/mo)
+                    </option>
+                  ))}
+                </select>
+                <Button type="button" size="sm" disabled={pending} onClick={assignPackage}>
+                  Assign Package
+                </Button>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2 rounded-lg border border-border/60 p-3">
+                <select
+                  value={coinBucket}
+                  onChange={(e) => setCoinBucket(e.target.value as "bonus" | "monthly")}
+                  className="h-8 rounded-md border border-border bg-background px-2 text-xs"
+                >
+                  <option value="bonus">Bonus</option>
+                  <option value="monthly">Monthly</option>
+                </select>
+                <Input
+                  type="number"
+                  value={coinDelta}
+                  onChange={(e) => setCoinDelta(Number(e.target.value))}
+                  className="h-8 w-24 text-xs font-mono"
+                />
+                <Input
+                  placeholder="Reason"
+                  value={coinReason}
+                  onChange={(e) => setCoinReason(e.target.value)}
+                  className="h-8 flex-1 min-w-[120px] text-xs"
+                />
+                <Button type="button" size="sm" variant="secondary" disabled={pending || coinDelta === 0} onClick={adjustCoins}>
+                  Apply Coins
+                </Button>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
       {!detail && !error && <p className="px-4 text-sm text-muted-foreground lg:px-8">Loading organization…</p>}
       {detail && (
       <>
@@ -220,6 +348,46 @@ export default function OrganizationDetailPage() {
                     <TableCell>{outcome.predictedScore}</TableCell>
                     <TableCell>{outcome.contractValue.toLocaleString()}</TableCell>
                     <TableCell className="whitespace-nowrap">{new Date(outcome.loggedAt).toLocaleString()}</TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </div>
+        )}
+      </section>
+
+      <section className="space-y-2">
+        <h2 className="px-4 text-sm font-medium lg:px-8">Credit Ledger</h2>
+        {!detail.ledger?.length ? (
+          <p className="px-4 text-sm text-muted-foreground lg:px-8">No coin transactions yet.</p>
+        ) : (
+          <div className="px-4 lg:px-8">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>When</TableHead>
+                  <TableHead>Reason</TableHead>
+                  <TableHead>Action / Target</TableHead>
+                  <TableHead className="text-right">Delta</TableHead>
+                  <TableHead className="text-right">Balance After</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {detail.ledger.map((entry) => (
+                  <TableRow key={entry.id}>
+                    <TableCell className="whitespace-nowrap text-xs">{new Date(entry.createdAt).toLocaleString()}</TableCell>
+                    <TableCell className="text-xs font-mono">{entry.reason}</TableCell>
+                    <TableCell className="text-xs text-muted-foreground">
+                      {[entry.actionKey, entry.targetType, entry.targetId].filter(Boolean).join(" · ") || "—"}
+                    </TableCell>
+                    <TableCell className="text-right font-mono text-xs tabular-nums">
+                      <span className={entry.totalDelta >= 0 ? "text-emerald-400" : "text-amber-400"}>
+                        {entry.totalDelta >= 0 ? `+${entry.totalDelta}` : entry.totalDelta}
+                      </span>
+                    </TableCell>
+                    <TableCell className="text-right font-mono text-xs tabular-nums">
+                      {entry.balanceTotalAfter.toLocaleString()}
+                    </TableCell>
                   </TableRow>
                 ))}
               </TableBody>

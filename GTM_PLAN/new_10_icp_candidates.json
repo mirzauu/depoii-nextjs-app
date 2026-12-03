@@ -1,0 +1,187 @@
+[
+  {
+    "company": "Empire Roofing, Inc.",
+    "city": "Fort Worth",
+    "website": "http://www.empireroofing.com",
+    "icp_archetype": "Archetype A (Regional Commercial Heavyweight)",
+    "annual_revenue_est": "$90M - $150M+",
+    "target_jobs": "Large industrial, Fortune 500 distribution, institutional reroofs",
+    "rcat_license": "Commercial Roofing License (CRRL)",
+    "decision_makers": [
+      {
+        "name": "Terry Collett",
+        "title": "Vice President of Estimating",
+        "email_format": "tcollett@empireroofing.com / terry@empireroofing.com"
+      },
+      {
+        "name": "Ronnie McGlothlin",
+        "title": "Co-Founder & President",
+        "email_format": "rmcglothlin@empireroofing.com / ronnie@empireroofing.com"
+      }
+    ],
+    "phone": "(817) 572-2250"
+  },
+  {
+    "company": "Elite Roof Systems Inc.",
+    "city": "Frisco",
+    "website": "http://eliteroofinc.com",
+    "icp_archetype": "Archetype C (Commercial Flat-Roof & Restoration Specialist)",
+    "annual_revenue_est": "$5M - $15M",
+    "target_jobs": "TPO, EPDM, Built-Up, and commercial fluid-applied systems",
+    "rcat_license": "Commercial Roofing License #02-0659",
+    "decision_makers": [
+      {
+        "name": "Juan A. Tapia",
+        "title": "Owner & Managing Member",
+        "email_format": "juan@eliteroofinc.com / jtapia@eliteroofinc.com"
+      }
+    ],
+    "phone": "(469) 607-9754"
+  },
+  {
+    "company": "Elevated Roofing, LLC",
+    "city": "Frisco",
+    "website": "http://www.elevatedroofing.com",
+    "icp_archetype": "Archetype B (Dual Commercial / Large-Loss Storm Contractor)",
+    "annual_revenue_est": "$10M - $25M",
+    "target_jobs": "Commercial retail, North Dallas corporate flex, storm large loss",
+    "rcat_license": "Commercial & Residential Roofing License (CRRL)",
+    "decision_makers": [
+      {
+        "name": "Mike D. Witte",
+        "title": "President & Owner",
+        "email_format": "mike@elevatedroofing.com / mwitte@elevatedroofing.com"
+      }
+    ],
+    "phone": "(469) 305-0010"
+  },
+  {
+    "company": "AVCO Roofing",
+    "city": "Richardson / DFW Metro",
+    "website": "https://avcoroofing.com",
+    "icp_archetype": "Archetype B (High-Growth Dual Commercial / Storm)",
+    "annual_revenue_est": "$15M - $35M",
+    "target_jobs": "Commercial industrial, multi-building commercial re-roofing",
+    "rcat_license": "Commercial & Residential Roofing License #03-0306",
+    "decision_makers": [
+      {
+        "name": "Heath Hicks",
+        "title": "Owner & President",
+        "email_format": "heath@avcoroofing.com"
+      },
+      {
+        "name": "Alex Zimmerman",
+        "title": "Commercial Division Manager",
+        "email_format": "azimmerman@avcoroofing.com / alex@avcoroofing.com"
+      }
+    ],
+    "phone": "(214) 433-8033"
+  },
+  {
+    "company": "Dorsey Construction Company, Inc.",
+    "city": "Dallas",
+    "website": "http://www.dorseyroof.com",
+    "icp_archetype": "Archetype A (Decades-Established Dallas Commercial Contractor)",
+    "annual_revenue_est": "$5M - $18M",
+    "target_jobs": "Dallas commercial retail, medical centers, flat-roof replacements",
+    "rcat_license": "Commercial & Residential Roofing License #03-0303",
+    "decision_makers": [
+      {
+        "name": "William D. Dorsey",
+        "title": "Owner & President",
+        "email_format": "bdorsey@dorseyroof.com / bill@dorseyroof.com"
+      }
+    ],
+    "phone": "(214) 549-1584"
+  },
+  {
+    "company": "Benchmark Roofing & Construction",
+    "city": "Garland",
+    "website": "http://www.bmrac.com",
+    "icp_archetype": "Archetype B (Commercial Flex / Industrial Reroof)",
+    "annual_revenue_est": "$8M - $20M",
+    "target_jobs": "Commercial warehouses, industrial centers across East DFW corridor",
+    "rcat_license": "Commercial & Residential Roofing License #03-0373",
+    "decision_makers": [
+      {
+        "name": "Neil D. Kreck",
+        "title": "Founder & President",
+        "email_format": "nkreck@bmrac.com / neil@bmrac.com"
+      }
+    ],
+    "phone": "(972) 414-3600"
+  },
+  {
+    "company": "Absolute Roofing & Waterproofing",
+    "city": "Lewisville",
+    "website": "http://www.absoluterooftx.net",
+    "icp_archetype": "Archetype C (Commercial Waterproofing & Flat-Roof Restoration)",
+    "annual_revenue_est": "$7M - $18M",
+    "target_jobs": "Commercial low-slope, corporate flex, coating and waterproofing",
+    "rcat_license": "Commercial Roofing License (CRRL)",
+    "decision_makers": [
+      {
+        "name": "Dustin Guess",
+        "title": "Owner & President",
+        "email_format": "dguess@absoluterooftx.net / dustin@absoluterooftx.net"
+      }
+    ],
+    "phone": "(972) 219-1991"
+  },
+  {
+    "company": "First United Roofing & Construction, LLC",
+    "city": "Mansfield",
+    "website": "http://www.firstunitedroofing.com",
+    "icp_archetype": "Archetype B (South DFW Commercial / Institutional)",
+    "annual_revenue_est": "$6M - $15M",
+    "target_jobs": "Commercial facilities, schools, municipal, retail strip centers",
+    "rcat_license": "Commercial Roofing License (CRRL)",
+    "decision_makers": [
+      {
+        "name": "Harjot (Joe) J. Singh",
+        "title": "Owner & President",
+        "email_format": "joe@firstunitedroofing.com / jsingh@firstunitedroofing.com"
+      }
+    ],
+    "phone": "(817) 769-8260"
+  },
+  {
+    "company": "3:16 Roofing & Construction, LLC",
+    "city": "Keller",
+    "website": "https://www.316roofingtx.com",
+    "icp_archetype": "Archetype B (North Tarrant Commercial / Storm Restoration)",
+    "annual_revenue_est": "$5M - $14M",
+    "target_jobs": "Commercial flat roofs, TPO/Modified Bitumen commercial reroofs",
+    "rcat_license": "Commercial & Residential Roofing License #03-0246",
+    "decision_makers": [
+      {
+        "name": "Marcos Garza",
+        "title": "Founder & CEO",
+        "email_format": "marcos@316roofingtx.com"
+      }
+    ],
+    "phone": "(817) 886-0848"
+  },
+  {
+    "company": "Ahlers Commercial Roofing and Construction",
+    "city": "Haltom City",
+    "website": "http://www.ahlersroofing.com",
+    "icp_archetype": "Archetype C (Commercial Restoration & Lifecycle Replacement)",
+    "annual_revenue_est": "$6M - $16M",
+    "target_jobs": "Commercial flat roofs, coating restorations, metal and TPO systems",
+    "rcat_license": "Commercial Roofing License (CRRL)",
+    "decision_makers": [
+      {
+        "name": "Danny Ahlers",
+        "title": "Founder & Managing Member",
+        "email_format": "danny@ahlersroofing.com / dahlers@ahlersroofing.com"
+      },
+      {
+        "name": "Daniel R. Ahlers II",
+        "title": "Vice President",
+        "email_format": "dan@ahlersroofing.com"
+      }
+    ],
+    "phone": "(817) 793-2424"
+  }
+]

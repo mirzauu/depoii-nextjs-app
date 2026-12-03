@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { Lock } from "lucide-react";
 import { EngineLayout, EngineState, Filter, Kpis, Pager, RiskBadge, filterField, useDebounced } from "@/components/engine-layout";
+import { getScopeCost, hasUnlockedScope } from "@/components/coins/unlock-gate";
 import { useEngine } from "@/components/use-engine";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { mapDarkMarket } from "@/lib/engine-api";
@@ -65,8 +67,24 @@ export default function DarkMarketPage() {
                   <span className="block text-xs text-muted-foreground" title={p.angle}>{p.jurisdiction || [p.city, p.state].filter(Boolean).join(", ")} · {p.propertyType || "commercial"}</span>
                 </TableCell>
                 <TableCell className="hidden max-w-64 lg:table-cell">
-                  <span className="block truncate">{p.owner || "Not on record"}</span>
-                  <span className="block truncate text-xs text-muted-foreground" title={p.ownerMail}>{p.ownerMail || "No mailing address on the roll"}</span>
+                  {hasUnlockedScope(p._unlock, "owner_entity") ? (
+                    <>
+                      <span className="block truncate">{p.owner || "Not on record"}</span>
+                      <span className="block truncate text-xs text-muted-foreground" title={p.ownerMail}>{p.ownerMail || "No mailing address on the roll"}</span>
+                    </>
+                  ) : (
+                    <Link
+                      href={`/parcels/${encodeURIComponent(p.parcelId)}`}
+                      title={`Uses ${getScopeCost(p._unlock, "owner_entity", 3)} credit`}
+                      aria-label={`Uses ${getScopeCost(p._unlock, "owner_entity", 3)} credit`}
+                      className="group/lock relative inline-flex size-6 items-center justify-center rounded border border-[#EA580C]/40 bg-[#FFEDD5]/85 hover:bg-[#FED7AA] text-[#9A3412] dark:border-[#F97316]/35 dark:bg-[#EA580C]/15 dark:hover:bg-[#EA580C]/25 dark:text-[#FB923C] transition-colors"
+                    >
+                      <Lock className="size-3" />
+                      <span className="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 hidden group-hover/lock:block whitespace-nowrap rounded border border-border bg-popover px-2 py-0.5 text-[11px] font-medium text-popover-foreground shadow-sm z-30">
+                        Uses {getScopeCost(p._unlock, "owner_entity", 3)} credit
+                      </span>
+                    </Link>
+                  )}
                 </TableCell>
                 <TableCell className="hidden text-right font-mono tabular-nums md:table-cell">{p.sqft ? num(p.sqft) : "—"}</TableCell>
                 <TableCell className="text-right font-mono tabular-nums">{p.age ? `${p.age} yrs` : p.yearBuilt || "—"}</TableCell>

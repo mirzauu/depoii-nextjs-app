@@ -11,6 +11,7 @@ import {
   ClipboardCheck,
   Clock,
   CloudHail,
+  Coins,
   FileText,
   Flame,
   HardHat,
@@ -26,7 +27,9 @@ import {
 } from "lucide-react";
 import { cn } from "cn";
 import { DepoiiAiMark, DepoiiMark } from "./depoii-logo";
-import { useMe } from "@/hooks/use-me";
+import { useMe, invalidateMeCache } from "@/hooks/use-me";
+import { hasEnterpriseAccess, isEnterpriseOnlyPath } from "@/lib/packages";
+import { EnterpriseLockDialog } from "@/components/coins/enterprise-lock-dialog";
 
 type NavIcon = React.ComponentType<any>;
 type NavLink = { href: string; label: string; icon?: NavIcon; match?: string[]; engine?: boolean; badge?: string; disabled?: boolean; permission?: string };
@@ -34,11 +37,20 @@ type NavGroup = { id: string; label: string; icon?: NavIcon; items: NavLink[]; m
 
 export const TOP: (NavLink & { icon: NavIcon })[] = [
   { href: "/", label: "Overview", icon: House, permission: "nav:overview" },
-  { href: "/competitors", label: "Leaderboard", icon: Trophy, engine: true, permission: "nav:competitors" },
   { href: "", label: "AI Assistant", icon: DepoiiAiMark, badge: "Soon", disabled: true },
 ];
 
 export const GROUPS: NavGroup[] = [
+  {
+    id: "prospect",
+    label: "Prospect",
+    items: [
+      { href: "/buildings", label: "Property", icon: Building2, engine: true, permission: "nav:buildings" },
+      { href: "/owners", label: "Owners & REITs", icon: Landmark, engine: true, permission: "nav:owners" },
+      { href: "/contractors", label: "Contractors", icon: HardHat, match: ["/contractors"], engine: true, permission: "nav:contractors" },
+      { href: "/permits", label: "Permit", icon: FileText, engine: true, permission: "nav:permits" },
+    ],
+  },
   {
     id: "leads",
     label: "Leads",
@@ -49,22 +61,14 @@ export const GROUPS: NavGroup[] = [
     ],
   },
   {
-    id: "prospect",
-    label: "Prospect and enrich",
-    items: [
-      { href: "/buildings", label: "Property", icon: Building2, engine: true, permission: "nav:buildings" },
-      { href: "/owners", label: "Owners & REITs", icon: Landmark, engine: true, permission: "nav:owners" },
-      { href: "/contractors", label: "Contractors", icon: HardHat, match: ["/contractors"], engine: true, permission: "nav:contractors" },
-      { href: "/permits", label: "Permit", icon: FileText, engine: true, permission: "nav:permits" },
-    ],
-  },
-  {
     id: "organization",
     label: "Organization",
     items: [
       { href: "/territory", label: "Territory Explorer", icon: MapPin, match: ["/territory"], permission: "nav:territory" },
       { href: "/claims", label: "My Claims", icon: Lock, match: ["/claims"], permission: "nav:claims" },
+      { href: "/wallet", label: "Credits & Usage", icon: Coins, match: ["/wallet"] },
       { href: "/outcomes", label: "Field Outcomes", icon: ClipboardCheck, permission: "nav:outcomes" },
+      { href: "/competitors", label: "Leaderboard", icon: Trophy, engine: true, permission: "nav:competitors" },
       { href: "/team", label: "Team", icon: Users, permission: "nav:team" },
       { href: "", label: "CRM", icon: Workflow, badge: "Soon", disabled: true, permission: "nav:crm" },
     ],
@@ -73,7 +77,7 @@ export const GROUPS: NavGroup[] = [
 
 export const FLAT_NAV: NavLink[] = [...TOP, ...GROUPS.flatMap((g) => g.items)];
 
-export const ENGINE_PATHS = [...TOP.filter((i) => i.engine).map((i) => i.href), ...GROUPS.flatMap((g) => g.items).filter((i) => i.engine).map((i) => i.href), "/territory", "/claims", "/pipeline", "/team", "/outcomes", "/crm", "/buildings", "/settings", "/login", "/admin", "/parcels", "/property", "/contractors", "/jobsites", "/multiphase", "/capital", "/dark-market", "/storm-targets", "/competitors", "/map", "/owners"];
+export const ENGINE_PATHS = [...TOP.filter((i) => i.engine).map((i) => i.href), ...GROUPS.flatMap((g) => g.items).filter((i) => i.engine).map((i) => i.href), "/territory", "/claims", "/wallet", "/upgrade", "/pipeline", "/team", "/outcomes", "/crm", "/buildings", "/settings", "/login", "/admin", "/parcels", "/property", "/contractors", "/jobsites", "/multiphase", "/capital", "/dark-market", "/storm-targets", "/competitors", "/map", "/owners"];
 
 export const SidebarPreview = createContext<{ path: string; go: (href: string) => void } | null>(null);
 
@@ -143,6 +147,7 @@ export function AccountMenu({ collapsed = false }: { collapsed?: boolean }) {
   const logout = async () => {
     const res = await fetch("/api/auth/logout", { method: "POST" });
     if (!res.ok) return;
+    invalidateMeCache();
     router.replace("/login");
     router.refresh();
   };
@@ -246,6 +251,7 @@ export function Sidebar({ defaultCollapsed }: { defaultCollapsed?: boolean } = {
   const [open, setOpen] = useState<Record<string, boolean>>(DEFAULT_OPEN);
   const [logoOn, setLogoOn] = useState(false);
   const [navReady, setNavReady] = useState(false);
+  const [lockedSection, setLockedSection] = useState<string | null>(null);
   const logoTimer = useRef(0);
 
   const [fromParam, setFromParam] = useState<string | null>(null);
@@ -312,7 +318,7 @@ export function Sidebar({ defaultCollapsed }: { defaultCollapsed?: boolean } = {
     return me.permissions.includes(perm);
   };
 
-  const orgLabel = navReady && me?.orgName?.trim() ? me.orgName.trim() : "Organization";
+  const orgLabel = me?.orgName?.trim() ? me.orgName.trim() : "Organization";
 
   const visibleTop = TOP.filter((link) => canAccess(link.permission));
   const visibleGroups = GROUPS.map((group) => ({
@@ -327,6 +333,8 @@ export function Sidebar({ defaultCollapsed }: { defaultCollapsed?: boolean } = {
   const rowBase = "group flex w-full items-center gap-2.5 h-8 px-2.5 overflow-hidden rounded-md text-[13.5px] font-medium whitespace-nowrap text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground transition-colors relative";
   const rowActive = "bg-sidebar-accent text-sidebar-foreground font-medium shadow-xs before:absolute before:left-0 before:top-1.5 before:bottom-1.5 before:w-[2.5px] before:bg-foreground before:rounded-r";
 
+  const enterpriseLocked = Boolean(me && !hasEnterpriseAccess(me.wallet, me.platformRole));
+
   const renderGroup = (group: NavGroup) => {
     const expanded = !collapsed && !!open[group.id];
     const showItems = collapsed || expanded;
@@ -338,6 +346,7 @@ export function Sidebar({ defaultCollapsed }: { defaultCollapsed?: boolean } = {
             {group.items.map((item) => {
               const ItemIcon = item.icon;
               const active = isActive(path, item, fromParam);
+              const isEnterpriseLocked = enterpriseLocked && isEnterpriseOnlyPath(item.href);
               if (item.disabled) {
                 return (
                   <div
@@ -359,6 +368,28 @@ export function Sidebar({ defaultCollapsed }: { defaultCollapsed?: boolean } = {
                       </span>
                     )}
                   </div>
+                );
+              }
+              if (isEnterpriseLocked) {
+                return (
+                  <button
+                    key={item.href}
+                    type="button"
+                    onClick={() => setLockedSection(item.label)}
+                    title={`${item.label} (Enterprise package only)`}
+                    className={cn(
+                      rowBase,
+                      "justify-between text-left text-muted-foreground/70 cursor-pointer",
+                    )}
+                  >
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      {ItemIcon && (
+                        <ItemIcon className="size-[17px] shrink-0 text-muted-foreground/70 group-hover:text-sidebar-foreground transition-colors" />
+                      )}
+                      <span className={cn(fade, "truncate")}>{item.label}</span>
+                    </div>
+                    <Lock className={cn(fade, "size-3.5 shrink-0 text-muted-foreground/70")} />
+                  </button>
                 );
               }
               return (
@@ -417,7 +448,7 @@ export function Sidebar({ defaultCollapsed }: { defaultCollapsed?: boolean } = {
     );
 
     return (
-      <div key={group.id} className="flex flex-col mt-2 first:mt-0">
+      <div key={group.id} className={cn("flex flex-col", group.id === "organization" ? "mt-auto pt-3" : "mt-2 first:mt-0")}>
         {buttonNode}
         {itemsNode}
       </div>
@@ -453,7 +484,7 @@ export function Sidebar({ defaultCollapsed }: { defaultCollapsed?: boolean } = {
       )}
 
       <nav data-tour="sidebar-nav" className="flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto px-2 py-2">
-        {/* Top items (Overview, Leaderboard, AI Assistant) with increased spacing */}
+        {/* Top items (Overview, AI Assistant) with increased spacing */}
         <div className="flex flex-col gap-1">
           {visibleTop.map((link) => {
             const Icon = link.icon;
@@ -491,8 +522,8 @@ export function Sidebar({ defaultCollapsed }: { defaultCollapsed?: boolean } = {
 
         {visibleGroups.map((g) => renderGroup(g))}
 
-        {navReady && me?.platformRole === "superadmin" && (
-          <div className="mt-auto border-t border-sidebar-border pt-2">
+        {me?.platformRole === "superadmin" && (
+          <div className={cn("border-t border-sidebar-border pt-2", visibleGroups.some((g) => g.id === "organization") ? "mt-2" : "mt-auto")}>
             <NavTo href={adminLink.href} title={adminLink.label} className={cn(rowBase, isActive(path, adminLink, fromParam) && rowActive)}>
               <Shield className="size-[17px] shrink-0 text-muted-foreground group-hover:text-sidebar-foreground transition-colors" />
               <span className={fade}>{adminLink.label}</span>
@@ -503,6 +534,11 @@ export function Sidebar({ defaultCollapsed }: { defaultCollapsed?: boolean } = {
       <div className="border-t border-sidebar-border p-2 flex flex-col gap-0.5">
         <AccountMenu collapsed={collapsed} />
       </div>
+      <EnterpriseLockDialog
+        open={Boolean(lockedSection)}
+        sectionName={lockedSection}
+        onClose={() => setLockedSection(null)}
+      />
     </aside>
   );
 }

@@ -8,17 +8,25 @@ import {
   Command, 
   Building2, 
   FileText, 
+  Lock,
   X
 } from "lucide-react";
 import { CitySelect } from "./app-shell";
 import { ThemeToggle } from "./theme-toggle";
+import { CoinBadge, UpgradeButton } from "@/components/coins/coin-badge";
+import { EnterpriseLockDialog } from "@/components/coins/enterprise-lock-dialog";
 import { HeaderTourButton } from "@/components/walkthrough";
+import { useMe } from "@/hooks/use-me";
+import { hasEnterpriseAccess, isEnterpriseOnlyPath } from "@/lib/packages";
 import { DepoiiMark } from "./depoii-logo";
 
 export function GlobalHeader() {
   const router = useRouter();
+  const me = useMe();
   const [cmdOpen, setCmdOpen] = useState(false);
   const [cmdQuery, setCmdQuery] = useState("");
+  const [lockedSection, setLockedSection] = useState<string | null>(null);
+  const enterpriseLocked = Boolean(me && !hasEnterpriseAccess(me.wallet, me.platformRole));
 
   // Keyboard shortcut listener for Cmd+K / Ctrl+K
   useEffect(() => {
@@ -35,8 +43,12 @@ export function GlobalHeader() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
-  const handleCommandSelect = (href: string) => {
+  const handleCommandSelect = (href: string, label?: string) => {
     setCmdOpen(false);
+    if (enterpriseLocked && isEnterpriseOnlyPath(href)) {
+      setLockedSection(label || null);
+      return;
+    }
     router.push(href);
   };
 
@@ -73,7 +85,9 @@ export function GlobalHeader() {
 
         {/* Right Tools & Indicators */}
         <div className="flex items-center gap-2 shrink-0">
-          {/* Header Tour & Theme */}
+          {/* Org Coin Wallet, Upgrade CTA, Header Tour & Theme */}
+          <CoinBadge />
+          <UpgradeButton />
           <HeaderTourButton />
           <ThemeToggle />
         </div>
@@ -118,25 +132,33 @@ export function GlobalHeader() {
               </button>
               <button
                 type="button"
-                onClick={() => handleCommandSelect("/pipeline")}
+                onClick={() => handleCommandSelect("/pipeline", "Hot Sheet")}
                 className="w-full px-2.5 py-2 rounded-lg flex items-center justify-between text-left text-xs text-muted-foreground hover:bg-accent hover:text-accent-foreground transition-colors cursor-pointer"
               >
                 <div className="flex items-center gap-2">
                   <FileText className="size-3.5 text-emerald-600 dark:text-[#B4E4D6]" />
                   <span>Opportunity Hot Sheet</span>
                 </div>
-                <span className="text-[10px] text-muted-foreground">/pipeline</span>
+                {enterpriseLocked ? (
+                  <Lock className="size-3 text-muted-foreground" />
+                ) : (
+                  <span className="text-[10px] text-muted-foreground">/pipeline</span>
+                )}
               </button>
               <button
                 type="button"
-                onClick={() => handleCommandSelect("/roof-aging")}
+                onClick={() => handleCommandSelect("/roof-aging", "Aging Roof")}
                 className="w-full px-2.5 py-2 rounded-lg flex items-center justify-between text-left text-xs text-muted-foreground hover:bg-accent hover:text-accent-foreground transition-colors cursor-pointer"
               >
                 <div className="flex items-center gap-2">
                   <span className="size-2 rounded-full bg-amber-500 dark:bg-[#FFCA88]" />
                   <span>Roof Aging Alarm Pipeline</span>
                 </div>
-                <span className="text-[10px] text-muted-foreground">/roof-aging</span>
+                {enterpriseLocked ? (
+                  <Lock className="size-3 text-muted-foreground" />
+                ) : (
+                  <span className="text-[10px] text-muted-foreground">/roof-aging</span>
+                )}
               </button>
               <button
                 type="button"
@@ -168,6 +190,11 @@ export function GlobalHeader() {
           </div>
         </div>
       )}
+      <EnterpriseLockDialog
+        open={Boolean(lockedSection)}
+        sectionName={lockedSection}
+        onClose={() => setLockedSection(null)}
+      />
     </>
   );
 }

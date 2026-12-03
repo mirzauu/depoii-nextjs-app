@@ -11,6 +11,8 @@ const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 import { AppShell } from "@/components/app-shell";
 import { DepoiiProvider } from "@/components/depoii-provider";
 import { VisitorTracker } from "@/components/visitor-tracker";
+import { MeProvider } from "@/hooks/use-me";
+import { getInitialMe } from "@/lib/me-server";
 import "maplibre-gl/dist/maplibre-gl.css";
 import "./globals.css";
 
@@ -33,7 +35,8 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const initialMe = await getInitialMe();
   return (
     <html lang="en" className={`${plusJakarta.variable} ${inter.variable} ${geistSans.variable} ${geistMono.variable} h-full antialiased`} suppressHydrationWarning>
       <head>
@@ -41,9 +44,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="min-h-full font-sans" suppressHydrationWarning>
         <VisitorTracker />
-        <DepoiiProvider>
-          <AppShell>{children}</AppShell>
-        </DepoiiProvider>
+        <MeProvider initialMe={initialMe}>
+          <DepoiiProvider>
+            <AppShell>{children}</AppShell>
+          </DepoiiProvider>
+        </MeProvider>
       </body>
     </html>
   );

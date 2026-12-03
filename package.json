@@ -11,6 +11,7 @@
     "test:live": "vitest run src/lib/live/smoke.live.test.ts"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1182.0",
     "@base-ui/react": "^1.8.0",
     "@turf/turf": "^7.4.0",
     "cesium": "^1.146.0",

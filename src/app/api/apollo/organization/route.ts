@@ -6,12 +6,24 @@ export const dynamic = "force-dynamic";
 
 export async function GET(req: Request) {
   try {
-    await requireUser();
+    const user = await requireUser();
     const { searchParams } = new URL(req.url);
     const domain = searchParams.get("domain");
+    const parcelId = searchParams.get("parcelId");
 
     if (!domain) {
       return NextResponse.json({ error: "Missing domain query parameter" }, { status: 400 });
+    }
+
+    if (user.platformRole !== "superadmin" && parcelId) {
+      const { getOrgUnlockSet } = await import("@/lib/coins");
+      const unlockMap = await getOrgUnlockSet(user.orgId, "parcel", [parcelId]);
+      if (!unlockMap.get(parcelId)?.has("owner_entity")) {
+        return NextResponse.json(
+          { error: "Unlock Owner & Corporate Entity to view company intelligence.", code: "LOCKED" },
+          { status: 402 }
+        );
+      }
     }
 
     const org = await enrichApolloOrganization(domain);
@@ -25,11 +37,12 @@ export async function GET(req: Request) {
       creditsConsumed: 0,
       organization: org,
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("[Apollo Org Route Error]:", error);
-    const status = error.status || 500;
+    const status = typeof error === "object" && error && "status" in error ? Number((error as { status?: unknown }).status) || 500 : 500;
+    const message = error instanceof Error ? error.message : "Failed to fetch organization details";
     return NextResponse.json(
-      { error: error.message || "Failed to fetch organization details" },
+      { error: message },
       { status: status === 401 ? 401 : 500 }
     );
   }

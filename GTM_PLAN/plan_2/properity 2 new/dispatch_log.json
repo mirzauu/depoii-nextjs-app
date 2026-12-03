@@ -1,0 +1,624 @@
+[
+  {
+    "id": 1,
+    "company": "Shepherd Roofing & Renovations",
+    "to_email": "david@shepherdroofingrenovations.com",
+    "status": "sent",
+    "account": "alimirza@getdepoii.com"
+  },
+  {
+    "id": 2,
+    "company": "Priority Contracting and Roofing",
+    "to_email": "office@priorityroofs.com",
+    "status": "sent",
+    "account": "alimirza@getdepoii.com"
+  },
+  {
+    "id": 3,
+    "company": "Blue Hammer Roofing",
+    "to_email": "nehal@bluehammerroofing.com",
+    "status": "sent",
+    "account": "alimirza@getdepoii.com"
+  },
+  {
+    "id": 4,
+    "company": "Stronghouse Solutions, LLC",
+    "to_email": "customercare@stronghousebrands.com",
+    "status": "sent",
+    "account": "alimirza@getdepoii.com"
+  },
+  {
+    "id": 5,
+    "company": "Pro Builders Roofing LLC",
+    "to_email": "info@probuildersroofing.com",
+    "status": "sent",
+    "account": "alimirza@getdepoii.com"
+  },
+  {
+    "id": 6,
+    "company": "Eagle Feathers Roofing",
+    "to_email": "mitch@eaglefeathers.pro",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com"
+  },
+  {
+    "id": 7,
+    "company": "Alpha Exteriors and Construction, LLC",
+    "to_email": "info@alphaeac.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com"
+  },
+  {
+    "id": 8,
+    "company": "HomeOver General Contractors",
+    "to_email": "info@homeovercontractors.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com"
+  },
+  {
+    "id": 9,
+    "company": "Pineapple Roofing LLC",
+    "to_email": "support@pineappleroofingllc.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com"
+  },
+  {
+    "id": 10,
+    "company": "Birch Roofing Systems",
+    "to_email": "cbirch@birchroofingsystems.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com"
+  },
+  {
+    "id": 11,
+    "company": "Absolute Roofing & Waterproofing",
+    "to_email": "dustin@absoluterooftx.net",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com"
+  },
+  {
+    "id": 12,
+    "company": "Summit Solutions Roofing and Construction",
+    "to_email": "jason@roofsbysummit.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com"
+  },
+  {
+    "id": 13,
+    "company": "JL Contractors DFW",
+    "to_email": "cathy@jlcontractorsdfw.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com"
+  },
+  {
+    "id": 14,
+    "company": "T Rock Roofing & Construction LLC",
+    "to_email": "office@trockgc.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com"
+  },
+  {
+    "id": 15,
+    "company": "D. Bassett Roofing & Renovation, LLC",
+    "to_email": "don@dbassettroofing.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com"
+  },
+  {
+    "id": 16,
+    "company": "Glick Roofing Systems LLC",
+    "to_email": "ephraim@glickroofing.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com"
+  },
+  {
+    "id": 17,
+    "company": "Luxe Roofing Solutions",
+    "to_email": "zgrandell@sbcglobal.net",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com"
+  },
+  {
+    "id": 18,
+    "company": "Roof Time General Contractors",
+    "to_email": "scott@rooftimegc.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com"
+  },
+  {
+    "id": 19,
+    "company": "HK ROOFING",
+    "to_email": "henry.kieu@hkroofingconstruction.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com"
+  },
+  {
+    "id": 20,
+    "company": "Quick Roofing, LLC",
+    "to_email": "ken@quickroofing.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com"
+  },
+  {
+    "id": 21,
+    "company": "Becker Roofing and Exteriors, LLC",
+    "to_email": "sean@brexteriors.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com",
+    "sent_at": "2026-11-30T14:11:25.296Z"
+  },
+  {
+    "id": 22,
+    "company": "S&B Roofing Company",
+    "to_email": "admin@snbroofing.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com",
+    "sent_at": "2026-11-30T14:13:13.673Z"
+  },
+  {
+    "id": 23,
+    "company": "Anderson Roofing, Inc.",
+    "to_email": "mark@andersonroofstexas.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com",
+    "sent_at": "2026-11-30T14:14:52.595Z"
+  },
+  {
+    "id": 24,
+    "company": "Top Source, LLC",
+    "to_email": "john@topsourcetx.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com",
+    "sent_at": "2026-11-30T14:16:34.149Z"
+  },
+  {
+    "id": 25,
+    "company": "DFW Roofing Pro, LLC",
+    "to_email": "blake@dfwroofingpro.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com",
+    "sent_at": "2026-11-30T14:18:31.563Z"
+  },
+  {
+    "id": 26,
+    "company": "Lone Star Roofing & General Contractors, LLC",
+    "to_email": "mariom@lonestarroofinggc.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com",
+    "sent_at": "2026-11-30T14:20:21.507Z"
+  },
+  {
+    "id": 27,
+    "company": "StazOn Roofing, Inc.",
+    "to_email": "paulg@stazonroof.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com",
+    "sent_at": "2026-11-30T14:22:03.249Z"
+  },
+  {
+    "id": 28,
+    "company": "Storm Warrior Roofing & Construction LLC",
+    "to_email": "info@stormwarriorroofing.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com",
+    "sent_at": "2026-11-30T14:24:03.141Z"
+  },
+  {
+    "id": 29,
+    "company": "Phoenix Contracting Solutions",
+    "to_email": "tyler@phoenixdfw.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com",
+    "sent_at": "2026-11-30T14:25:52.840Z"
+  },
+  {
+    "id": 30,
+    "company": "Longhorn Commercial Roofing, LLC",
+    "to_email": "info@longhorncr.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com",
+    "sent_at": "2026-11-30T14:27:52.440Z"
+  },
+  {
+    "id": 31,
+    "company": "X Roofing & Solar",
+    "to_email": "info@xroofingandsolar.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com",
+    "sent_at": "2026-11-30T14:29:45.570Z"
+  },
+  {
+    "id": 32,
+    "company": "Hummer & Haul Services",
+    "to_email": "info@hhroofers.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com",
+    "sent_at": "2026-11-30T14:31:28.574Z"
+  },
+  {
+    "id": 33,
+    "company": "ER Roofing & General Contractors LLC",
+    "to_email": "NO_PUBLIC_EMAIL",
+    "status": "skipped_no_email",
+    "account": null
+  },
+  {
+    "id": 34,
+    "company": "Hammertime General Contracting",
+    "to_email": "hello@hammertime.co",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com",
+    "sent_at": "2026-11-30T14:33:16.496Z"
+  },
+  {
+    "id": 35,
+    "company": "Roof Rx, Inc",
+    "to_email": "info@roofrxdfw.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com",
+    "sent_at": "2026-11-30T14:34:58.538Z"
+  },
+  {
+    "id": 36,
+    "company": "Mesquite Roofing & Construction",
+    "to_email": "mesquiteroofingandconstruction@gmail.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com",
+    "sent_at": "2026-11-30T14:36:42.506Z"
+  },
+  {
+    "id": 37,
+    "company": "Sunrax Roofing & General Contractors LLC",
+    "to_email": "info@sunraxroofing.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com",
+    "sent_at": "2026-11-30T14:38:28.305Z"
+  },
+  {
+    "id": 38,
+    "company": "Nelson Roofing Company",
+    "to_email": "nelsonroofingcompany@gmail.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com",
+    "sent_at": "2026-11-30T14:40:18.281Z"
+  },
+  {
+    "id": 39,
+    "company": "JA Construction Services",
+    "to_email": "NO_PUBLIC_EMAIL",
+    "status": "skipped_no_email",
+    "account": null
+  },
+  {
+    "id": 40,
+    "company": "Rushing Roofing & Contracting LLC",
+    "to_email": "rushingroofingllc@gmail.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com",
+    "sent_at": "2026-11-30T14:42:00.282Z"
+  },
+  {
+    "id": 41,
+    "company": "Blue Roofing, LLC",
+    "to_email": "andrew@roof.blue",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com",
+    "sent_at": "2026-11-30T14:43:40.977Z"
+  },
+  {
+    "id": 42,
+    "company": "Precision Reconstruction Group, LLC",
+    "to_email": "info@precisionreconstructiongroup.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com",
+    "sent_at": "2026-11-30T14:45:29.660Z"
+  },
+  {
+    "id": 43,
+    "company": "CLC Roofing, Inc.",
+    "to_email": "info@clcroofing.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com",
+    "sent_at": "2026-11-30T14:47:12.328Z"
+  },
+  {
+    "id": 44,
+    "company": "JayCo Roofing and Restoration, LLC",
+    "to_email": "info@jaycoroofing.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com",
+    "sent_at": "2026-11-30T14:49:03.577Z"
+  },
+  {
+    "id": 45,
+    "company": "Riddle Brothers Roofing and Construction",
+    "to_email": "info@rbrc.net",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com",
+    "sent_at": "2026-11-30T14:50:44.696Z"
+  },
+  {
+    "id": 46,
+    "company": "3 Kings Roofing LLC",
+    "to_email": "dustin@3kingsroofing.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com",
+    "sent_at": "2026-11-30T14:52:33.899Z"
+  },
+  {
+    "id": 47,
+    "company": "Authentic Roofing",
+    "to_email": "info@authenticroofing.net",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com",
+    "sent_at": "2026-11-30T14:54:16.425Z"
+  },
+  {
+    "id": 48,
+    "company": "Up To Date Roofing and Construction, LLC",
+    "to_email": "james@uptodateroofing.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com",
+    "sent_at": "2026-11-30T14:56:04.504Z"
+  },
+  {
+    "id": 49,
+    "company": "Redbird Roofing",
+    "to_email": "sales@redbirdroofingtx.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com",
+    "sent_at": "2026-11-30T14:57:49.962Z"
+  },
+  {
+    "id": 50,
+    "company": "Reign Roofing and Construction, LLC",
+    "to_email": "company@reignroofing.net",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com",
+    "sent_at": "2026-11-30T14:59:43.712Z"
+  },
+  {
+    "id": 51,
+    "company": "MyPro Construction and Roofing",
+    "to_email": "office@myproconstruction.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com",
+    "sent_at": "2026-11-30T15:01:41.000Z"
+  },
+  {
+    "id": 52,
+    "company": "REVIVE Contracting, LLC",
+    "to_email": "info@revivingtoday.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com",
+    "sent_at": "2026-11-30T15:04:03.990Z"
+  },
+  {
+    "id": 53,
+    "company": "Sonova Construction",
+    "to_email": "info@sonovaconstruction.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com",
+    "sent_at": "2026-11-30T15:06:06.226Z"
+  },
+  {
+    "id": 54,
+    "company": "Lone Oak Roofing & Construction LLC",
+    "to_email": "info@loneoakroofing.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com",
+    "sent_at": "2026-11-30T15:38:21.780Z"
+  },
+  {
+    "id": 55,
+    "company": "HTX Roofing and Exteriors",
+    "to_email": "christian@roofwithhtx.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com",
+    "sent_at": "2026-11-30T15:39:47.862Z"
+  },
+  {
+    "id": 56,
+    "company": "Divine Construct LLC",
+    "to_email": "info@divineconstruct.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com",
+    "sent_at": "2026-11-30T15:45:08.039Z"
+  },
+  {
+    "id": 57,
+    "company": "Precision Roofing Group",
+    "to_email": "info@theprecisionroofinggroup.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com",
+    "sent_at": "2026-11-30T15:46:34.227Z"
+  },
+  {
+    "id": 58,
+    "company": "JP Rodriguez Construction Inc",
+    "to_email": "juanito@jprconstructioninc.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com",
+    "sent_at": "2026-11-30T15:48:01.991Z"
+  },
+  {
+    "id": 59,
+    "company": "Helsley Roofing Company",
+    "to_email": "info@helsleyroofing.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com",
+    "sent_at": "2026-11-30T15:49:29.919Z"
+  },
+  {
+    "id": 60,
+    "company": "Greenco Construction Services",
+    "to_email": "contact@greencoservices.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com",
+    "sent_at": "2026-11-30T15:50:56.677Z"
+  },
+  {
+    "id": 61,
+    "company": "NTC Roofing",
+    "to_email": "david@ntxcroofing.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com",
+    "sent_at": "2026-11-30T15:52:29.558Z"
+  },
+  {
+    "id": 62,
+    "company": "Rainstone Roofing Company, LLC",
+    "to_email": "info@rainstoneroofing.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com",
+    "sent_at": "2026-11-30T15:53:58.848Z"
+  },
+  {
+    "id": 63,
+    "company": "Montesco General Contractors LLC",
+    "to_email": "admin@montescogc.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com",
+    "sent_at": "2026-11-30T15:55:25.159Z"
+  },
+  {
+    "id": 64,
+    "company": "Optic Home Solutions",
+    "to_email": "randall.opticsolutions@gmail.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com",
+    "sent_at": "2026-11-30T15:56:51.456Z"
+  },
+  {
+    "id": 65,
+    "company": "Red White and Roofing",
+    "to_email": "sales@redwhiteandroofing.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com",
+    "sent_at": "2026-11-30T15:58:18.684Z"
+  },
+  {
+    "id": 66,
+    "company": "Texas Roofing & Construction Inc.",
+    "to_email": "sales@roofingnorthtexas.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com",
+    "sent_at": "2026-11-30T16:00:07.594Z"
+  },
+  {
+    "id": 67,
+    "company": "Presidio Roofing Company of Flower Mound",
+    "to_email": "NO_PUBLIC_EMAIL",
+    "status": "skipped_no_email",
+    "account": null
+  },
+  {
+    "id": 68,
+    "company": "Deluxe Roofing and Construction, LLC",
+    "to_email": "chad@deluxeroofingdfw.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com",
+    "sent_at": "2026-11-30T16:01:34.687Z"
+  },
+  {
+    "id": 69,
+    "company": "Gotcha Covered Contracting",
+    "to_email": "NO_PUBLIC_EMAIL",
+    "status": "skipped_no_email",
+    "account": null
+  },
+  {
+    "id": 70,
+    "company": "Mike Huddleston Roofing Systems, LLC",
+    "to_email": "ladder@mhhroofing.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com",
+    "sent_at": "2026-11-30T16:03:00.789Z"
+  },
+  {
+    "id": 71,
+    "company": "High Performance Restoration, LLC",
+    "to_email": "info@hprtexas.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com",
+    "sent_at": "2026-11-30T16:04:24.630Z"
+  },
+  {
+    "id": 72,
+    "company": "Jimco Roofing",
+    "to_email": "NO_PUBLIC_EMAIL",
+    "status": "skipped_no_email",
+    "account": null
+  },
+  {
+    "id": 73,
+    "company": "Status Roofing LLC",
+    "to_email": "kyle@statusroofingllc.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com",
+    "sent_at": "2026-11-30T16:05:54.766Z"
+  },
+  {
+    "id": 74,
+    "company": "Rowley Roofing & Construction, Inc.",
+    "to_email": "info@rowleyroofing.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com",
+    "sent_at": "2026-11-30T16:07:21.954Z"
+  },
+  {
+    "id": 75,
+    "company": "Radiant Roofing",
+    "to_email": "NO_PUBLIC_EMAIL",
+    "status": "skipped_no_email",
+    "account": null
+  },
+  {
+    "id": 76,
+    "company": "Dorsey's Unlimited Construction",
+    "to_email": "info@dorseysales.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com",
+    "sent_at": "2026-11-30T16:09:17.503Z"
+  },
+  {
+    "id": 77,
+    "company": "41:10 Construction Group, LLC",
+    "to_email": "info@4110construction.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com",
+    "sent_at": "2026-11-30T16:10:41.848Z"
+  },
+  {
+    "id": 78,
+    "company": "Waters Custom Roofing Inc",
+    "to_email": "donniewaters@att.net",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com",
+    "sent_at": "2026-11-30T16:12:05.768Z"
+  },
+  {
+    "id": 79,
+    "company": "Kennedy Restoration and Roofing, LLC",
+    "to_email": "customerservice@kennedyroofs.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com",
+    "sent_at": "2026-11-30T16:14:09.213Z"
+  },
+  {
+    "id": 80,
+    "company": "Bauer Roofing and Construction",
+    "to_email": "roofing@bauercontracting.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com",
+    "sent_at": "2026-11-30T16:15:37.233Z"
+  },
+  {
+    "id": 81,
+    "company": "RoofDog LLC",
+    "to_email": "woof@roofdog.com",
+    "status": "sent",
+    "account": "mirzamailbox0@gmail.com",
+    "sent_at": "2026-11-30T16:17:00.900Z"
+  }
+]

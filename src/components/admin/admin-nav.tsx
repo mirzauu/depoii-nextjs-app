@@ -7,9 +7,11 @@ import { cn } from "cn";
 const LINKS = [
   { href: "/admin", label: "Overview" },
   { href: "/admin/territories", label: "Territories & Claims" },
+  { href: "/admin/packages", label: "Packages & Coins" },
   { href: "/admin/analytics", label: "Analytics" },
   { href: "/admin/organizations", label: "Organizations" },
   { href: "/admin/users", label: "Users" },
+  { href: "/admin/shares", label: "Shared Links" },
   { href: "/admin/activity", label: "Activity" },
 ];
 

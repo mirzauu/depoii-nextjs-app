@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { Lock } from "lucide-react";
 import { EngineLayout, EngineState, Filter, Kpis, RiskBadge, filterField, useDebounced } from "@/components/engine-layout";
+import { getScopeCost, hasUnlockedScope } from "@/components/coins/unlock-gate";
 import { useEngine } from "@/components/use-engine";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { mapExposure, mapSwaths } from "@/lib/engine-api";
@@ -71,7 +73,22 @@ export default function StormTargetsPage() {
                   ) : <span className="font-medium">{t.address}</span>}
                   <span className="block text-xs text-muted-foreground">{[t.city, t.state].filter(Boolean).join(", ")}{t.sqft ? ` · ${num(t.sqft)} sq ft` : ""}</span>
                 </TableCell>
-                <TableCell className="hidden max-w-48 truncate lg:table-cell">{t.owner || "Not on record"}</TableCell>
+                <TableCell className="hidden max-w-48 truncate lg:table-cell">
+                  {hasUnlockedScope(t._unlock, "owner_entity") ? (
+                    t.owner || "Not on record"
+                  ) : (
+                    <span
+                      title={`Uses ${getScopeCost(t._unlock, "owner_entity", 3)} credit`}
+                      aria-label={`Uses ${getScopeCost(t._unlock, "owner_entity", 3)} credit`}
+                      className="group/lock relative inline-flex size-6 items-center justify-center rounded border border-[#EA580C]/40 bg-[#FFEDD5]/85 text-[#9A3412] dark:border-[#F97316]/35 dark:bg-[#EA580C]/15 dark:text-[#FB923C]"
+                    >
+                      <Lock className="size-3" />
+                      <span className="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 hidden group-hover/lock:block whitespace-nowrap rounded border border-border bg-popover px-2 py-0.5 text-[11px] font-medium text-popover-foreground shadow-sm z-30">
+                        Uses {getScopeCost(t._unlock, "owner_entity", 3)} credit
+                      </span>
+                    </span>
+                  )}
+                </TableCell>
                 <TableCell className="hidden md:table-cell">
                   {t.storm || "—"}
                   {t.stormDate && <span className="block text-xs text-muted-foreground">{shortDate(t.stormDate)}</span>}

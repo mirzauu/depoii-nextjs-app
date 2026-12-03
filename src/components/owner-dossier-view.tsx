@@ -29,6 +29,9 @@ import {
   X,
 } from "lucide-react";
 import { ParcelDetailDrawer } from "@/components/parcel-detail-drawer";
+import { UnlockActionButton, UnlockGate, getScopeCost, hasUnlockedScope } from "@/components/coins/unlock-gate";
+import { refreshMe } from "@/hooks/use-me";
+import type { UnlockMeta } from "@/lib/redaction";
 import { num, usd } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
@@ -52,6 +55,8 @@ export interface OwnerDetailData {
   totalAssessedValuationFormatted: string;
   agingRoofsCount: number;
   hailExposedCount: number;
+  portfolioCount?: number;
+  _unlock?: UnlockMeta;
   contacts: Array<{
     id: string;
     fullName: string;
@@ -65,6 +70,9 @@ export interface OwnerDetailData {
     phoneType?: string;
     linkedinUrl?: string;
     isPrimaryDecisionMaker: boolean;
+    hasEmail?: boolean;
+    hasPhone?: boolean;
+    unlockedScopes?: string[];
   }>;
   parcels: Array<{
     id: string;
@@ -108,8 +116,9 @@ export function OwnerDossierView({
 
   const [activeTab, setActiveTab] = useState<TabId>("portfolio");
   const [selectedParcelId, setSelectedParcelId] = useState<string | null>(null);
-  const [revealedContacts, setRevealedContacts] = useState<Set<string>>(new Set());
   const [copiedText, setCopiedText] = useState<string | null>(null);
+  const [contactError, setContactError] = useState<string | null>(null);
+  const [reloadNonce, setReloadNonce] = useState(0);
 
   // Left pane accordions
   const [profileOpen, setProfileOpen] = useState(true);
@@ -141,17 +150,15 @@ export function OwnerDossierView({
         setError(err instanceof Error ? err.message : "Failed to load owner profile");
       })
       .finally(() => setLoading(false));
-  }, [ownerId]);
+  }, [ownerId, reloadNonce]);
+
+  const reloadOwner = () => setReloadNonce((n) => n + 1);
 
   const handleCopy = (text: string) => {
     if (!text) return;
     navigator.clipboard?.writeText(text);
     setCopiedText(text);
     setTimeout(() => setCopiedText(null), 2000);
-  };
-
-  const handleRevealContact = (id: string) => {
-    setRevealedContacts((prev) => new Set([...prev, id]));
   };
 
   const headquartersLine = useMemo(() => {
@@ -640,6 +647,23 @@ export function OwnerDossierView({
           {/* TAB 1: PORTFOLIO BUILDINGS TABLE */}
           {activeTab === "portfolio" && (
             <div className="space-y-4">
+              <UnlockGate
+                meta={data._unlock}
+                scope="owner_portfolio"
+                targetType="owner"
+                targetId={data.id}
+                title="Corporate Owner Identity & Full Portfolio Rollup Locked"
+                description="Unlock the canonical REIT/owner identity, corporate headquarters address, and the complete list of commercial buildings in your subscribed territories."
+                highlights={[
+                  `${data.portfolioCount ?? data.totalProperties} Portfolio Buildings`,
+                  data.totalBuildingSqftFormatted,
+                  `${data.agingRoofsCount} Aging Roofs`,
+                ]}
+                onUnlocked={() => {
+                  refreshMe().catch(() => {});
+                  reloadOwner();
+                }}
+              >
               <div className="rounded-xl border border-border bg-white dark:bg-[#1c1c18] overflow-hidden shadow-xs">
                 {/* Table Header Filter Toolbar */}
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-3">
@@ -748,6 +772,7 @@ export function OwnerDossierView({
                   </table>
                 </div>
               </div>
+              </UnlockGate>
             </div>
           )}
 
@@ -766,6 +791,12 @@ export function OwnerDossierView({
                   </div>
                 </div>
 
+                {contactError && (
+                  <div className="mt-3 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-700 dark:text-amber-300">
+                    {contactError}
+                  </div>
+                )}
+
                 {data.contacts.length === 0 ? (
                   <div className="py-12 text-center text-xs text-muted-foreground">
                     No verified contacts listed for this corporate entity yet.
@@ -773,7 +804,11 @@ export function OwnerDossierView({
                 ) : (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-4">
                     {data.contacts.map((contact) => {
-                      const isRevealed = revealedContacts.has(contact.id);
+                      const isSuper = Boolean(data._unlock?.isSuperAdmin);
+                      const emailUnlocked = isSuper || Boolean(contact.email) || Boolean(contact.unlockedScopes?.includes("contact_email"));
+                      const phoneUnlocked = isSuper || Boolean(contact.phone) || Boolean(contact.unlockedScopes?.includes("contact_phone"));
+                      const emailCost = getScopeCost(data._unlock, "contact_email", 2);
+                      const phoneCost = getScopeCost(data._unlock, "contact_phone", 10);
                       const initial = contact.fullName ? contact.fullName.charAt(0) : "D";
 
                       return (
@@ -803,61 +838,75 @@ export function OwnerDossierView({
                             </div>
                           </div>
 
-                          {/* Contact Details / Reveal Area */}
+                          {/* Contact Details / Coin Reveal Area */}
                           <div className="pt-2 border-t border-border/60 text-xs space-y-2">
-                            {isRevealed ? (
-                              <div className="space-y-1.5 font-mono text-[11px]">
-                                {contact.phone && (
-                                  <div className="flex items-center justify-between bg-white dark:bg-[#1c1c18] border border-border p-2 rounded">
-                                    <div className="flex items-center gap-2 text-foreground">
-                                      <Phone className="size-3 text-emerald-600 dark:text-emerald-400" />
-                                      <span>{contact.phone}</span>
-                                    </div>
-                                    <button
-                                      type="button"
-                                      onClick={() => handleCopy(contact.phone!)}
-                                      className="text-neutral-400 hover:text-foreground cursor-pointer"
-                                      title="Copy phone"
-                                    >
-                                      {copiedText === contact.phone ? <Check className="size-3 text-emerald-500" /> : <Copy className="size-3" />}
-                                    </button>
+                            <div className="space-y-1.5 font-mono text-[11px]">
+                              {contact.phone ? (
+                                <div className="flex items-center justify-between bg-white dark:bg-[#1c1c18] border border-border p-2 rounded">
+                                  <div className="flex items-center gap-2 text-foreground">
+                                    <Phone className="size-3 text-emerald-600 dark:text-emerald-400" />
+                                    <span>{contact.phone}</span>
                                   </div>
-                                )}
-                                {contact.email && (
-                                  <div className="flex items-center justify-between bg-white dark:bg-[#1c1c18] border border-border p-2 rounded">
-                                    <div className="flex items-center gap-2 text-foreground truncate pr-2">
-                                      <Mail className="size-3 text-sky-600 dark:text-sky-400 shrink-0" />
-                                      <span className="truncate">{contact.email}</span>
-                                    </div>
-                                    <button
-                                      type="button"
-                                      onClick={() => handleCopy(contact.email!)}
-                                      className="text-neutral-400 hover:text-foreground cursor-pointer shrink-0"
-                                      title="Copy email"
-                                    >
-                                      {copiedText === contact.email ? <Check className="size-3 text-emerald-500" /> : <Copy className="size-3" />}
-                                    </button>
-                                  </div>
-                                )}
-                              </div>
-                            ) : (
-                              <div className="flex items-center justify-between bg-white dark:bg-[#1c1c18] border border-dashed border-border p-2 rounded">
-                                <div className="space-y-0.5">
-                                  <p className="text-[11px] text-muted-foreground">Direct phone & corporate email</p>
-                                  <p className="text-[10px] text-emerald-600 dark:text-emerald-400 font-medium">
-                                    Verified Deliverable Contact
-                                  </p>
+                                  <button
+                                    type="button"
+                                    onClick={() => handleCopy(contact.phone!)}
+                                    className="text-neutral-400 hover:text-foreground cursor-pointer"
+                                    title="Copy phone"
+                                  >
+                                    {copiedText === contact.phone ? <Check className="size-3 text-emerald-500" /> : <Copy className="size-3" />}
+                                  </button>
                                 </div>
-                                <button
-                                  type="button"
-                                  onClick={() => handleRevealContact(contact.id)}
-                                  className="inline-flex items-center gap-1.5 rounded bg-neutral-900 text-white dark:bg-white dark:text-neutral-950 px-2.5 py-1 text-[11px] font-semibold hover:bg-neutral-800 transition-colors cursor-pointer"
-                                >
-                                  <Lock className="size-3" />
-                                  <span>Reveal Contact</span>
-                                </button>
-                              </div>
-                            )}
+                              ) : !phoneUnlocked && contact.hasPhone ? (
+                                <div className="flex items-center justify-between bg-white dark:bg-[#1c1c18] border border-dashed border-border p-2 rounded font-sans">
+                                  <span className="text-[11px] text-muted-foreground">Direct / Mobile Phone</span>
+                                  <UnlockActionButton
+                                    targetType="owner_contact"
+                                    targetId={contact.id}
+                                    actionKey="contact_phone"
+                                    label="Reveal Phone"
+                                    cost={phoneCost}
+                                    onUnlocked={() => {
+                                      setContactError(null);
+                                      reloadOwner();
+                                    }}
+                                    onInsufficientCoins={(info) => setContactError(info.error)}
+                                  />
+                                </div>
+                              ) : null}
+
+                              {contact.email ? (
+                                <div className="flex items-center justify-between bg-white dark:bg-[#1c1c18] border border-border p-2 rounded">
+                                  <div className="flex items-center gap-2 text-foreground truncate pr-2">
+                                    <Mail className="size-3 text-sky-600 dark:text-sky-400 shrink-0" />
+                                    <span className="truncate">{contact.email}</span>
+                                  </div>
+                                  <button
+                                    type="button"
+                                    onClick={() => handleCopy(contact.email!)}
+                                    className="text-neutral-400 hover:text-foreground cursor-pointer shrink-0"
+                                    title="Copy email"
+                                  >
+                                    {copiedText === contact.email ? <Check className="size-3 text-emerald-500" /> : <Copy className="size-3" />}
+                                  </button>
+                                </div>
+                              ) : !emailUnlocked && contact.hasEmail ? (
+                                <div className="flex items-center justify-between bg-white dark:bg-[#1c1c18] border border-dashed border-border p-2 rounded font-sans">
+                                  <span className="text-[11px] text-muted-foreground">Verified Work Email</span>
+                                  <UnlockActionButton
+                                    targetType="owner_contact"
+                                    targetId={contact.id}
+                                    actionKey="contact_email"
+                                    label="Reveal Email"
+                                    cost={emailCost}
+                                    onUnlocked={() => {
+                                      setContactError(null);
+                                      reloadOwner();
+                                    }}
+                                    onInsufficientCoins={(info) => setContactError(info.error)}
+                                  />
+                                </div>
+                              ) : null}
+                            </div>
 
                             {contact.linkedinUrl && (
                               <div className="pt-0.5">

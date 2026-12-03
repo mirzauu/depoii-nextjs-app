@@ -1,6 +1,7 @@
 import { randomBytes } from "node:crypto";
 import { recordActivity } from "@/lib/activity";
 import { createUser, loginLinkStatus, setUserPassword } from "@/lib/auth";
+import { assignPackageToNewOrg, ensureCoinsSchema, getOrgLedger, listPackages } from "@/lib/coins";
 import { query, queryOne } from "@/lib/pg";
 import { getOrgContractor } from "@/lib/contractor-intelligence";
 import { computeOrgTurfProfile } from "@/lib/turf-profiler";
@@ -130,7 +131,13 @@ type OrgSql = {
   disabled: number;
   created_at: string;
   subscription_tier: string;
+  package_id?: string | null;
+  package_name?: string | null;
+  monthly_coins?: number;
+  bonus_coins?: number;
+  period_ends_at?: string | null;
   max_active_claims: number;
+  max_monthly_claims?: number;
   members: number;
   leads: number;
   outcomes: number;
@@ -151,13 +158,22 @@ function mapOrg(row: OrgSql) {
   } else if (typeof row.active_subscriptions === "string") {
     try { activeSubs = JSON.parse(row.active_subscriptions); } catch {}
   }
+  const monthlyCoins = Number(row.monthly_coins || 0);
+  const bonusCoins = Number(row.bonus_coins || 0);
   return {
     id: row.id,
     name: row.name,
     disabled: Boolean(row.disabled),
     createdAt: row.created_at,
     subscriptionTier: row.subscription_tier || "shared_intelligence",
+    packageId: row.package_id || null,
+    packageName: row.package_name || null,
+    monthlyCoins,
+    bonusCoins,
+    totalCoins: monthlyCoins + bonusCoins,
+    periodEndsAt: row.period_ends_at ? String(row.period_ends_at) : null,
     maxActiveClaims: Number(row.max_active_claims || 0),
+    maxMonthlyClaims: Number(row.max_monthly_claims || 0),
     members: Number(row.members),
     leads: Number(row.leads),
     outcomes: Number(row.outcomes),
@@ -173,7 +189,9 @@ function mapOrg(row: OrgSql) {
 }
 
 const ORG_LIST_SQL = `
-  SELECT o.id, o.name, o.disabled, o.created_at, o.subscription_tier, o.max_active_claims,
+  SELECT o.id, o.name, o.disabled, o.created_at, o.subscription_tier,
+    o.package_id, pkg.name AS package_name, o.monthly_coins, o.bonus_coins, o.period_ends_at::text,
+    o.max_active_claims, o.max_monthly_claims,
     (SELECT COUNT(*) FROM app.memberships m WHERE m.org_id = o.id) AS members,
     (SELECT COUNT(*) FROM app.leads l WHERE l.org_id = o.id) AS leads,
     (SELECT COUNT(*) FROM app.field_outcomes f WHERE f.org_id = o.id) AS outcomes,
@@ -198,10 +216,12 @@ const ORG_LIST_SQL = `
     c.total_valuation AS contractor_valuation,
     c.bbb_rating AS contractor_bbb_rating
   FROM app.orgs o
+  LEFT JOIN app.packages pkg ON pkg.id = o.package_id
   LEFT JOIN warehouse.canonical_contractors c ON c.id = o.contractor_id
 `;
 
 export async function listOrgs() {
+  await ensureCoinsSchema();
   const rows = await query<OrgSql>(`${ORG_LIST_SQL} ORDER BY lower(o.name)`);
   return rows.map(mapOrg);
 }
@@ -282,7 +302,11 @@ async function assertNotLastSuperAdmin(userId: string, message: string): Promise
   if (row?.platform_role === "superadmin" && (await superAdminCount()) <= 1) throw new HttpError(400, message);
 }
 
-export async function createOrganization(actorId: string, input: { name?: string; ownerName?: string; ownerEmail?: string; ownerPassword?: string }) {
+export async function createOrganization(
+  actorId: string,
+  input: { name?: string; ownerName?: string; ownerEmail?: string; ownerPassword?: string; packageId?: string },
+) {
+  await ensureCoinsSchema();
   const name = input.name?.trim() || "";
   const email = input.ownerEmail?.trim().toLowerCase() || "";
   const ownerName = input.ownerName?.trim() || email;
@@ -295,8 +319,9 @@ export async function createOrganization(actorId: string, input: { name?: string
   const orgId = randomBytes(8).toString("hex");
   const now = new Date().toISOString();
   await query(`insert into app.orgs (id, name, disabled, created_at) values ($1,$2,0,$3)`, [orgId, name, now]);
+  await assignPackageToNewOrg(orgId, input.packageId || "free_trial").catch(() => {});
   const ownerId = await createUser(orgId, email, password, ownerName, "owner");
-  await recordActivity({ actorId, orgId, action: "org.create", targetType: "org", targetId: orgId, detail: { name } });
+  await recordActivity({ actorId, orgId, action: "org.create", targetType: "org", targetId: orgId, detail: { name, packageId: input.packageId || "free_trial" } });
   await recordActivity({ actorId, orgId, action: "user.create", targetType: "user", targetId: ownerId, detail: { email, role: "owner" } });
   return mapOrg(await requireOrg(orgId));
 }
@@ -385,24 +410,36 @@ type OutcomeSql = {
 };
 
 export async function organizationDetail(id: string) {
+  await ensureCoinsSchema();
   const org = mapOrg(await requireOrg(id));
-  const linkedContractor = await getOrgContractor(id);
-  const members = (await query<UserSql>(`${USER_SQL} WHERE m.org_id = $1 ORDER BY lower(u.email)`, [id])).map(mapUser);
-  const leads = (await query<LeadSql>(
-    `select id, parcel_id, storm_id, address, city, stage, assignee, score, price, updated_at
-     from app.leads where org_id = $1 order by updated_at desc limit 25`, [id],
-  )).map((row) => ({
-    id: row.id, parcelId: row.parcel_id, stormId: row.storm_id, address: row.address, city: row.city,
-    stage: row.stage, assignee: row.assignee, score: Number(row.score), price: Number(row.price), updatedAt: row.updated_at,
-  }));
-  const outcomes = (await query<OutcomeSql>(
-    `select id, parcel_id, storm_id, logged_at, predicted_score, scope, contract_value
-     from app.field_outcomes where org_id = $1 order by logged_at desc limit 25`, [id],
-  )).map((row) => ({
-    id: row.id, parcelId: row.parcel_id, stormId: row.storm_id, loggedAt: row.logged_at,
-    predictedScore: Number(row.predicted_score), scope: row.scope, contractValue: Number(row.contract_value),
-  }));
-  return { org, linkedContractor, members, leads, outcomes, activity: await listActivity({ orgId: id, limit: 50 }) };
+  const [linkedContractor, members, leads, outcomes, activity, ledger, packages] = await Promise.all([
+    getOrgContractor(id),
+    query<UserSql>(`${USER_SQL} WHERE m.org_id = $1 ORDER BY lower(u.email)`, [id]).then((r) => r.map(mapUser)),
+    query<LeadSql>(
+      `select id, parcel_id, storm_id, address, city, stage, assignee, score, price, updated_at
+       from app.leads where org_id = $1 order by updated_at desc limit 25`,
+      [id],
+    ).then((rows) =>
+      rows.map((row) => ({
+        id: row.id, parcelId: row.parcel_id, stormId: row.storm_id, address: row.address, city: row.city,
+        stage: row.stage, assignee: row.assignee, score: Number(row.score), price: Number(row.price), updatedAt: row.updated_at,
+      })),
+    ),
+    query<OutcomeSql>(
+      `select id, parcel_id, storm_id, logged_at, predicted_score, scope, contract_value
+       from app.field_outcomes where org_id = $1 order by logged_at desc limit 25`,
+      [id],
+    ).then((rows) =>
+      rows.map((row) => ({
+        id: row.id, parcelId: row.parcel_id, stormId: row.storm_id, loggedAt: row.logged_at,
+        predictedScore: Number(row.predicted_score), scope: row.scope, contractValue: Number(row.contract_value),
+      })),
+    ),
+    listActivity({ orgId: id, limit: 50 }),
+    getOrgLedger(id, 50).catch(() => []),
+    listPackages(true).catch(() => []),
+  ]);
+  return { org, linkedContractor, members, leads, outcomes, activity, ledger, packages };
 }
 
 export async function createMember(actorId: string, input: { email?: string; password?: string; name?: string; orgId?: string; role?: string }) {

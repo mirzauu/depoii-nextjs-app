@@ -1,8 +1,17 @@
 import { NextResponse } from "next/server";
 import { requireUser } from "@/lib/auth";
-import { query, queryOne } from "@/lib/pg";
+import { queryOne } from "@/lib/pg";
 import { recordActivity } from "@/lib/activity";
 import { revealApolloContact } from "@/lib/apollo/client";
+import {
+  getCoinWallet,
+  getPricingMap,
+  InsufficientCoinsError,
+  recordOrgUnlock,
+  refundReservation,
+  reserveCoins,
+} from "@/lib/coins";
+import { canOrgAccessParcel } from "@/lib/territories";
 
 export const dynamic = "force-dynamic";
 
@@ -45,6 +54,18 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Missing personId" }, { status: 400 });
     }
 
+    const isSuperAdmin = user.platformRole === "superadmin";
+
+    if (!isSuperAdmin && parcelId) {
+      const access = await canOrgAccessParcel(user.orgId, parcelId, false);
+      if (!access.allowed) {
+        return NextResponse.json(
+          { error: access.reason || "This property is outside your subscribed territories." },
+          { status: 403 }
+        );
+      }
+    }
+
     // 1. Check if contact is ALREADY revealed for this org in our database cache
     const existing = await queryOne<RevealedRow>(
       `select * from app.apollo_revealed_contacts 
@@ -52,12 +73,15 @@ export async function POST(req: Request) {
       [user.orgId, personId]
     );
 
-    // If existing and doesn't require phone or already has phone, return cached (0 credits!)
+    // If existing and doesn't require phone or already has phone, return cached (0 coins!)
     if (existing && (!revealPhone || existing.phone)) {
+      const wallet = await getCoinWallet(user.orgId).catch(() => null);
       return NextResponse.json({
         success: true,
         cached: true,
         creditsConsumed: 0,
+        coinsSpent: 0,
+        wallet,
         contact: {
           personId: existing.apollo_person_id,
           fullName: existing.full_name,
@@ -76,13 +100,76 @@ export async function POST(req: Request) {
       });
     }
 
-    // 2. Not cached: Call Apollo to enrich & reveal contact
-    const revealed = await revealApolloContact({
-      personId,
-      revealPhone: Boolean(revealPhone),
+    // 2. Determine coin cost: email (if not already revealed) + mobile phone (if requested)
+    const pricing = await getPricingMap();
+    const emailCost = existing?.email ? 0 : (pricing.contact_email ?? 2);
+    const phoneCost = revealPhone && !existing?.phone ? (pricing.contact_phone ?? 10) : 0;
+    const totalCost = isSuperAdmin ? 0 : emailCost + phoneCost;
+    const actionKey = phoneCost > 0 && emailCost === 0 ? "contact_phone" : "contact_email";
+
+    const reservation = await reserveCoins({
+      orgId: user.orgId,
+      userId: user.id,
+      isSuperAdmin,
+      actionKey,
+      targetType: parcelId ? "parcel" : "owner_contact",
+      targetId: parcelId || personId,
+      amountOverride: totalCost,
+      metadata: { personId, revealPhone: Boolean(revealPhone), emailCost, phoneCost },
     });
 
-    // 3. Save into app.apollo_revealed_contacts table for org-wide caching
+    // 3. Call Apollo to enrich & reveal contact; refund automatically if failed or empty
+    let revealed;
+    try {
+      revealed = await revealApolloContact({
+        personId,
+        revealPhone: Boolean(revealPhone),
+      });
+    } catch (apolloErr) {
+      await refundReservation({
+        orgId: user.orgId,
+        actorUserId: user.id,
+        ledgerId: reservation.ledgerId,
+        deltaMonthly: reservation.deltaMonthly,
+        deltaBonus: reservation.deltaBonus,
+        reason: "apollo_error_refund",
+        actionKey,
+        targetType: parcelId ? "parcel" : "owner_contact",
+        targetId: parcelId || personId,
+      }).catch(() => {});
+      throw apolloErr;
+    }
+
+    const gotEmail = Boolean(revealed.email || existing?.email);
+    const gotPhone = Boolean(revealed.phone || existing?.phone);
+    const earnedCost =
+      (existing?.email ? 0 : revealed.email ? emailCost : 0) +
+      (revealPhone && !existing?.phone && revealed.phone ? phoneCost : 0);
+
+    const unfulfilled = Math.max(0, reservation.coinsSpent - earnedCost);
+    let finalWallet = reservation.wallet;
+
+    // Refund full or partial coins when Apollo yields no email or no phone ("No Data = 0 Coins")
+    if (unfulfilled > 0 && reservation.coinsSpent > 0) {
+      const ratio = unfulfilled / reservation.coinsSpent;
+      const refundMonthly = Math.round(Math.abs(reservation.deltaMonthly) * ratio);
+      const refundBonus = unfulfilled - refundMonthly;
+      const refundedWallet = await refundReservation({
+        orgId: user.orgId,
+        actorUserId: user.id,
+        ledgerId: reservation.ledgerId,
+        deltaMonthly: refundMonthly,
+        deltaBonus: refundBonus,
+        reason: "apollo_empty_result_refund",
+        actionKey,
+        targetType: parcelId ? "parcel" : "owner_contact",
+        targetId: parcelId || personId,
+        metadata: { gotEmail, gotPhone },
+      }).catch(() => null);
+      if (refundedWallet) finalWallet = refundedWallet;
+    }
+
+    // 4. Save into app.apollo_revealed_contacts table for org-wide caching
     const saved = await queryOne<RevealedRow>(
       `insert into app.apollo_revealed_contacts (
         apollo_person_id,
@@ -125,10 +212,33 @@ export async function POST(req: Request) {
         revealed.emailStatus || null,
         revealed.phone || null,
         revealed.phoneType || null,
-        revealed.creditsSpent,
+        earnedCost,
         user.id,
       ]
     );
+
+    if (parcelId) {
+      if (gotEmail) {
+        await recordOrgUnlock({
+          orgId: user.orgId,
+          userId: user.id,
+          targetType: "parcel",
+          targetId: parcelId,
+          scope: "contact_email",
+          coinsSpent: revealed.email ? emailCost : 0,
+        }).catch(() => {});
+      }
+      if (gotPhone) {
+        await recordOrgUnlock({
+          orgId: user.orgId,
+          userId: user.id,
+          targetType: "parcel",
+          targetId: parcelId,
+          scope: "contact_phone",
+          coinsSpent: revealed.phone ? phoneCost : 0,
+        }).catch(() => {});
+      }
+    }
 
     // Record activity audit log if available
     try {
@@ -142,7 +252,8 @@ export async function POST(req: Request) {
           fullName: revealed.fullName,
           title: revealed.title,
           parcelId,
-          creditsSpent: revealed.creditsSpent,
+          creditsSpent: earnedCost,
+          coinsSpent: earnedCost,
           hasEmail: Boolean(revealed.email),
           hasPhone: Boolean(revealed.phone),
         },
@@ -154,7 +265,9 @@ export async function POST(req: Request) {
     return NextResponse.json({
       success: true,
       cached: false,
-      creditsConsumed: revealed.creditsSpent,
+      creditsConsumed: earnedCost,
+      coinsSpent: earnedCost,
+      wallet: finalWallet,
       contact: {
         personId: saved?.apollo_person_id || revealed.personId,
         fullName: saved?.full_name || revealed.fullName,
@@ -168,12 +281,25 @@ export async function POST(req: Request) {
         phoneType: saved?.phone_type || revealed.phoneType,
       },
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
+    if (error instanceof InsufficientCoinsError) {
+      return NextResponse.json(
+        {
+          error: error.message,
+          code: error.code,
+          requiredCoins: error.requiredCoins,
+          availableCoins: error.availableCoins,
+          actionKey: error.actionKey,
+        },
+        { status: 402 }
+      );
+    }
     console.error("[Apollo Reveal Error]:", error);
-    const status = error.status || 500;
+    const status = typeof error === "object" && error && "status" in error ? Number((error as { status?: unknown }).status) || 500 : 500;
+    const message = error instanceof Error ? error.message : "Failed to reveal Apollo contact details.";
     return NextResponse.json(
-      { error: error.message || "Failed to reveal Apollo contact details." },
-      { status: status === 401 ? 401 : status === 402 ? 402 : 500 }
+      { error: message },
+      { status: status === 401 ? 401 : status === 402 ? 402 : status === 403 ? 403 : 500 }
     );
   }
 }

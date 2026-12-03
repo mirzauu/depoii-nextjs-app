@@ -15,7 +15,7 @@ export async function GET() {
 export async function POST(req: Request) {
   try {
     const actor = await requireSuperAdmin();
-    const body = (await req.json()) as { name?: string; ownerName?: string; ownerEmail?: string; ownerPassword?: string };
+    const body = (await req.json()) as { name?: string; ownerName?: string; ownerEmail?: string; ownerPassword?: string; packageId?: string };
     return Response.json(await createOrganization(actor.id, body), { status: 201 });
   } catch (error) {
     return adminResponse(error);

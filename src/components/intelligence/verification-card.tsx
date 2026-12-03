@@ -112,7 +112,15 @@ export function VerificationCard({
           <ul className="divide-y divide-border">
             <Check_ pass={view.cad ? view.cad.found : null} title="Appraisal record" href={view.cad?.url}>
               {view.cad?.found
-                ? [`Account ${view.cad.account}`, view.cad.owner, view.cad.sqft ? `${num(view.cad.sqft)} sq ft` : "", view.cad.yearBuilt ? `built ${view.cad.yearBuilt}` : "", view.cad.value ? usd(view.cad.value, true) : ""].filter(Boolean).join(" · ")
+                ? [
+                    view.cad.account ? `Account ${view.cad.account}` : "",
+                    view.cad.owner,
+                    view.cad.sqft ? `${num(view.cad.sqft)} sq ft` : "",
+                    view.cad.yearBuilt ? `built ${view.cad.yearBuilt}` : "",
+                    view.cad.value ? usd(view.cad.value, true) : "",
+                  ]
+                    .filter(Boolean)
+                    .join(" · ") || "County CAD Record (Owner locked)"
                 : "No matching county record"}
             </Check_>
             <Check_ pass={view.hail ? view.hail.inZone : null} title="Hail strike" href={view.hail?.url}>

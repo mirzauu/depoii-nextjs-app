@@ -12,6 +12,8 @@ import { ContractorIndex } from "@/components/contractor-link";
 import { DepoiiLoader, DepoiiMark } from "./depoii-logo";
 import { AccountMenu, ENGINE_PATHS, FLAT_NAV, Sidebar, isActive } from "./sidebar";
 import { useMe } from "@/hooks/use-me";
+import { hasEnterpriseAccess, isEnterpriseOnlyPath } from "@/lib/packages";
+import { EnterpriseLockCard } from "@/components/coins/enterprise-lock-dialog";
 import { ThemeToggle } from "./theme-toggle";
 import { WalkthroughProvider, HeaderTourButton } from "@/components/walkthrough";
 import { GlobalHeader } from "./global-header";
@@ -228,10 +230,22 @@ export function StormSelect({
 export function DataGate({ children }: { children: React.ReactNode }) {
   const { ready, loading, progress, error, refresh, coverage, fetchedAt, jurisdiction } = useDepoiiState();
   const path = usePathname();
+  const me = useMe();
+  const [navReady, setNavReady] = useState(false);
   const [clock, setClock] = useState<string>("");
+  useEffect(() => {
+    setNavReady(true);
+  }, []);
   useEffect(() => {
     setClock(fetchedAt ? new Date(fetchedAt).toLocaleString() : "");
   }, [fetchedAt]);
+  if (me && !hasEnterpriseAccess(me.wallet, me.platformRole) && isEnterpriseOnlyPath(path)) {
+    return (
+      <div className="flex min-h-[calc(100vh-3rem)] items-center justify-center p-6">
+        <EnterpriseLockCard showBackLink />
+      </div>
+    );
+  }
   const place = jurisdiction || "the selected city";
   if (path === "/" || ENGINE_PATHS.some((p) => path.startsWith(p))) return <>{children}</>;
   if (!ready && error) {
@@ -282,8 +296,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     navReady && me?.platformRole === "superadmin"
       ? [...FLAT_NAV, { href: "/admin", label: "Super Admin", match: ["/admin"] }]
       : FLAT_NAV;
-  if (path === "/login" || path?.startsWith("/onboarding")) {
-    return <main className="min-h-screen">{children}</main>;
+  if (path === "/login" || path?.startsWith("/onboarding") || path?.startsWith("/share")) {
+    return <main className="min-h-screen bg-background text-foreground">{children}</main>;
   }
   return (
     <WalkthroughProvider>

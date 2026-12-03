@@ -27,6 +27,9 @@ import { useDebounced } from "@/components/engine-layout";
 import { useEngine } from "@/components/use-engine";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { ParcelDossierView } from "@/components/parcel-dossier-view";
+import { InlineUnlockChip, getScopeCost, hasUnlockedScope } from "@/components/coins/unlock-gate";
+import { TableSkeletonRows, type SkeletonColumn } from "@/components/ui/table-skeleton-rows";
+import { refreshMe } from "@/hooks/use-me";
 import { mapParcelBrowse } from "@/lib/engine-api";
 import { num, usd } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -36,6 +39,17 @@ const LIMIT = 50;
 const SERVED_AREAS = [
   { city: "Dallas", label: "Dallas, TX" },
   { city: "Fort Worth", label: "Fort Worth, TX" },
+];
+
+const BUILDINGS_SKELETON_COLUMNS: SkeletonColumn[] = [
+  { kind: "checkbox" },
+  { kind: "sticky-text", className: "min-w-[300px]", widths: ["w-44", "w-52", "w-36", "w-48"], subWidths: ["w-24", "w-28", "w-20", "w-24"] },
+  { kind: "avatar-text", className: "min-w-[280px]", widths: ["w-40", "w-48", "w-36", "w-44"], subWidths: ["w-24", "w-20", "w-28", "w-24"] },
+  { kind: "text", className: "min-w-[260px]", widths: ["w-36", "w-44", "w-32", "w-40"] },
+  { kind: "text", className: "min-w-[140px]", align: "right", widths: ["w-16", "w-20", "w-14", "w-18"] },
+  { kind: "text", className: "min-w-[110px]", align: "right", widths: ["w-10", "w-10", "w-10", "w-10"] },
+  { kind: "text", className: "min-w-[100px]", align: "right", widths: ["w-8", "w-8", "w-8", "w-8"] },
+  { kind: "actions", className: "min-w-[160px]" },
 ];
 
 export default function BuildingsPage() {
@@ -82,13 +96,13 @@ export default function BuildingsPage() {
 
   // Accordion filter toggles matching Hot Sheet
   const [openSections, setOpenSections] = useState<Record<string, boolean>>({
-    jurisdiction: true,
-    zipcode: true,
-    sqft: true,
-    propertyClass: true,
-    year: true,
-    owner: true,
-    verification: true,
+    jurisdiction: false,
+    zipcode: false,
+    sqft: false,
+    propertyClass: false,
+    year: false,
+    owner: false,
+    verification: false,
   });
 
   const toggleSection = (key: string) => {
@@ -98,6 +112,8 @@ export default function BuildingsPage() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [fullDetailId, setFullDetailId] = useState<string | null>(null);
   const [selectedRowIds, setSelectedRowIds] = useState<Set<string>>(new Set());
+  const [unlockingOwnerId, setUnlockingOwnerId] = useState<string | null>(null);
+  const [unlockError, setUnlockError] = useState<string | null>(null);
 
   const qSearch = useDebounced(search, 300);
   const qOwner = useDebounced(owner, 300);
@@ -157,6 +173,28 @@ export default function BuildingsPage() {
   const total = page.data?.total ?? 0;
   const city = jurisdiction.split(",")[0] || "Dallas";
 
+  const unlockOwner = async (parcelId: string) => {
+    if (unlockingOwnerId) return;
+    setUnlockingOwnerId(parcelId);
+    setUnlockError(null);
+    try {
+      const res = await fetch("/api/coins/unlock", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ targetType: "parcel", targetId: parcelId, actionKey: "owner_entity" }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setUnlockError(data.error || "Unable to unlock owner entity with coins.");
+        return;
+      }
+      await refreshMe().catch(() => {});
+      page.retry();
+    } finally {
+      setUnlockingOwnerId(null);
+    }
+  };
+
   const clearAllFilters = () => {
     setPropertyClass("all");
     setSearch("");
@@ -208,14 +246,11 @@ export default function BuildingsPage() {
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="space-y-0.5">
             <div className="flex items-center gap-3">
-              <h1 className="text-xl font-bold tracking-tight text-foreground dark:text-white">Property Browse</h1>
+              <h1 className="text-xl font-bold tracking-tight text-foreground dark:text-white">Find Property</h1>
               <span className="rounded-full bg-neutral-100 dark:bg-neutral-800/80 px-2 py-0.5 text-[11px] font-medium text-neutral-600 dark:text-neutral-400 border border-neutral-200 dark:border-neutral-700/50">
                 {jurisdiction}
               </span>
             </div>
-            <p className="text-xs font-medium text-rose-600 dark:text-[#DE7272]">
-              County appraisal inventory for {city}{selectedZips.length > 0 ? ` · ZIP ${selectedZips.join(", ")}` : ""} ({num(total)} commercial properties). Includes all qualified Opportunity Pipeline buildings.
-            </p>
           </div>
 
           <div className="flex items-center gap-2">
@@ -763,17 +798,27 @@ export default function BuildingsPage() {
 
         {/* Right Table Container */}
         <main className="min-w-0 flex-1 flex flex-col justify-between overflow-x-auto bg-background text-foreground">
+          {unlockError && (
+            <div className="shrink-0 mx-5 mt-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-700 dark:text-amber-300 flex items-center justify-between gap-2">
+              <span>{unlockError}</span>
+              <div className="flex items-center gap-3 shrink-0">
+                <Link href="/wallet" className="font-semibold underline hover:opacity-80">
+                  Coin Wallet →
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setUnlockError(null)}
+                  className="opacity-70 hover:opacity-100 cursor-pointer"
+                >
+                  <X className="size-3.5" />
+                </button>
+              </div>
+            </div>
+          )}
 
           {/* Table Scroll Area */}
           <div className="min-w-0 flex-1 overflow-auto relative">
-            {page.loading && !page.data ? (
-              <div className="p-16 text-center text-xs text-muted-foreground dark:text-neutral-400 space-y-2">
-                <div className="flex items-center justify-center gap-2 text-foreground dark:text-neutral-200">
-                  <span className="size-2 rounded-full bg-[#B4E4D6] animate-ping" />
-                  <span className="font-medium text-xs">Loading {jurisdiction} property inventory...</span>
-                </div>
-              </div>
-            ) : page.data?.territoryLocked ? (
+            {!page.loading && page.data?.territoryLocked ? (
               <div className="p-8 max-w-xl mx-auto my-12 rounded-xl border border-amber-500/30 bg-amber-500/[0.04] dark:bg-amber-500/[0.08] text-center space-y-4">
                 <div className="mx-auto size-12 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-400 flex items-center justify-center border border-amber-500/30">
                   <Lock className="size-6" />
@@ -817,7 +862,7 @@ export default function BuildingsPage() {
                   )}
                 </div>
               </div>
-            ) : rows.length === 0 ? (
+            ) : !page.loading && rows.length === 0 ? (
               <div className="p-16 text-center text-xs text-muted-foreground dark:text-neutral-400 space-y-2">
                 <p>No buildings in {jurisdiction} match these filters.</p>
                 <button
@@ -887,7 +932,10 @@ export default function BuildingsPage() {
                 </thead>
 
                 <tbody className="divide-y divide-border/60 dark:divide-neutral-800/50">
-                  {rows.map((row) => {
+                  {page.loading ? (
+                    <TableSkeletonRows columns={BUILDINGS_SKELETON_COLUMNS} />
+                  ) : (
+                    rows.map((row) => {
                     const isRowSelected = selectedRowIds.has(row.id);
                     const isDrawerOpen = selectedId === row.id;
                     const isHighlighted = isRowSelected || isDrawerOpen;
@@ -945,9 +993,24 @@ export default function BuildingsPage() {
 
                       {/* Owner */}
                       <td className="px-4 py-2 h-14 align-middle text-[12px] min-w-[280px] whitespace-nowrap">
-                        <span className="font-medium text-foreground group-hover:text-foreground transition-colors">
-                          {row.owner || "—"}
-                        </span>
+                        {hasUnlockedScope(row._unlock, "owner_entity") ? (
+                          <span className="font-medium text-foreground group-hover:text-foreground transition-colors">
+                            {row.owner || "—"}
+                          </span>
+                        ) : row._unlock?.availability?.hasOwnerEntity === false ? (
+                          <span className="text-muted-foreground">—</span>
+                        ) : (
+                          <InlineUnlockChip
+                            label="Owner"
+                            cost={getScopeCost(row._unlock, "owner_entity", 3)}
+                            loading={unlockingOwnerId === row.id}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              void unlockOwner(row.id);
+                            }}
+                            title="Spend coins to reveal deed owner & entity"
+                          />
+                        )}
                       </td>
 
                       {/* Property Type */}
@@ -990,7 +1053,8 @@ export default function BuildingsPage() {
                       </td>
                     </tr>
                   );
-                  })}
+                  })
+                  )}
                 </tbody>
               </table>
             )}

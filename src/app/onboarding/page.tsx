@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { DepoiiMark } from "@/components/depoii-logo";
+import { refreshMe } from "@/hooks/use-me";
 
 const ROLE_OPTIONS = [
   "CEO / Owner",
@@ -88,6 +89,7 @@ export default function OnboardingPage() {
         return;
       }
 
+      await refreshMe().catch(() => null);
       router.replace(data.next || "/");
       router.refresh();
     } catch {

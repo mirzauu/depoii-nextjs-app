@@ -43,20 +43,22 @@ export function GoogleOneTap({
 }) {
   const router = useRouter();
   const initializedRef = useRef(false);
+  const promptedRef = useRef(false);
 
   useEffect(() => {
     const activeClientId = clientId || process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
     if (!activeClientId) return;
 
-    // Load Google Identity Services script if not already present
+    let cancelled = false;
     const scriptId = "google-jssdk-one-tap";
     let script = document.getElementById(scriptId) as HTMLScriptElement | null;
 
     const setupOneTap = () => {
-      if (initializedRef.current || !window.google?.accounts?.id) return;
+      if (cancelled || initializedRef.current || !window.google?.accounts?.id) return;
       initializedRef.current = true;
 
       try {
+        const isHttps = typeof window !== "undefined" && window.location.protocol === "https:";
         window.google.accounts.id.initialize({
           client_id: activeClientId,
           callback: async ({ credential }) => {
@@ -94,13 +96,21 @@ export function GoogleOneTap({
           auto_select: false,
           cancel_on_tap_outside: false,
           context: "signin",
-          use_fedcm_for_prompt: true,
+          use_fedcm_for_prompt: isHttps,
         });
 
+        promptedRef.current = true;
         window.google.accounts.id.prompt();
       } catch (err) {
         console.warn("[google-one-tap] initialization warning:", err);
       }
+    };
+
+    const scheduleSetup = () => {
+      if (cancelled) return;
+      setTimeout(() => {
+        if (!cancelled) setupOneTap();
+      }, 60);
     };
 
     if (!script) {
@@ -109,18 +119,23 @@ export function GoogleOneTap({
       script.src = "https://accounts.google.com/gsi/client";
       script.async = true;
       script.defer = true;
-      script.onload = setupOneTap;
+      script.onload = scheduleSetup;
       document.head.appendChild(script);
     } else if (window.google?.accounts?.id) {
-      setupOneTap();
+      scheduleSetup();
     } else {
-      script.addEventListener("load", setupOneTap);
+      script.addEventListener("load", scheduleSetup);
     }
 
     return () => {
-      try {
-        window.google?.accounts?.id?.cancel();
-      } catch {}
+      cancelled = true;
+      script?.removeEventListener("load", scheduleSetup);
+      if (promptedRef.current) {
+        promptedRef.current = false;
+        try {
+          window.google?.accounts?.id?.cancel();
+        } catch {}
+      }
     };
   }, [clientId, next, router, onSuccess, onError]);
 

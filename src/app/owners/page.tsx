@@ -22,10 +22,25 @@ import {
 import { useDebounced } from "@/components/engine-layout";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { OwnerDossierView } from "@/components/owner-dossier-view";
+import { InlineUnlockChip, getScopeCost, hasUnlockedScope } from "@/components/coins/unlock-gate";
+import { TableSkeletonRows, type SkeletonColumn } from "@/components/ui/table-skeleton-rows";
+import { refreshMe } from "@/hooks/use-me";
+import type { UnlockMeta } from "@/lib/redaction";
 import { num, usd } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 const LIMIT = 50;
+
+const OWNERS_SKELETON_COLUMNS: SkeletonColumn[] = [
+  { kind: "checkbox" },
+  { kind: "sticky-text", className: "min-w-[300px]", widths: ["w-44", "w-52", "w-40", "w-48"], subWidths: ["w-24", "w-28", "w-20", "w-24"] },
+  { kind: "pill", className: "min-w-[170px]", widths: ["w-24", "w-28", "w-20", "w-24"] },
+  { kind: "text", className: "min-w-[110px]", align: "right", widths: ["w-10", "w-12", "w-8", "w-10"] },
+  { kind: "text", className: "min-w-[140px]", align: "right", widths: ["w-20", "w-24", "w-16", "w-20"] },
+  { kind: "text", className: "min-w-[130px]", align: "center", widths: ["w-10", "w-8", "w-10", "w-8"] },
+  { kind: "text", className: "min-w-[140px]", align: "right", widths: ["w-20", "w-24", "w-18", "w-22"] },
+  { kind: "actions", className: "min-w-[160px]" },
+];
 
 const ENTITY_TYPE_OPTIONS = [
   { value: "all", label: "All Entities" },
@@ -48,10 +63,10 @@ export default function OwnersBrowsePage() {
 
   // Accordion filter toggles matching Property Browse & Hot Sheet
   const [openSections, setOpenSections] = useState<Record<string, boolean>>({
-    entity: true,
-    portfolio: true,
-    sqft: true,
-    roofs: true,
+    entity: false,
+    portfolio: false,
+    sqft: false,
+    roofs: false,
   });
 
   const toggleSection = (key: string) => {
@@ -61,6 +76,29 @@ export default function OwnersBrowsePage() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [fullDetailId, setFullDetailId] = useState<string | null>(null);
   const [selectedRowIds, setSelectedRowIds] = useState<Set<string>>(new Set());
+  const [reloadTick, setReloadTick] = useState(0);
+  const [unlockingOwnerId, setUnlockingOwnerId] = useState<string | null>(null);
+
+  const unlockOwnerPortfolio = async (ownerId: string) => {
+    if (unlockingOwnerId) return;
+    setUnlockingOwnerId(ownerId);
+    try {
+      const res = await fetch("/api/coins/unlock", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ targetType: "owner", targetId: ownerId, actionKey: "owner_portfolio" }),
+      });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        alert(body.error || "Unable to unlock owner portfolio with coins.");
+        return;
+      }
+      await refreshMe().catch(() => {});
+      setReloadTick((n) => n + 1);
+    } finally {
+      setUnlockingOwnerId(null);
+    }
+  };
 
   // Data fetching state
   const [loading, setLoading] = useState(true);
@@ -100,6 +138,7 @@ export default function OwnersBrowsePage() {
       has_contacts?: boolean;
       hasContacts?: boolean;
       contacts?: any[];
+      _unlock?: UnlockMeta;
     }>;
   } | null>(null);
 
@@ -128,7 +167,7 @@ export default function OwnersBrowsePage() {
       })
       .catch((err) => console.error("Failed to query owners directory:", err))
       .finally(() => setLoading(false));
-  }, [qSearch, entityType, qMinProps, qSqft, hasAgingRoofs, hasContact, sort, offset]);
+  }, [qSearch, entityType, qMinProps, qSqft, hasAgingRoofs, hasContact, sort, offset, reloadTick]);
 
   const rows = data?.owners ?? [];
   const total = data?.total_owners ?? 0;
@@ -194,15 +233,12 @@ export default function OwnersBrowsePage() {
             <div className="flex items-center gap-3">
               <h1 className="text-xl font-bold tracking-tight text-foreground dark:text-white flex items-center gap-2">
                 <Landmark className="size-5 text-neutral-800 dark:text-neutral-200" />
-                Owners & REITs Directory
+                Find Owners & REITs
               </h1>
               <span className="rounded-full bg-neutral-100 dark:bg-neutral-800/80 px-2 py-0.5 text-[11px] font-medium text-neutral-600 dark:text-neutral-400 border border-neutral-200 dark:border-neutral-700/50">
                 North Texas Portfolios
               </span>
             </div>
-            <p className="text-xs font-medium text-rose-600 dark:text-[#DE7272]">
-              Institutional real estate investment trusts, asset managers, and commercial portfolios ({num(total)} mapped owners). Includes verified portfolio scale, capex cycles, and executive contacts.
-            </p>
           </div>
 
           <div className="flex items-center gap-2">
@@ -625,14 +661,7 @@ export default function OwnersBrowsePage() {
         <main className="min-w-0 flex-1 flex flex-col justify-between overflow-x-auto bg-background text-foreground">
           {/* Table Scroll Area */}
           <div className="min-w-0 flex-1 overflow-auto relative">
-            {loading && !data ? (
-              <div className="p-16 text-center text-xs text-muted-foreground dark:text-neutral-400 space-y-2">
-                <div className="flex items-center justify-center gap-2 text-foreground dark:text-neutral-200">
-                  <span className="size-2 rounded-full bg-[#B4E4D6] animate-ping" />
-                  <span className="font-medium text-xs">Loading North Texas commercial owners directory...</span>
-                </div>
-              </div>
-            ) : rows.length === 0 ? (
+            {!loading && rows.length === 0 ? (
               <div className="p-16 text-center text-xs text-muted-foreground dark:text-neutral-400 space-y-2">
                 <p>No commercial owners or REITs match these filters.</p>
                 <button
@@ -720,7 +749,10 @@ export default function OwnersBrowsePage() {
                 </thead>
 
                 <tbody className="divide-y divide-border/60 dark:divide-neutral-800/50">
-                  {rows.map((row) => {
+                  {loading ? (
+                    <TableSkeletonRows columns={OWNERS_SKELETON_COLUMNS} />
+                  ) : (
+                    rows.map((row) => {
                     const isRowSelected = selectedRowIds.has(row.id);
                     const isDrawerOpen = selectedId === row.id;
                     const isHighlighted = isRowSelected || isDrawerOpen;
@@ -735,6 +767,8 @@ export default function OwnersBrowsePage() {
                     const agingRoofs = row.agingRoofsCount ?? row.aging_roofs_count ?? 0;
                     const valFormatted = row.totalAssessedValuationFormatted || row.total_assessed_valuation_formatted || (row.totalAssessedValuation ? usd(row.totalAssessedValuation) : "—");
                     const hasDirectContacts = Boolean(row.hasContacts || row.has_contacts || (row.contacts && row.contacts.length > 0));
+                    const isOwnerUnlocked = hasUnlockedScope(row._unlock, "owner_portfolio");
+                    const ownerCost = getScopeCost(row._unlock, "owner_portfolio", 10);
 
                     return (
                       <tr
@@ -771,9 +805,27 @@ export default function OwnersBrowsePage() {
                           )}
                         >
                           <div className="flex items-center gap-2">
-                            <span className="font-semibold text-foreground group-hover:text-amber-600 dark:group-hover:text-amber-300 transition-colors">
-                              {canonicalName}
-                            </span>
+                            {isOwnerUnlocked ? (
+                              <span className="font-semibold text-foreground group-hover:text-amber-600 dark:group-hover:text-amber-300 transition-colors">
+                                {canonicalName}
+                              </span>
+                            ) : (
+                              <>
+                                <span className="font-medium text-foreground/85">
+                                  {canonicalName}
+                                </span>
+                                <InlineUnlockChip
+                                  label="Unlock"
+                                  cost={ownerCost}
+                                  loading={unlockingOwnerId === row.id}
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    void unlockOwnerPortfolio(row.id);
+                                  }}
+                                  title={`Reveal entity name & portfolio (${ownerCost} coins)`}
+                                />
+                              </>
+                            )}
                             {hasDirectContacts && (
                               <span
                                 title="Verified direct decision maker contact available"
@@ -844,7 +896,8 @@ export default function OwnersBrowsePage() {
                         </td>
                       </tr>
                     );
-                  })}
+                    })
+                  )}
                 </tbody>
               </table>
             )}

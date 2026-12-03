@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { Sparkles, Clock, ShieldCheck, Trash2, ArrowUpRight, HardHat } from "lucide-react";
+import { Sparkles, Clock, ShieldCheck, Trash2, HardHat, Coins } from "lucide-react";
 import { PageHeader } from "@/components/app-shell";
 import { adminFetch, field, when, type AdminOrg } from "@/components/admin-ui";
 import { AdminContractorLinkDialog } from "@/components/admin/admin-contractor-link-dialog";
@@ -12,6 +12,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
+import type { PackageDefinition } from "@/lib/coins";
 
 const emptyForm = { name: "", ownerName: "", ownerEmail: "", ownerPassword: "" };
 
@@ -35,11 +36,22 @@ export default function OrganizationsPage() {
   const [trialOrg, setTrialOrg] = useState<AdminOrg | null>(null);
   const [linkingOrg, setLinkingOrg] = useState<AdminOrg | null>(null);
   const [territories, setTerritories] = useState<TerritoryOption[]>([]);
+  const [packages, setPackages] = useState<PackageDefinition[]>([]);
   const [trialZone, setTrialZone] = useState("dallas-central-uptown");
   const [trialDays, setTrialDays] = useState(14);
   const [trialClaims, setTrialClaims] = useState(3);
   const [trialPending, setTrialPending] = useState(false);
   const [trialSuccessMsg, setTrialSuccessMsg] = useState("");
+
+  // Package & Coins Modal State
+  const [coinsOrg, setCoinsOrg] = useState<AdminOrg | null>(null);
+  const [selectedPkgId, setSelectedPkgId] = useState("pro_territory");
+  const [coinZone, setCoinZone] = useState("");
+  const [coinBucket, setCoinBucket] = useState<"bonus" | "monthly">("bonus");
+  const [coinDelta, setCoinDelta] = useState(500);
+  const [coinReason, setCoinReason] = useState("");
+  const [coinPending, setCoinPending] = useState(false);
+  const [coinNotice, setCoinNotice] = useState("");
 
   const load = useCallback(() => {
     adminFetch<AdminOrg[]>("/api/admin/orgs").then(setOrgs).catch((err: Error) => setError(err.message)).finally(() => setLoaded(true));
@@ -47,7 +59,6 @@ export default function OrganizationsPage() {
 
   useEffect(() => {
     load();
-    // Load territories for the trial modal selector
     fetch("/api/admin/territories")
       .then((res) => (res.ok ? res.json() : { territories: [] }))
       .then((data) => {
@@ -56,7 +67,73 @@ export default function OrganizationsPage() {
         }
       })
       .catch(() => {});
+    fetch("/api/admin/packages")
+      .then((res) => (res.ok ? res.json() : { packages: [] }))
+      .then((data) => {
+        if (data.packages?.length) setPackages(data.packages);
+      })
+      .catch(() => {});
   }, [load]);
+
+  const openCoinsModal = (org: AdminOrg) => {
+    setCoinsOrg(org);
+    setSelectedPkgId(org.packageId || org.subscriptionTier || "pro_territory");
+    setCoinZone(org.activeSubscriptions?.[0]?.territory_id || "");
+    setCoinDelta(500);
+    setCoinReason("");
+    setCoinNotice("");
+  };
+
+  const handleAssignPackage = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!coinsOrg) return;
+    setCoinPending(true);
+    setError("");
+    setCoinNotice("");
+    try {
+      await adminFetch(`/api/admin/orgs/${coinsOrg.id}/coins`, {
+        method: "POST",
+        body: JSON.stringify({
+          action: "assign_package",
+          packageId: selectedPkgId,
+          territoryId: coinZone || undefined,
+          resetMonthlyCoins: true,
+          reason: coinReason || "Admin package assignment",
+        }),
+      });
+      setCoinNotice(`Package assigned to ${coinsOrg.name}.`);
+      load();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to assign package.");
+    } finally {
+      setCoinPending(false);
+    }
+  };
+
+  const handleAdjustCoins = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!coinsOrg) return;
+    setCoinPending(true);
+    setError("");
+    setCoinNotice("");
+    try {
+      await adminFetch(`/api/admin/orgs/${coinsOrg.id}/coins`, {
+        method: "POST",
+        body: JSON.stringify({
+          action: "adjust_coins",
+          bucket: coinBucket,
+          delta: coinDelta,
+          reason: coinReason || (coinDelta > 0 ? "Admin coin grant" : "Admin coin adjustment"),
+        }),
+      });
+      setCoinNotice(`${coinDelta > 0 ? "+" : ""}${coinDelta} ${coinBucket} coins applied.`);
+      load();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to adjust coins.");
+    } finally {
+      setCoinPending(false);
+    }
+  };
 
   const openTrialModal = (org: AdminOrg) => {
     setTrialOrg(org);
@@ -204,6 +281,7 @@ export default function OrganizationsPage() {
             <TableRow>
               <TableHead>Name</TableHead>
               <TableHead>Plan & Territory</TableHead>
+              <TableHead>Package & Coins</TableHead>
               <TableHead>Contractor Link</TableHead>
               <TableHead>Status</TableHead>
               <TableHead>Members</TableHead>
@@ -255,6 +333,22 @@ export default function OrganizationsPage() {
                     )}
                   </TableCell>
                   <TableCell>
+                    <button
+                      type="button"
+                      onClick={() => openCoinsModal(org)}
+                      className="text-left space-y-0.5 hover:opacity-85 cursor-pointer"
+                      title="Click to assign package or grant/deduct coins"
+                    >
+                      <div className="flex items-center gap-1.5 text-xs font-semibold text-foreground">
+                        <Coins className="size-3.5 text-amber-400" />
+                        <span className="tabular-nums">{(org.totalCoins ?? 0).toLocaleString()} coins</span>
+                      </div>
+                      <span className="block text-[11px] text-muted-foreground">
+                        {org.packageName || org.subscriptionTier || "Unassigned"} · {org.monthlyCoins ?? 0}m + {org.bonusCoins ?? 0}b
+                      </span>
+                    </button>
+                  </TableCell>
+                  <TableCell>
                     {org.contractorId ? (
                       <button
                         type="button"
@@ -291,6 +385,16 @@ export default function OrganizationsPage() {
                   <TableCell className="whitespace-nowrap">{when(org.createdAt)}</TableCell>
                   <TableCell>
                     <div className="flex justify-end items-center gap-2">
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        className="gap-1"
+                        onClick={() => openCoinsModal(org)}
+                      >
+                        <Coins className="h-3.5 w-3.5 text-amber-400" />
+                        Coins &amp; Plan
+                      </Button>
                       <Button
                         type="button"
                         size="sm"
@@ -486,6 +590,114 @@ export default function OrganizationsPage() {
           }}
         />
       )}
+
+      {/* Package & Coins Management Modal */}
+      <Dialog open={Boolean(coinsOrg)} onOpenChange={(open) => !open && setCoinsOrg(null)}>
+        <DialogContent className="sm:max-w-lg">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2 text-base">
+              <Coins className="h-4 w-4 text-amber-400" />
+              Package &amp; Coin Allocation — {coinsOrg?.name}
+            </DialogTitle>
+            <DialogDescription className="text-xs text-muted-foreground">
+              Current balance: <strong>{(coinsOrg?.totalCoins ?? 0).toLocaleString()}</strong> coins (
+              {coinsOrg?.monthlyCoins ?? 0} monthly + {coinsOrg?.bonusCoins ?? 0} bonus).
+            </DialogDescription>
+          </DialogHeader>
+
+          {coinNotice && (
+            <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-xs text-emerald-400">
+              {coinNotice}
+            </div>
+          )}
+
+          <div className="space-y-5 pt-1">
+            {/* Assign Package */}
+            <form onSubmit={handleAssignPackage} className="space-y-3 rounded-lg border border-border p-3.5">
+              <p className="text-xs font-semibold text-foreground">1. Assign Package &amp; Monthly Allowance</p>
+              <div className="grid gap-2.5 sm:grid-cols-2">
+                <label className="text-xs space-y-1">
+                  <span className="text-muted-foreground">Package</span>
+                  <select
+                    value={selectedPkgId}
+                    onChange={(e) => setSelectedPkgId(e.target.value)}
+                    className="w-full h-9 rounded-md border border-border bg-background px-2.5 text-xs"
+                  >
+                    {packages.map((p) => (
+                      <option key={p.id} value={p.id}>
+                        {p.name} ({p.monthlyCoins.toLocaleString()} coins/mo · {p.maxActiveClaims} locks)
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label className="text-xs space-y-1">
+                  <span className="text-muted-foreground">Optional Territory Zone</span>
+                  <select
+                    value={coinZone}
+                    onChange={(e) => setCoinZone(e.target.value)}
+                    className="w-full h-9 rounded-md border border-border bg-background px-2.5 text-xs"
+                  >
+                    <option value="">Keep current territories</option>
+                    {territories.map((t) => (
+                      <option key={t.id} value={t.id}>{t.name}</option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+              <div className="flex justify-end">
+                <Button type="submit" size="sm" disabled={coinPending}>
+                  {coinPending ? "Saving..." : "Assign Package & Reset Monthly Coins"}
+                </Button>
+              </div>
+            </form>
+
+            {/* Manual Coin Grant / Deduct */}
+            <form onSubmit={handleAdjustCoins} className="space-y-3 rounded-lg border border-border p-3.5">
+              <p className="text-xs font-semibold text-foreground">2. Allow / Grant or Deduct Coins</p>
+              <div className="grid gap-2.5 sm:grid-cols-3">
+                <label className="text-xs space-y-1">
+                  <span className="text-muted-foreground">Bucket</span>
+                  <select
+                    value={coinBucket}
+                    onChange={(e) => setCoinBucket(e.target.value as "bonus" | "monthly")}
+                    className="w-full h-9 rounded-md border border-border bg-background px-2.5 text-xs"
+                  >
+                    <option value="bonus">Bonus Coins (Never Expire)</option>
+                    <option value="monthly">Monthly Coins</option>
+                  </select>
+                </label>
+                <label className="text-xs space-y-1">
+                  <span className="text-muted-foreground">Delta (+/-)</span>
+                  <Input
+                    type="number"
+                    value={coinDelta}
+                    onChange={(e) => setCoinDelta(Number(e.target.value))}
+                    className="h-9 text-xs font-mono"
+                    required
+                  />
+                </label>
+                <label className="text-xs space-y-1">
+                  <span className="text-muted-foreground">Reason</span>
+                  <Input
+                    placeholder="Pilot bonus / adjustment"
+                    value={coinReason}
+                    onChange={(e) => setCoinReason(e.target.value)}
+                    className="h-9 text-xs"
+                  />
+                </label>
+              </div>
+              <div className="flex justify-end gap-2">
+                <Button type="button" variant="outline" size="sm" onClick={() => setCoinsOrg(null)}>
+                  Close
+                </Button>
+                <Button type="submit" size="sm" variant="secondary" disabled={coinPending || coinDelta === 0}>
+                  Apply Coin Adjustment
+                </Button>
+              </div>
+            </form>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

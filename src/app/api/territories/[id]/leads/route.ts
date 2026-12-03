@@ -1,4 +1,5 @@
 import { requireUser } from "@/lib/auth";
+import { getOrgUnlockSet, normalizeTargetId } from "@/lib/coins";
 import { getLeadsForTerritory, hasActiveSubscription, getOrgTier } from "@/lib/territories";
 
 export const dynamic = "force-dynamic";
@@ -10,10 +11,9 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
     const { id: territoryId } = await params;
     const url = new URL(req.url);
 
-    // Check org tier — shared_intelligence can view but without contacts
+    // Check org tier
     const orgTier = await getOrgTier(user.orgId);
     const isSubscribed = await hasActiveSubscription(user.orgId, territoryId);
-    const isPaidTier = orgTier && orgTier.tier !== "shared_intelligence";
 
     const isSuperAdmin = user.platformRole === "superadmin";
     if (!isSuperAdmin && !isSubscribed) {
@@ -35,13 +35,37 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
     const offset = parseInt(url.searchParams.get("offset") || "0");
     const search = url.searchParams.get("search") || undefined;
 
-    const result = await getLeadsForTerritory(territoryId, user.orgId, { limit, offset, search });
+    const result = await getLeadsForTerritory(territoryId, user.orgId, {
+      limit,
+      offset,
+      search,
+      allowOwnerSearch: isSuperAdmin,
+    });
+    const parcelIds = result.leads.map((l) => l.parcelId).filter(Boolean);
+    const unlockMap = isSuperAdmin
+      ? new Map()
+      : await getOrgUnlockSet(user.orgId, "parcel", parcelIds);
+
+    const redactedLeads = result.leads.map((lead) => {
+      if (isSuperAdmin) {
+        return { ...lead, ownerEntityUnlocked: true };
+      }
+      const normId = normalizeTargetId("parcel", lead.parcelId);
+      const scopes = unlockMap.get(lead.parcelId) || unlockMap.get(normId);
+      const ownerUnlocked = Boolean(scopes?.has("owner_entity"));
+      return {
+        ...lead,
+        ownerName: ownerUnlocked ? lead.ownerName : null,
+        ownerEntityUnlocked: ownerUnlocked,
+      };
+    });
 
     return Response.json({
       territoryId,
       isSubscribed: Boolean(isSubscribed),
       tier: orgTier?.tier || "shared_intelligence",
-      ...result,
+      total: result.total,
+      leads: redactedLeads,
     });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Failed to load territory leads.";

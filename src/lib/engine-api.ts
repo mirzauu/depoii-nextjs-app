@@ -1,4 +1,6 @@
 import type { HailReport, Storm, StormSummary, WarningPolygon, SwathTier } from "@/lib/types";
+import { buildPropertyTimeline, type PropertyTimelineData } from "@/lib/property-timeline";
+import type { UnlockMeta } from "@/lib/redaction";
 
 type Row = Record<string, unknown>;
 
@@ -400,6 +402,7 @@ export function mapJobsites(body: unknown): JobsitePage {
 
 export interface AgingRoof {
   id: string;
+  parcelId?: string;
   permitNumber: string;
   address: string;
   city: string;
@@ -427,6 +430,7 @@ export interface AgingRoof {
   permitCount?: number;
   permitStatus?: "permitted" | "unpermitted";
   zipCode?: string;
+  _unlock?: UnlockMeta;
 }
 
 export interface AgingPage {
@@ -456,6 +460,7 @@ export function mapAging(body: unknown): AgingPage {
     territoryMessage: str(b, ["territory_message"]),
     roofs: rows(body, ["leads", "items"]).map((row) => ({
       id: str(row, ["id"]),
+      parcelId: str(row, ["parcel_id", "parcelId", "id"]) || undefined,
       permitNumber: str(row, ["permit_number", "id"]),
       address: str(row, ["address"]),
       city: str(row, ["city"]),
@@ -483,6 +488,7 @@ export function mapAging(body: unknown): AgingPage {
       buildingSqft: num(row, ["building_sqft"]),
       permitCount: num(row, ["permit_count", "subsequent_permits_count"]),
       permitStatus: (str(row, ["permit_status"]) || (num(row, ["permit_count", "subsequent_permits_count"]) > 0 ? "permitted" : "unpermitted")) as "permitted" | "unpermitted",
+      _unlock: (row._unlock as UnlockMeta | undefined) ?? undefined,
     })).filter((r) => r.id),
   };
 }
@@ -512,6 +518,7 @@ export interface OverdueParcel {
   websiteUrl?: string;
   logoUrl?: string;
   zipCode?: string;
+  _unlock?: UnlockMeta;
 }
 
 export interface DarkMarketPage {
@@ -558,6 +565,7 @@ export function mapDarkMarket(body: unknown): DarkMarketPage {
       email: str(row, ["email", "email_address"]) || undefined,
       websiteUrl: str(row, ["websiteUrl", "website_url"]) || undefined,
       logoUrl: str(row, ["logoUrl", "logo_url"]) || undefined,
+      _unlock: (row._unlock as UnlockMeta | undefined) ?? undefined,
     })).filter((p) => p.parcelId),
   };
 }
@@ -570,6 +578,7 @@ export interface EngineParcel {
   state: string;
   sqft: number;
   yearBuilt: number;
+  stories?: number;
   propertyType: string;
   owner: string;
   valuation: number;
@@ -584,6 +593,9 @@ export interface EngineParcel {
   };
   cadUrl?: string;
   accelaUrl?: string;
+  propertyPhotoUrl?: string;
+  dcadPhotoStatus?: string;
+  _unlock?: UnlockMeta;
 }
 
 export function mapParcel(row: Row): EngineParcel {
@@ -598,6 +610,7 @@ export function mapParcel(row: Row): EngineParcel {
     state: str(row, ["state"]),
     sqft: num(row, ["buildingSqft", "building_sqft", "squareFootage", "square_footage"]),
     yearBuilt: num(row, ["yearBuilt", "year_built"]),
+    stories: num(row, ["stories"]),
     propertyType: str(row, ["property_type", "propertyType", "land_use"]),
     owner: str(row, ["owner_name", "ownerName"]),
     valuation: num(row, ["totalValuation", "total_valuation", "valuation"]),
@@ -611,6 +624,9 @@ export function mapParcel(row: Row): EngineParcel {
     },
     cadUrl: dcad,
     accelaUrl: accela,
+    propertyPhotoUrl: str(row, ["propertyPhotoUrl", "property_photo_url"]) || undefined,
+    dcadPhotoStatus: str(row, ["dcadPhotoStatus", "dcad_photo_status"]) || undefined,
+    _unlock: (row._unlock as UnlockMeta | undefined) ?? undefined,
   };
 }
 
@@ -701,6 +717,9 @@ export interface BrowseParcel {
     [key: string]: string | undefined;
   };
   permitPortalUrl?: string;
+  propertyPhotoUrl?: string;
+  dcadPhotoStatus?: string;
+  _unlock?: UnlockMeta;
 }
 
 export function mapBrowseParcel(row: Row): BrowseParcel {
@@ -738,6 +757,9 @@ export function mapBrowseParcel(row: Row): BrowseParcel {
     },
     cadUrl: dcad,
     accelaUrl: accela,
+    propertyPhotoUrl: str(row, ["propertyPhotoUrl", "property_photo_url"]) || undefined,
+    dcadPhotoStatus: str(row, ["dcadPhotoStatus", "dcad_photo_status"]) || undefined,
+    _unlock: (row._unlock as UnlockMeta | undefined) ?? undefined,
   };
 }
 
@@ -829,6 +851,8 @@ export interface ParcelContact {
   confidence: string;
   sourceSystem: string;
   sourceUrl: string;
+  hasEmail?: boolean;
+  hasPhone?: boolean;
 }
 
 export interface ParcelOfficer {
@@ -867,7 +891,31 @@ export interface ParcelDossier extends EngineParcel {
   improvementSections?: string;
   footprintSqft?: number;
   stories?: number;
-  permits: { id: string; permitNumber: string; issued: string; valuation: string; status: string; roofSystem: string; contractor: string; scope: string; sourceSystem?: string; sourceUrl?: string }[];
+  permits: {
+    id: string;
+    permitNumber: string;
+    issued: string;
+    valuation: string;
+    numericValuation?: number;
+    status: string;
+    category?: string;
+    tradeCategory?: string;
+    permitScope?: string;
+    roofSystem: string;
+    contractor: string;
+    scope: string;
+    squareFootage?: number;
+    sourceSystem?: string;
+    sourceUrl?: string;
+  }[];
+  permitCount?: number;
+  propertyPhotos?: {
+    index: number;
+    url: string;
+    capturedDate: string;
+    byteSize: number;
+  }[];
+  timeline: PropertyTimelineData;
 }
 
 export function mapParcelDossier(body: unknown): ParcelDossier {
@@ -891,6 +939,13 @@ export function mapParcelDossier(body: unknown): ParcelDossier {
     improvementSections: str(row, ["improvementSections", "improvement_sections"]),
     footprintSqft: num(row, ["footprintSqft", "footprint_sqft"]),
     stories: num(row, ["stories"]),
+    permitCount: num(row, ["permit_count", "permitCount"]),
+    propertyPhotos: rows(row.propertyPhotos ?? row.property_photos, []).map((ph) => ({
+      index: num(ph, ["index"]),
+      url: str(ph, ["url"]),
+      capturedDate: str(ph, ["capturedDate", "captured_date"]),
+      byteSize: num(ph, ["byteSize", "byte_size"]),
+    })).filter((ph) => Boolean(ph.url)),
     contact: rawContact ? {
       decisionMakerName: str(rawContact, ["decisionMakerName"]),
       decisionMakerTitle: str(rawContact, ["decisionMakerTitle"]),
@@ -905,6 +960,8 @@ export function mapParcelDossier(body: unknown): ParcelDossier {
       confidence: str(rawContact, ["confidence"]),
       sourceSystem: str(rawContact, ["sourceSystem"]),
       sourceUrl: str(rawContact, ["sourceUrl"]),
+      hasEmail: Boolean(rawContact.hasEmail ?? rawContact.emailAddress),
+      hasPhone: Boolean(rawContact.hasPhone ?? rawContact.phoneNumber),
     } : null,
     officers: rows(row.officers, []).map((o) => ({
       name: str(o, ["name"]),
@@ -926,13 +983,51 @@ export function mapParcelDossier(body: unknown): ParcelDossier {
       permitNumber: str(p, ["permitNumber", "permit_number", "id"]),
       issued: str(p, ["issueDate", "issue_date"]).slice(0, 10),
       valuation: str(p, ["valuationFormatted"], ""),
+      numericValuation: num(p, ["valuation"]),
       status: str(p, ["status"]),
+      category: str(p, ["category"]),
+      tradeCategory: str(p, ["tradeCategory", "trade_category"]),
+      permitScope: str(p, ["permitScope", "permit_scope"]),
       roofSystem: str(p, ["roofSystem", "roof_system"]),
       contractor: str(p, ["contractorName", "contractor_name"]),
       scope: str(p, ["scopeDescription", "description"]),
+      squareFootage: num(p, ["squareFootage", "square_footage"]),
       sourceSystem: str(p, ["sourceSystem", "source_system"]),
       sourceUrl: str(p, ["sourceUrl", "source_url"]),
     })),
+    timeline:
+      row.timeline && typeof row.timeline === "object"
+        ? (row.timeline as PropertyTimelineData)
+        : buildPropertyTimeline({
+            parcel: {
+              id: str(row, ["id"]),
+              address: str(row, ["address"]),
+              city: str(row, ["city"]),
+              state: str(row, ["state"], "TX"),
+              yearBuilt: num(row, ["yearBuilt", "year_built"]),
+              sqft: num(row, ["buildingSqft", "building_sqft", "sqft"]),
+              landSqft: num(row, ["landSqft", "land_sqft"]),
+              stories: num(row, ["stories"]),
+              propertyType: str(row, ["propertyType", "property_type"]),
+              ownerName: str(row, ["ownerName", "owner_name", "owner"]),
+              tenantName: rawContact ? str(rawContact, ["tenantOrFacilityName"]) : "",
+              totalValuation: num(row, ["totalValuation", "total_valuation", "valuation"]),
+            },
+            permits: rows(row.permits, []).map((p) => ({
+              id: str(p, ["id"]),
+              permitNumber: str(p, ["permitNumber", "permit_number", "id"]),
+              issueDate: str(p, ["issueDate", "issue_date"]).slice(0, 10),
+              valuation: num(p, ["valuation"]),
+              valuationFormatted: str(p, ["valuationFormatted"], ""),
+              category: str(p, ["category"]),
+              tradeCategory: str(p, ["tradeCategory", "trade_category"]),
+              permitScope: str(p, ["permitScope", "permit_scope"]),
+              roofSystem: str(p, ["roofSystem", "roof_system"]),
+              contractorName: str(p, ["contractorName", "contractor_name"]),
+              scopeDescription: str(p, ["scopeDescription", "description"]),
+              squareFootage: num(p, ["squareFootage", "square_footage"]),
+            })),
+          }),
   };
 }
 
@@ -952,6 +1047,7 @@ export interface ExposureTarget {
   monthsUnrepaired: number;
   score: number;
   tier: string;
+  _unlock?: UnlockMeta;
 }
 
 export function mapExposure(body: unknown) {
@@ -976,6 +1072,7 @@ export function mapExposure(body: unknown) {
       monthsUnrepaired: num(row, ["monthsUnrepaired", "months_since_storm"]),
       score: num(row, ["unresolvedExposureScore"]),
       tier: str(row, ["leadTier", "urgency_rating"]),
+      _unlock: (row._unlock as UnlockMeta | undefined) ?? undefined,
     })).filter((t) => t.address),
   };
 }
@@ -1269,6 +1366,7 @@ export interface LeadDossier {
   offer: string;
   roofSystem: string;
   markdown: string;
+  _unlock?: UnlockMeta;
 }
 
 export function mapLeadDossier(body: unknown): LeadDossier {
@@ -1308,6 +1406,7 @@ export function mapLeadDossier(body: unknown): LeadDossier {
     offer: str(row, ["recommended_inspection_offer"]),
     roofSystem: str(row, ["recommended_roof_system"]),
     markdown: str(row, ["markdown_dossier"]),
+    _unlock: (row._unlock as UnlockMeta | undefined) ?? undefined,
   };
 }
 
@@ -1372,6 +1471,7 @@ export interface MondayBrief {
     logoUrl?: string;
     phone?: string;
     email?: string;
+    _unlock?: UnlockMeta;
   }[];
 }
 
@@ -1446,6 +1546,7 @@ export function mapBrief(body: unknown): MondayBrief {
         logoUrl: str(o, ["logo_url", "logoUrl"]),
         phone: str(o, ["phone_number", "phone"]),
         email: str(o, ["email_address", "email"]),
+        _unlock: (o._unlock as UnlockMeta | undefined) ?? undefined,
       };
     }),
   };
@@ -1513,6 +1614,7 @@ export interface EvidenceCard {
   permits: { status: string; found: number; postStorm: number; checked: string; url: string } | null;
   aerialDate: string;
   hasAerial: boolean;
+  _unlock?: UnlockMeta;
 }
 
 export function mapEvidenceCard(body: unknown): EvidenceCard {
@@ -1582,6 +1684,7 @@ export function mapEvidenceCard(body: unknown): EvidenceCard {
     permits: muni ? { status: str(muni, ["audit_status"]), found: num(muni, ["total_found"]), postStorm: num(muni, ["post_storm_count"]), checked: str(muni, ["portal_check_date"]), url: str(muni, ["portal_url"]) } : null,
     aerialDate: str(b, ["aerial_capture_date"]) || str(aerial, ["capture_date"]),
     hasAerial: Boolean(aerial.success || str(b, ["aerial_snapshot_url"])),
+    _unlock: (b._unlock as UnlockMeta | undefined) ?? undefined,
   };
 }
 

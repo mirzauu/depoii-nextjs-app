@@ -122,80 +122,70 @@ export default function ClaimsDashboardPage() {
   const urgentCount = claims.filter((c) => c.activityDaysRemaining <= 2).length;
 
   return (
-    <div className="flex h-[calc(100vh-3.5rem)] flex-col bg-background dark:bg-[#0b0c10] text-foreground dark:text-neutral-200 overflow-hidden font-sans select-none antialiased">
+    <div className="flex h-[calc(100vh-3.5rem)] flex-col bg-background text-foreground overflow-hidden font-sans select-none antialiased">
       {/* Top Header */}
-      <header className="shrink-0 border-b border-border dark:border-neutral-800/80 bg-background dark:bg-[#0e0f12] px-5 py-3.5 z-20">
+      <header className="shrink-0 border-b border-border bg-background px-5 py-3.5 z-20">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div className="flex size-9 items-center justify-center rounded-lg border border-neutral-300 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-900/90 text-neutral-700 dark:text-neutral-300">
-              <Lock className="size-4 text-neutral-700 dark:text-neutral-300" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h1 className="text-sm font-semibold tracking-tight text-foreground dark:text-white">
-                  My Exclusive Property Claims
-                </h1>
-                <span className="rounded-full border border-neutral-300 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-900/80 px-2 py-0.5 text-[10px] font-medium text-neutral-700 dark:text-neutral-400">
-                  Exclusive 21-Day Lock
-                </span>
-              </div>
-              <p className="text-xs font-medium text-rose-600 dark:text-[#DE7272]">
-                Guaranteed exclusivity for your organization. Maintain activity every 7 days to preserve active locks.
-              </p>
-            </div>
+          <div className="space-y-0.5">
+            <h1 className="text-base font-semibold tracking-tight text-foreground">
+              Exclusive claims
+            </h1>
+            <p className="text-xs text-muted-foreground">
+              21-day territory locks · Log outreach every 7 days to keep exclusivity.
+            </p>
           </div>
 
           <div className="flex items-center gap-2">
             <Link
               href="/outcomes"
-              className={cn(buttonVariants({ variant: "outline", size: "sm" }), "h-8 gap-1.5 text-xs font-medium border-neutral-300 dark:border-neutral-800 bg-white dark:bg-neutral-900/70 hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-800 dark:text-neutral-300")}
+              className={cn(buttonVariants({ variant: "outline", size: "sm" }), "h-8 gap-1.5 text-xs font-medium")}
             >
-              <ClipboardCheck className="size-3.5 text-emerald-600 dark:text-[#B4E4D6]" />
-              <span>Field Outcomes</span>
+              <ClipboardCheck className="size-3.5 text-muted-foreground" />
+              <span>Field outcomes</span>
             </Link>
             <Link
               href="/territory"
-              className={cn(buttonVariants({ variant: "brand", size: "sm" }), "h-8 gap-1.5 text-xs font-medium")}
+              className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[#C2410C] bg-[#EA580C] hover:bg-[#C2410C] text-white dark:border-[#F97316] dark:bg-[#EA580C] dark:hover:bg-[#C2410C] dark:text-white px-3 text-xs font-medium transition-colors"
             >
               <PlusCircle className="size-3.5" />
-              <span>Claim New Roofs</span>
+              <span>Claim roofs</span>
             </Link>
           </div>
         </div>
       </header>
 
       {/* Sub-bar KPI Strip */}
-      <div className="shrink-0 flex flex-wrap items-center justify-between gap-3 border-b border-border dark:border-neutral-800/80 bg-neutral-50 dark:bg-[#111216] px-5 py-2 text-xs z-20">
-        <div className="flex flex-wrap items-center gap-4 text-[11px]">
+      <div className="shrink-0 flex flex-wrap items-center justify-between gap-3 border-b border-border bg-muted/20 px-5 py-2 text-xs z-20">
+        <div className="flex flex-wrap items-center gap-4 text-xs tabular-nums">
           <div className="flex items-center gap-1.5">
-            <span className="text-muted-foreground dark:text-neutral-500 uppercase tracking-wider text-[10px]">Active Claims:</span>
-            <span className="font-semibold text-foreground dark:text-white">{claims.length} Properties</span>
+            <span className="text-muted-foreground">Active locks</span>
+            <span className="font-medium text-foreground">{claims.length}</span>
           </div>
-          <span className="text-neutral-300 dark:text-neutral-700">|</span>
+          <span className="text-border">|</span>
           <div className="flex items-center gap-1.5">
-            <span className="text-muted-foreground dark:text-neutral-500 uppercase tracking-wider text-[10px]">Monthly Quota:</span>
-            <span className="font-semibold text-neutral-800 dark:text-neutral-200">{data?.usage.used ?? 0} / {data?.usage.limit || "Unlimited"}</span>
+            <span className="text-muted-foreground">Monthly quota</span>
+            <span className="font-medium text-foreground">{data?.usage.used ?? 0} / {data?.usage.limit || "Unlimited"}</span>
           </div>
-          <span className="text-neutral-300 dark:text-neutral-700">|</span>
+          <span className="text-border">|</span>
           <div className="flex items-center gap-1.5">
-            <span className="text-muted-foreground dark:text-neutral-500 uppercase tracking-wider text-[10px]">Requires Contact:</span>
-            <span className={cn("font-semibold flex items-center gap-1", urgentCount > 0 ? "text-amber-700 dark:text-[#FFCA88]" : "text-neutral-700 dark:text-neutral-300")}>
-              {urgentCount > 0 && <span className="size-1.5 rounded-full bg-amber-500 dark:bg-[#FFCA88] animate-pulse" />}
+            <span className="text-muted-foreground">Needs outreach</span>
+            <span className={cn("font-medium flex items-center gap-1", urgentCount > 0 ? "text-[#C2410C] dark:text-[#FB923C]" : "text-foreground")}>
+              {urgentCount > 0 && <span className="size-1.5 rounded-full bg-[#EA580C] dark:bg-[#FB923C]" />}
               {urgentCount} (≤ 48h)
             </span>
           </div>
-          <span className="text-neutral-300 dark:text-neutral-700">|</span>
+          <span className="text-border">|</span>
           <div className="flex items-center gap-1.5">
-            <span className="text-muted-foreground dark:text-neutral-500 uppercase tracking-wider text-[10px]">Locked Pipeline:</span>
-            <span className="font-mono font-semibold text-foreground dark:text-white">
+            <span className="text-muted-foreground">Locked pipeline</span>
+            <span className="font-mono font-medium text-foreground">
               {usd(claims.reduce((acc, c) => acc + (c.estimatedReplacementMid || 0), 0))}
             </span>
           </div>
         </div>
 
-        <div className="text-[11px] text-muted-foreground dark:text-neutral-500 flex items-center gap-1.5">
-          <ShieldCheck className="size-3.5 text-muted-foreground dark:text-neutral-400" />
-          <span>Single-contractor exclusivity guaranteed by Depoii</span>
+        <div className="text-[11px] text-muted-foreground flex items-center gap-1.5">
+          <ShieldCheck className="size-3.5" />
+          <span>Single-contractor exclusivity</span>
         </div>
       </div>
 
@@ -266,67 +256,67 @@ export default function ClaimsDashboardPage() {
                 <div
                   key={claim.id}
                   className={cn(
-                    "flex flex-col justify-between rounded-xl border bg-card dark:bg-[#0e0f14]/95 p-5 shadow-sm transition-all duration-200",
-                    isUrgent 
-                      ? "border-amber-500/40 dark:border-[#FFCA88]/40 bg-amber-50/50 dark:bg-[#14120e] shadow-amber-500/5 dark:shadow-[#FFCA88]/5" 
-                      : "border-border dark:border-neutral-800/80 hover:border-neutral-400 dark:hover:border-neutral-700/80"
+                    "flex flex-col justify-between rounded-lg border bg-card p-5 transition-colors",
+                    isUrgent
+                      ? "border-[#EA580C]/45 bg-[#FFF7ED] dark:border-[#F97316]/35 dark:bg-[#EA580C]/[0.07]"
+                      : "border-border hover:border-border/90"
                   )}
                 >
                   <div className="space-y-3.5">
                     {/* Top: Address and Timers */}
                     <div className="flex items-start justify-between gap-3">
                       <div>
-                        <Link 
+                        <Link
                           href={`/parcels/${claim.parcelId}`}
-                          className="font-semibold text-sm text-foreground dark:text-white hover:underline transition-colors flex items-center gap-1.5 leading-snug"
+                          className="font-medium text-sm text-foreground hover:underline transition-colors flex items-center gap-1.5 leading-snug"
                         >
                           <span>{claim.address || "Commercial Property"}</span>
-                          <ExternalLink className="size-3 opacity-60" />
+                          <ExternalLink className="size-3 opacity-50" />
                         </Link>
-                        <div className="flex items-center gap-1 text-[11px] text-muted-foreground dark:text-neutral-400 mt-0.5">
-                          <MapPin className="size-3 text-muted-foreground dark:text-neutral-500" />
+                        <div className="flex items-center gap-1 text-xs text-muted-foreground mt-0.5">
+                          <MapPin className="size-3" />
                           <span>
                             {claim.city}, {claim.state} {claim.zipCode}
                           </span>
                         </div>
                       </div>
 
-                      <div className="flex flex-col items-end gap-1 shrink-0">
-                        <span className="inline-flex items-center gap-1 rounded-md border border-neutral-300 dark:border-neutral-800 bg-neutral-100 dark:bg-[#14151c] px-2 py-0.5 text-[10px] font-mono text-neutral-700 dark:text-neutral-300">
-                          <Clock className="size-3 text-muted-foreground dark:text-neutral-500" />
-                          {claim.daysRemaining}d TTL
+                      <div className="flex flex-col items-end gap-1 shrink-0 tabular-nums">
+                        <span className="inline-flex items-center gap-1 rounded border border-[#EA580C]/40 bg-[#FFEDD5]/90 text-[#9A3412] dark:border-[#F97316]/35 dark:bg-[#EA580C]/15 dark:text-[#FB923C] px-2 py-0.5 text-[11px] font-medium">
+                          <Lock className="size-2.5 opacity-80" />
+                          {claim.daysRemaining}d lock
                         </span>
                         <span
                           className={cn(
-                            "inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[10px] font-medium font-mono",
-                            isUrgent 
-                              ? "bg-amber-500/15 dark:bg-[#FFCA88]/10 text-amber-800 dark:text-[#FFCA88] border-amber-500/40 dark:border-[#FFCA88]/30" 
-                              : "border-neutral-300 dark:border-neutral-800/80 bg-neutral-100 dark:bg-[#121318] text-neutral-600 dark:text-neutral-400"
+                            "inline-flex items-center gap-1 rounded border px-2 py-0.5 text-[11px]",
+                            isUrgent
+                              ? "border-[#EA580C]/50 bg-[#FED7AA]/90 text-[#7C2D12] dark:border-[#F97316]/45 dark:bg-[#EA580C]/20 dark:text-[#FB923C] font-medium"
+                              : "border-border bg-muted/30 text-muted-foreground"
                           )}
                         >
-                          {isUrgent ? <AlertTriangle className="size-3 text-amber-700 dark:text-[#FFCA88]" /> : <Activity className="size-3 text-muted-foreground dark:text-neutral-500" />}
+                          {isUrgent ? <AlertTriangle className="size-2.5" /> : <Activity className="size-2.5" />}
                           {claim.activityDaysRemaining}d to contact
                         </span>
                       </div>
                     </div>
 
                     {/* Owner & Property Specs */}
-                    <div className="grid grid-cols-3 gap-2 rounded-lg border border-neutral-200 dark:border-neutral-800/60 bg-neutral-50/80 dark:bg-[#121319]/80 p-3 text-xs">
-                      <div>
-                        <span className="text-[10px] uppercase font-medium tracking-wider text-muted-foreground dark:text-neutral-500">Owner</span>
-                        <div className="font-medium text-foreground dark:text-neutral-200 truncate mt-0.5 text-xs">
+                    <div className="grid grid-cols-3 divide-x divide-border rounded-md border border-border bg-muted/15 text-xs">
+                      <div className="px-3 py-2.5">
+                        <span className="text-[11px] text-muted-foreground">Owner</span>
+                        <div className="font-medium text-foreground truncate mt-0.5">
                           {claim.ownerName || "Commercial Owner"}
                         </div>
                       </div>
-                      <div>
-                        <span className="text-[10px] uppercase font-medium tracking-wider text-muted-foreground dark:text-neutral-500">Roof Area</span>
-                        <div className="font-medium text-foreground dark:text-neutral-200 font-mono mt-0.5 text-xs">
+                      <div className="px-3 py-2.5">
+                        <span className="text-[11px] text-muted-foreground">Roof area</span>
+                        <div className="font-medium text-foreground tabular-nums mt-0.5">
                           {claim.buildingSqft ? `${num(claim.buildingSqft)} sq ft` : "—"}
                         </div>
                       </div>
-                      <div>
-                        <span className="text-[10px] uppercase font-medium tracking-wider text-muted-foreground dark:text-neutral-500">Est. Value</span>
-                        <div className="font-semibold text-foreground dark:text-neutral-100 font-mono mt-0.5 text-xs">
+                      <div className="px-3 py-2.5">
+                        <span className="text-[11px] text-muted-foreground">Est. value</span>
+                        <div className="font-medium text-foreground tabular-nums mt-0.5">
                           {claim.estimatedReplacementMid ? usd(claim.estimatedReplacementMid) : "—"}
                         </div>
                       </div>
@@ -334,9 +324,9 @@ export default function ClaimsDashboardPage() {
 
                     {/* Activity Rule Notice */}
                     {isUrgent && (
-                      <div className="flex items-center gap-2 rounded-lg bg-amber-500/15 dark:bg-[#FFCA88]/10 border border-amber-500/40 dark:border-[#FFCA88]/30 p-2.5 text-xs text-amber-800 dark:text-[#FFCA88]">
-                        <AlertTriangle className="size-3.5 shrink-0 text-amber-700 dark:text-[#FFCA88]" />
-                        <span>Log outreach today to maintain your exclusive 21-day lock!</span>
+                      <div className="flex items-center gap-2 rounded-md border border-[#EA580C]/40 bg-[#FFEDD5]/85 dark:border-[#F97316]/35 dark:bg-[#EA580C]/15 px-3 py-2 text-xs text-[#9A3412] dark:text-[#FB923C]">
+                        <AlertTriangle className="size-3.5 shrink-0" />
+                        <span>Log outreach today to keep your 21-day exclusive lock.</span>
                       </div>
                     )}
 

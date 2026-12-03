@@ -38,6 +38,15 @@ export const ACTIONS: { id: string; label: string }[] = [
   { id: "user.superadmin_revoke", label: "Revoked super admin" },
   { id: "lead.save", label: "Saved lead" },
   { id: "outcome.save", label: "Saved field outcome" },
+  { id: "coin.unlock", label: "Unlocked feature with coins" },
+  { id: "coin.grant", label: "Granted coins (admin)" },
+  { id: "coin.deduct", label: "Deducted coins (admin)" },
+  { id: "package.assign", label: "Assigned package" },
+  { id: "package.upgrade_request", label: "Requested package upgrade" },
+  { id: "package.update", label: "Updated package definition" },
+  { id: "pricing.update", label: "Updated feature coin price" },
+  { id: "property_share.created", label: "Created property share link" },
+  { id: "property_share.revoked", label: "Revoked property share link" },
 ];
 
 const ACTION_LABEL = Object.fromEntries(ACTIONS.map((item) => [item.id, item.label]));
@@ -80,7 +89,14 @@ export type AdminOrg = {
   leads: number;
   outcomes: number;
   subscriptionTier?: string;
+  packageId?: string | null;
+  packageName?: string | null;
+  monthlyCoins?: number;
+  bonusCoins?: number;
+  totalCoins?: number;
+  periodEndsAt?: string | null;
   maxActiveClaims?: number;
+  maxMonthlyClaims?: number;
   contractorId?: string | null;
   contractorName?: string | null;
   contractorPermits?: number | null;

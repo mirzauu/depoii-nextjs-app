@@ -26,19 +26,25 @@ import {
   Search,
   Shield,
   ShieldCheck,
+  Share2,
   Sparkles,
   User,
   Users,
 } from "lucide-react";
+import { PropertyShareDialog } from "@/components/admin/property-share-dialog";
 import { ContractorLink } from "@/components/contractor-link";
+import { UnlockActionButton, UnlockGate, getScopeCost, hasUnlockedScope } from "@/components/coins/unlock-gate";
 import { LeadContactsCard } from "@/components/lead-contacts-card";
 import { LeadDossier } from "@/components/lead-dossier";
+import { PropertyTimeline } from "@/components/property-timeline";
 import { RoofTimeline } from "@/components/roof-timeline";
 import { VerificationCard } from "@/components/verification-card";
+import { refreshMe, useMe } from "@/hooks/use-me";
 import { EngineLayout, EngineState } from "@/components/engine-layout";
 import { useEngine } from "@/components/use-engine";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { mapParcelDossier, mapLeadDossier } from "@/lib/engine-api";
+import { isRoofPermitForStats } from "@/lib/property-timeline";
 import { num, shortDate, usd } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
@@ -74,6 +80,9 @@ export function ParcelDossierView({
   const rawBuilding = propRawBuilding !== undefined ? propRawBuilding : fromParam === "buildings";
 
   const parcelId = decodeURIComponent(propParcelId);
+  const me = useMe();
+  const isSuperAdmin = me?.platformRole === "superadmin";
+  const [shareOpen, setShareOpen] = useState(false);
   const stormParam = propStormId !== undefined ? propStormId : (searchParams.get("storm") || "");
   const parcel = useEngine(`parcels/${encodeURIComponent(parcelId)}`, {}, mapParcelDossier);
   const p = parcel.data;
@@ -122,22 +131,38 @@ export function ParcelDossierView({
     return `https://www.google.com/search?q=${encodeURIComponent(keywords)}`;
   }, [targetEntity, p?.address, p?.city]);
 
-  // Dynamic post-storm permits calculation (replaces hardcoded "0 post-storm permits")
+  // Dynamic post-storm permits calculation (excludes solar-over-roof permits)
   const postStormRoofPermits = useMemo(() => {
     if (!p?.permits || !d?.stormDate) return [];
     const stormTime = new Date(d.stormDate).getTime();
     return p.permits.filter((x) => {
       if (!x.issued) return false;
       const issuedTime = new Date(x.issued).getTime();
-      return issuedTime >= stormTime && (/roof/i.test(x.scope || "") || /roof/i.test(x.roofSystem || "") || /roof/i.test(x.contractor || ""));
+      return (
+        issuedTime >= stormTime &&
+        isRoofPermitForStats({
+          id: x.id,
+          permitNumber: x.permitNumber,
+          issueDate: x.issued,
+          category: x.category,
+          tradeCategory: x.tradeCategory,
+          permitScope: x.permitScope,
+          scopeDescription: x.scope,
+          contractorName: x.contractor,
+        })
+      );
     });
   }, [p?.permits, d?.stormDate]);
 
   const [activeTab, setActiveTab] = useState<TabId>(rawBuilding ? "history" : "playbook");
   const [permitFilter, setPermitFilter] = useState<"all" | "roof" | "other">("all");
+  const [timelineOpen, setTimelineOpen] = useState(true);
   const [permitsOpen, setPermitsOpen] = useState(true);
   const [cadOpen, setCadOpen] = useState(true);
   const [aerialOpen, setAerialOpen] = useState(true);
+  const [activePhotoIdx, setActivePhotoIdx] = useState(0);
+  const [photoZoomOpen, setPhotoZoomOpen] = useState(false);
+  const [photoErrored, setPhotoErrored] = useState(false);
   const [verificationOpen, setVerificationOpen] = useState(true);
   const [cadRecordOpen, setCadRecordOpen] = useState(true);
   const [copiedAccount, setCopiedAccount] = useState(false);
@@ -220,6 +245,8 @@ export function ParcelDossierView({
       if (res.ok) {
         setIsClaimed(true);
         setIsSaved(true);
+        await refreshMe().catch(() => {});
+        parcel.retry();
         setActionFeedback({ type: "success", text: "Claimed for 21 days!" });
         setTimeout(() => setActionFeedback(null), 3500);
 
@@ -251,6 +278,22 @@ export function ParcelDossierView({
   };
 
   const cleanAccountId = p?.account?.replace(/^DCAD-PARCEL-/i, "") || p?.id?.replace(/^DCAD-PARCEL-/i, "") || "";
+
+  const parcelPhotos = useMemo(() => {
+    if (p?.propertyPhotos && p.propertyPhotos.length > 0) return p.propertyPhotos;
+    if (p?.propertyPhotoUrl) {
+      return [{ index: 0, url: p.propertyPhotoUrl, capturedDate: "", byteSize: 0 }];
+    }
+    return [];
+  }, [p?.propertyPhotos, p?.propertyPhotoUrl]);
+
+  useEffect(() => {
+    setActivePhotoIdx(0);
+    setPhotoZoomOpen(false);
+    setPhotoErrored(false);
+  }, [parcelId]);
+
+  const activePhoto = parcelPhotos[activePhotoIdx] || parcelPhotos[0] || null;
   
   // Extract verified direct CAD and Accela links from data engine (source_links JSONB)
   const verifiedDcadUrl = useMemo(() => {
@@ -275,43 +318,57 @@ export function ParcelDossierView({
     }
   }, [p?.improvementSections]);
 
+  const isTrueRoofPermit = (x: NonNullable<typeof p>["permits"][number]) =>
+    isRoofPermitForStats({
+      id: x.id,
+      permitNumber: x.permitNumber,
+      issueDate: x.issued,
+      category: x.category,
+      tradeCategory: x.tradeCategory,
+      permitScope: x.permitScope,
+      scopeDescription: x.scope,
+      contractorName: x.contractor,
+    });
+
   const filteredPermits = useMemo(() => {
     if (!p?.permits) return [];
     if (permitFilter === "roof") {
-      return p.permits.filter(
-        (x) => /roof/i.test(x.scope || "") || /roof/i.test(x.roofSystem || "") || /roof/i.test(x.contractor || "")
-      );
+      return p.permits.filter(isTrueRoofPermit);
     }
     if (permitFilter === "other") {
-      return p.permits.filter(
-        (x) => !/roof/i.test(x.scope || "") && !/roof/i.test(x.roofSystem || "") && !/roof/i.test(x.contractor || "")
-      );
+      return p.permits.filter((x) => !isTrueRoofPermit(x));
     }
     return p.permits;
   }, [p?.permits, permitFilter]);
 
   const roofPermitsCount = useMemo(() => {
-    return p?.permits?.filter(
-      (x) => /roof/i.test(x.scope || "") || /roof/i.test(x.roofSystem || "") || /roof/i.test(x.contractor || "")
-    ).length || 0;
+    return p?.permits?.filter(isTrueRoofPermit).length || 0;
   }, [p?.permits]);
+
+  const unlockMeta = p?._unlock;
+  const ownerUnlocked = hasUnlockedScope(unlockMeta, "owner_entity");
+  const timelineUnlocked = hasUnlockedScope(unlockMeta, "timeline_permits_aerial");
+  const briefUnlocked = hasUnlockedScope(unlockMeta, "brief_playbook");
+  const allCoreUnlocked = ownerUnlocked && timelineUnlocked && (rawBuilding || briefUnlocked);
+  const fullDossierCost = getScopeCost(unlockMeta, "full_dossier", 8);
+  const claimCost = getScopeCost(unlockMeta, "claim_lock", 25);
 
   const tabs = useMemo(() => {
     if (rawBuilding) {
       const list: { id: TabId; label: string; icon: typeof Sparkles; count?: number }[] = [
-        { id: "history", label: "Municipal Permits", count: p?.permits?.length, icon: History },
+        { id: "history", label: "Timeline & Permits", count: p?.timeline?.events?.length || p?.permitCount || p?.permits?.length, icon: History },
         { id: "contacts", label: "Owner & Contacts", count: p?.officers?.length ? p.officers.length : (p?.contact ? 1 : undefined), icon: User },
-        ...(parsedSections.length > 0 ? [{ id: "cad" as TabId, label: "CAD Structure", count: parsedSections.length, icon: Building2 }] : []),
+        ...(parsedSections.length > 0 || !timelineUnlocked ? [{ id: "cad" as TabId, label: "CAD Structure", count: parsedSections.length || undefined, icon: Building2 }] : []),
       ];
       return list;
     }
     const list: { id: TabId; label: string; icon: typeof Sparkles; count?: number }[] = [
       { id: "playbook", label: "Tactical Playbook", icon: Sparkles },
       { id: "contacts", label: "Decision Makers", count: p?.officers?.length ? p.officers.length : (p?.contact ? 1 : undefined), icon: User },
-      { id: "history", label: "History", count: p?.permits?.length, icon: History },
+      { id: "history", label: "Timeline & Permits", count: p?.timeline?.events?.length || p?.permitCount || p?.permits?.length, icon: History },
     ];
     return list;
-  }, [rawBuilding, p?.officers?.length, p?.contact, p?.permits?.length, parsedSections.length]);
+  }, [rawBuilding, timelineUnlocked, p?.officers?.length, p?.contact, p?.permitCount, p?.permits?.length, p?.timeline?.events?.length, parsedSections.length]);
 
   const mainContent = (
     <EngineState loading={parcel.loading} error={parcel.error} empty={!p} onRetry={parcel.retry}>
@@ -394,8 +451,31 @@ export function ParcelDossierView({
                   </p>
                 </div>
 
-                {/* Primary Actions: Save Lead / Claim Property Actions + Back Link */}
+                {/* Primary Actions: Unlock Bundle / Save Lead / Claim Property Actions + Back Link */}
                 <div className="flex items-center gap-2 shrink-0 flex-wrap">
+                  {!allCoreUnlocked && (
+                    <UnlockActionButton
+                      targetType="parcel"
+                      targetId={parcelId}
+                      actionKey="full_dossier"
+                      label="Unlock Full Dossier"
+                      cost={fullDossierCost}
+                      variant="accent"
+                      onUnlocked={() => {
+                        parcel.retry();
+                        dossier.retry();
+                      }}
+                      onInsufficientCoins={(info) =>
+                        setActionFeedback({
+                          type: "error",
+                          text:
+                            info.requiredCoins != null && info.availableCoins != null
+                              ? `Need ${info.requiredCoins} credits (have ${info.availableCoins})`
+                              : info.error,
+                        })
+                      }
+                    />
+                  )}
                   {!rawBuilding && (
                     <>
                       {/* Claim Property (Territory 21-day lock) */}
@@ -403,23 +483,24 @@ export function ParcelDossierView({
                         type="button"
                         onClick={handleClaim}
                         disabled={isClaiming || isClaimed}
-                        title={isClaimed ? "Exclusive territory lock active for 21 days" : "Lock this property exclusively for 21 days"}
+                        title={isClaimed ? "Exclusive territory lock active for 21 days" : `Lock this property exclusively for 21 days (${claimCost} credits)`}
                         className={cn(
-                          "inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors select-none",
+                          "inline-flex h-8 items-center gap-1.5 rounded-md border px-3 text-xs font-medium transition-colors select-none tabular-nums",
                           isClaimed
-                            ? "bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 cursor-default"
-                            : "border border-neutral-300 bg-neutral-100 hover:bg-neutral-200 text-neutral-800 dark:border-border/70 dark:bg-[#1c1c18] dark:text-foreground dark:hover:bg-[#232320] cursor-pointer"
+                            ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 cursor-default"
+                            : "border-[#EA580C]/40 bg-[#FFEDD5]/90 hover:bg-[#FED7AA] text-[#9A3412] dark:border-[#F97316]/40 dark:bg-[#EA580C]/15 dark:hover:bg-[#EA580C]/25 dark:text-[#FB923C] cursor-pointer"
                         )}
                       >
                         {isClaimed ? (
                           <>
-                            <ShieldCheck className="size-3.5 text-emerald-400" />
-                            <span>Claimed (21d Lock)</span>
+                            <ShieldCheck className="size-3.5" />
+                            <span>Claimed · 21d lock</span>
                           </>
                         ) : (
                           <>
-                            <Lock className="size-3.5 text-muted-foreground" />
-                            <span>{isClaiming ? "Claiming..." : "Claim Property"}</span>
+                            <Lock className="size-3 opacity-80" />
+                            <span>{isClaiming ? "Claiming…" : "Claim lock"}</span>
+                            <span className="opacity-75 font-normal">{claimCost} credits</span>
                           </>
                         )}
                       </button>
@@ -464,6 +545,29 @@ export function ParcelDossierView({
                     >
                       {actionFeedback.text}
                     </span>
+                  )}
+
+                  <Link
+                    href={`/property/${encodeURIComponent(parcelId)}/brief`}
+                    className="inline-flex items-center gap-1.5 rounded-md border border-neutral-300 bg-white hover:bg-neutral-100 text-neutral-800 dark:border-border/70 dark:bg-[#1c1c18] dark:text-foreground dark:hover:bg-[#232320] px-3 py-1.5 text-xs font-medium transition-colors select-none"
+                    title="Open printable 2-page property timeline brief"
+                  >
+                    <FileText className="size-3.5" />
+                    <span className="hidden sm:inline">Property Brief</span>
+                    <span className="sm:hidden">Brief</span>
+                  </Link>
+
+                  {isSuperAdmin && (
+                    <button
+                      type="button"
+                      onClick={() => setShareOpen(true)}
+                      className="inline-flex items-center gap-1.5 rounded-md border border-neutral-300 bg-white hover:bg-neutral-100 text-neutral-800 dark:border-border/70 dark:bg-[#1c1c18] dark:text-foreground dark:hover:bg-[#232320] px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer select-none"
+                      title="Create or manage public shareable link for this property"
+                    >
+                      <Share2 className="size-3.5" />
+                      <span className="hidden sm:inline">Share Link</span>
+                      <span className="sm:hidden">Share</span>
+                    </button>
                   )}
 
                   {onExpand && (
@@ -622,6 +726,59 @@ export function ParcelDossierView({
               {/* PANE 2: LEFT PANE (Physical Ground Truth - INDEPENDENT SCROLLBAR)    */}
               {/* ===================================================================== */}
               <aside className={cn("shrink-0 border-b border-border/70 overflow-y-auto h-full p-5 space-y-4 bg-neutral-50/70 dark:bg-[#131310] [scrollbar-width:thin] [scrollbar-color:#292925_transparent]", isDrawer ? "w-full xl:w-[380px] 2xl:w-[420px] xl:border-b-0 xl:border-r" : "w-full lg:w-[460px] xl:w-[480px] lg:border-b-0 lg:border-r")}>
+                {/* 0. Uploaded Property Photo (DCAD) */}
+                {activePhoto && !photoErrored && (
+                  <div className="space-y-2">
+                    <div className="relative group rounded-xl overflow-hidden bg-neutral-100 dark:bg-[#131310]">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={activePhoto.url}
+                        alt={`${p.address} DallasCAD property photo`}
+                        onError={() => setPhotoErrored(true)}
+                        onClick={() => setPhotoZoomOpen(true)}
+                        className="w-full h-56 object-cover cursor-zoom-in transition-transform duration-200 group-hover:scale-[1.01]"
+                      />
+                      {activePhoto.capturedDate && (
+                        <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded-md bg-black/60 text-white/90 text-[10px] font-mono opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+                          {activePhoto.capturedDate}
+                        </span>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => setPhotoZoomOpen(true)}
+                        aria-label="Zoom property photo"
+                        className="absolute bottom-2 right-2 size-7 rounded-md bg-black/65 hover:bg-black/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+                      >
+                        <Maximize2 className="size-3.5" />
+                      </button>
+                    </div>
+                    {parcelPhotos.length > 1 && (
+                      <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+                        {parcelPhotos.map((ph, idx) => (
+                          <button
+                            key={ph.index}
+                            type="button"
+                            onClick={() => setActivePhotoIdx(idx)}
+                            className={cn(
+                              "shrink-0 rounded-md overflow-hidden transition-all cursor-pointer",
+                              idx === activePhotoIdx
+                                ? "ring-2 ring-sky-500 opacity-100"
+                                : "opacity-65 hover:opacity-100"
+                            )}
+                          >
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={ph.url}
+                              alt={`Photo ${idx + 1}`}
+                              className="w-12 h-9 object-cover"
+                            />
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
+
                 {/* 1. Multi-Year Aerial Satellite Evidence (Apollo Box) */}
                 <div className="rounded-xl border border-border bg-white dark:bg-[#1c1c18] overflow-hidden shadow-xs">
                   <div
@@ -645,12 +802,26 @@ export function ParcelDossierView({
                   </div>
                   {aerialOpen && (
                     <div className="px-5 pb-5 pt-3 border-t border-border">
-                      <RoofTimeline
-                        lat={p.lat}
-                        lng={p.lng}
-                        address={p.address}
-                        parcelId={p.id}
-                      />
+                      <UnlockGate
+                        meta={unlockMeta}
+                        scope="timeline_permits_aerial"
+                        targetType="parcel"
+                        targetId={parcelId}
+                        title="Historical Aerials & 3D Roof Inspector Locked"
+                        description="Unlock 2020–2024 multi-year satellite imagery comparison and 3D rooftop inspection."
+                        highlights={["2020–2024 Wayback Imagery", "3D Roof Inspector"]}
+                        onUnlocked={() => {
+                          parcel.retry();
+                          dossier.retry();
+                        }}
+                      >
+                        <RoofTimeline
+                          lat={p.lat}
+                          lng={p.lng}
+                          address={p.address}
+                          parcelId={p.id}
+                        />
+                      </UnlockGate>
                     </div>
                   )}
                 </div>
@@ -725,7 +896,7 @@ export function ParcelDossierView({
                       <div className="grid grid-cols-2 gap-3 text-xs font-mono tabular-nums">
                         <div className="rounded-lg border border-border bg-neutral-50 dark:bg-[#171714] p-3 space-y-0.5">
                           <span className="text-[11px] text-muted-foreground block font-sans">Account #</span>
-                          <span className="text-foreground font-semibold">{cleanAccountId}</span>
+                          <span className="text-foreground font-semibold">{cleanAccountId || "—"}</span>
                         </div>
                         <div className="rounded-lg border border-border bg-neutral-50 dark:bg-[#171714] p-3 space-y-0.5">
                           <span className="text-[11px] text-muted-foreground block font-sans">Lot Sq Ft</span>
@@ -779,7 +950,21 @@ export function ParcelDossierView({
                 {/* Tab 1: Tactical Playbook & Pitch Scripts (Opportunity Dossier Only) */}
                 {!rawBuilding && activeTab === "playbook" && (
                   <div className="space-y-4">
-                    <LeadDossier parcelId={parcelId} hideHeader={true} className="border-none" />
+                    <UnlockGate
+                      meta={unlockMeta}
+                      scope="brief_playbook"
+                      targetType="parcel"
+                      targetId={parcelId}
+                      title="Tactical Playbook & Pitch Scripts Locked"
+                      description="Unlock customized cold-call openers, insurance window urgency angles, recommended roof system specs, and the printable 2-page brief."
+                      highlights={["Cold Call Script", "Insurance Urgency Angle", "2-Page Printable PDF Brief"]}
+                      onUnlocked={() => {
+                        parcel.retry();
+                        dossier.retry();
+                      }}
+                    >
+                      <LeadDossier parcelId={parcelId} hideHeader={true} className="border-none" />
+                    </UnlockGate>
                   </div>
                 )}
 
@@ -793,13 +978,75 @@ export function ParcelDossierView({
                       ownerName={p.owner}
                       ownerAddress={p.ownerAddress}
                       parcelId={parcelId}
+                      unlockMeta={unlockMeta}
+                      onUnlocked={() => parcel.retry()}
                     />
                   </div>
                 )}
 
-                {/* Tab 3: History (Municipal Permits + CAD Building Structure - Clean Apollo Style) */}
+                {/* Tab 3: Timeline & History (Chronological Property Timeline + Municipal Permits + CAD Building Structure) */}
                 {activeTab === "history" && (
                   <div className="space-y-4">
+                    {/* ================================================================= */}
+                    {/* BOX 0: CHRONOLOGICAL PROPERTY TIMELINE                            */}
+                    {/* ================================================================= */}
+                    <UnlockGate
+                      meta={unlockMeta}
+                      scope="timeline_permits_aerial"
+                      targetType="parcel"
+                      targetId={parcelId}
+                      title="Property Timeline & Aerials Locked"
+                      description="Unlock chronological storm & permit milestones and 2020–2024 rooftop aerials."
+                      highlights={[
+                        `${p.timeline?.stats?.totalEvents ?? 0} Timeline Milestones`,
+                        "2020–2024 Roof Aerials",
+                      ]}
+                      onUnlocked={() => {
+                        parcel.retry();
+                        dossier.retry();
+                      }}
+                    >
+                      {p.timeline && (
+                        <div className="rounded-xl border border-border bg-white dark:bg-[#1c1c18] overflow-hidden shadow-xs">
+                          <div
+                            onClick={() => setTimelineOpen(!timelineOpen)}
+                            className="flex items-center justify-between px-5 py-3.5 cursor-pointer select-none transition-colors hover:bg-neutral-50 dark:hover:bg-[#20201c]"
+                          >
+                            <div className="flex items-center gap-2.5">
+                              <h3 className="text-base font-semibold tracking-tight text-foreground">
+                                Property timeline
+                              </h3>
+                              <span className="text-[11px] font-mono text-muted-foreground tabular-nums">
+                                {p.timeline.stats.totalEvents} milestones · {p.timeline.stats.stormHitsCount} storm swaths
+                              </span>
+                            </div>
+                            <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
+                              <Link
+                                href={`/property/${encodeURIComponent(parcelId)}/brief`}
+                                className="hidden sm:inline-flex items-center gap-1 text-xs text-sky-600 dark:text-sky-400 hover:underline font-medium"
+                              >
+                                <FileText className="size-3" />
+                                <span>Printable PDF Brief</span>
+                              </Link>
+                              <button
+                                type="button"
+                                onClick={() => setTimelineOpen(!timelineOpen)}
+                                aria-label={timelineOpen ? "Collapse property timeline" : "Expand property timeline"}
+                                className="size-7 rounded-md bg-neutral-100 hover:bg-neutral-200 dark:bg-[#232320] dark:hover:bg-[#2c2c28] border border-border flex items-center justify-center text-foreground transition-colors cursor-pointer"
+                              >
+                                {timelineOpen ? <ChevronUp className="size-3.5" /> : <ChevronDown className="size-3.5" />}
+                              </button>
+                            </div>
+                          </div>
+                          {timelineOpen && (
+                            <div className="px-5 pb-5 pt-3 border-t border-border">
+                              <PropertyTimeline timeline={p.timeline} showCallouts={true} />
+                            </div>
+                          )}
+                        </div>
+                      )}
+                    </UnlockGate>
+
                     {/* ================================================================= */}
                     {/* BOX 1: MUNICIPAL PERMITS (EXACT APOLLO BOX RECREATION)            */}
                     {/* ================================================================= */}
@@ -813,22 +1060,35 @@ export function ParcelDossierView({
                           Municipal permits
                         </h3>
 
-                        {/* Top-Right: Chevron Toggle Button */}
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setPermitsOpen(!permitsOpen);
-                          }}
-                          aria-label={permitsOpen ? "Collapse municipal permits" : "Expand municipal permits"}
-                          className="size-7 rounded-md bg-neutral-100 hover:bg-neutral-200 dark:bg-[#232320] dark:hover:bg-[#2c2c28] border border-border flex items-center justify-center text-foreground transition-colors cursor-pointer"
-                        >
-                          {permitsOpen ? (
-                            <ChevronUp className="size-3.5" />
-                          ) : (
-                            <ChevronDown className="size-3.5" />
-                          )}
-                        </button>
+                        <div className="flex items-center gap-3" onClick={(e) => e.stopPropagation()}>
+                          {verifiedAccelaUrl ? (
+                            <a
+                              href={verifiedAccelaUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="text-xs text-sky-600 dark:text-sky-400 hover:underline inline-flex items-center gap-1.5 font-medium transition-colors"
+                            >
+                              <span>Municipal Accela Record</span>
+                              <ExternalLink className="size-3" />
+                            </a>
+                          ) : null}
+                          {/* Top-Right: Chevron Toggle Button */}
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setPermitsOpen(!permitsOpen);
+                            }}
+                            aria-label={permitsOpen ? "Collapse municipal permits" : "Expand municipal permits"}
+                            className="size-7 rounded-md bg-neutral-100 hover:bg-neutral-200 dark:bg-[#232320] dark:hover:bg-[#2c2c28] border border-border flex items-center justify-center text-foreground transition-colors cursor-pointer"
+                          >
+                            {permitsOpen ? (
+                              <ChevronUp className="size-3.5" />
+                            ) : (
+                              <ChevronDown className="size-3.5" />
+                            )}
+                          </button>
+                        </div>
                       </div>
 
                       {/* Box 1 Content (When Open) */}
@@ -1017,7 +1277,7 @@ export function ParcelDossierView({
                         )}
                       </div>
                     )}
-                  </div>
+                    </div>
                 )}
 
                 {/* Tab 4: CAD Structure (When viewed as dedicated tab in raw mode) */}
@@ -1059,7 +1319,7 @@ export function ParcelDossierView({
                       <dl className="grid grid-cols-2 sm:grid-cols-3 gap-3 font-mono">
                         <div className="rounded-lg border border-border bg-neutral-50 dark:bg-[#171714] p-3">
                           <dt className="text-[11px] font-sans text-muted-foreground">Account #</dt>
-                          <dd className="font-semibold text-foreground text-xs mt-0.5">{cleanAccountId}</dd>
+                          <dd className="font-semibold text-foreground text-xs mt-0.5">{cleanAccountId || "—"}</dd>
                         </div>
                         <div className="rounded-lg border border-border bg-neutral-50 dark:bg-[#171714] p-3">
                           <dt className="text-[11px] font-sans text-muted-foreground">Total Valuation</dt>
@@ -1102,6 +1362,45 @@ export function ParcelDossierView({
                 </div>
               </main>
             </div>
+            {photoZoomOpen && activePhoto && (
+              <div
+                onClick={() => setPhotoZoomOpen(false)}
+                className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4"
+              >
+                <div
+                  onClick={(e) => e.stopPropagation()}
+                  className="relative max-w-4xl w-full rounded-xl overflow-hidden border border-border bg-neutral-950 shadow-2xl"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setPhotoZoomOpen(false)}
+                    aria-label="Close photo preview"
+                    className="absolute top-3 right-3 z-10 size-8 rounded-full bg-black/70 hover:bg-black text-white flex items-center justify-center cursor-pointer"
+                  >
+                    <X className="size-4" />
+                  </button>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={activePhoto.url}
+                    alt={`${p.address} DallasCAD property photo`}
+                    className="w-full max-h-[82vh] object-contain bg-black"
+                  />
+                  <div className="px-4 py-2.5 text-xs text-neutral-300 flex items-center justify-between border-t border-white/10">
+                    <span>{p.address} · Account {cleanAccountId}</span>
+                    {activePhoto.capturedDate && <span className="font-mono">Captured {activePhoto.capturedDate}</span>}
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {isSuperAdmin && (
+              <PropertyShareDialog
+                open={shareOpen}
+                onOpenChange={setShareOpen}
+                parcelId={parcelId}
+                address={p.address}
+              />
+            )}
           </div>
         )}
       </EngineState>

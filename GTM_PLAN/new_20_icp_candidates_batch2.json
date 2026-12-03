@@ -1,0 +1,367 @@
+[
+  {
+    "company": "24-7 Restoration and Roofing",
+    "city": "Mansfield / Fort Worth Metro",
+    "website": "http://www.247roofingsolutions.com",
+    "icp_archetype": "Archetype B (Dual Commercial / Multi-Family Storm)",
+    "annual_revenue_est": " - ",
+    "target_jobs": "Commercial flat roofs, industrial warehouses, multi-family, TPO/Modified Bitumen",
+    "rcat_license": "Commercial & Residential Roofing License #03-0543",
+    "decision_makers": [
+      {
+        "name": "Greg Griffey",
+        "title": "Managing Principal & License Qualifier",
+        "email_format": "greg@247roofingsolutions.com / info@247roofingsolutions.com"
+      }
+    ],
+    "phone": "(682) 999-8732",
+    "address": "400 Industrial Blvd, Suite 202, Mansfield, TX 76063"
+  },
+  {
+    "company": "3B Roofing",
+    "city": "Cleburne / South DFW Metro",
+    "website": "http://www.3broofing.com",
+    "icp_archetype": "Archetype B (Dual Commercial / Industrial Specialist)",
+    "annual_revenue_est": " - ",
+    "target_jobs": "Commercial low-slope, agricultural / logistics facilities, TPO & metal retrofit",
+    "rcat_license": "Commercial & Residential Roofing License #03-0315",
+    "decision_makers": [
+      {
+        "name": "Chip Stephens",
+        "title": "Owner & Commercial Qualifier",
+        "email_format": "chip@3broofing.com / contact@3broofing.com"
+      }
+    ],
+    "phone": "(817) 994-3343",
+    "address": "3228 N Main St, Cleburne, TX 76033"
+  },
+  {
+    "company": "911 Exteriors Roofing & Construction",
+    "city": "Irving / Dallas County",
+    "website": "http://www.911exteriors.com",
+    "icp_archetype": "Archetype B (High-Volume Commercial & Insurance Restoration)",
+    "annual_revenue_est": " - ",
+    "target_jobs": "Commercial office, retail strips, low-slope flat roofs, multi-family complexes",
+    "rcat_license": "Commercial & Residential Roofing License #03-0292 A. Abraham",
+    "decision_makers": [
+      {
+        "name": "Ash Abraham",
+        "title": "President & Founder",
+        "email_format": "ash@911exteriors.com / service@911exteriors.com"
+      }
+    ],
+    "phone": "(972) 243-6700",
+    "address": "2302 Parkside Ave, Irving, TX 75061"
+  },
+  {
+    "company": "All Available Roofing LLC",
+    "city": "Plano / North Dallas",
+    "website": "http://allavailableroofing.com",
+    "icp_archetype": "Archetype C (Commercial Low-Slope & Corporate Facilities)",
+    "annual_revenue_est": " - ",
+    "target_jobs": "Corporate campus, commercial low-slope, warehouse re-roofing, coatings",
+    "rcat_license": "Commercial & Residential Roofing License #03-0487 B. George",
+    "decision_makers": [
+      {
+        "name": "Brandon George",
+        "title": "Managing Principal & License Qualifier",
+        "email_format": "bgeorge@allavailableroofing.com / info@allavailableroofing.com"
+      }
+    ],
+    "phone": "(469) 547-1498",
+    "address": "5851 Legacy Circle, Suite 600, Plano, TX 75024"
+  },
+  {
+    "company": "Banner Roofing & Construction LLC",
+    "city": "Frisco / Collin County",
+    "website": "http://www.banner-roofing.com",
+    "icp_archetype": "Archetype B (Dual Commercial / Multi-Family Contractor)",
+    "annual_revenue_est": " - ",
+    "target_jobs": "Commercial flat roofing, retail plaza asset management, multi-family replacement",
+    "rcat_license": "Commercial & Residential Roofing License #03-0562 A. Applegate",
+    "decision_makers": [
+      {
+        "name": "Anthony Applegate",
+        "title": "Founder & Commercial Operations Director",
+        "email_format": "anthony@banner-roofing.com / contact@banner-roofing.com"
+      }
+    ],
+    "phone": "(682) 207-1586",
+    "address": "1563 Laramie Lane, Frisco, TX 75033"
+  },
+  {
+    "company": "CSI Renovations and Roofing LLC",
+    "city": "Keller / Tarrant County",
+    "website": "http://www.csiroofers.com",
+    "icp_archetype": "Archetype B (Commercial Flex & Storm Restoration)",
+    "annual_revenue_est": " - ",
+    "target_jobs": "Commercial flat systems, church/school facilities, industrial flex buildings",
+    "rcat_license": "Commercial & Residential Roofing License #03-0319",
+    "decision_makers": [
+      {
+        "name": "Chris Irving",
+        "title": "Owner & Managing Director",
+        "email_format": "chris@csiroofers.com / office@csiroofers.com"
+      }
+    ],
+    "phone": "(817) 503-2177",
+    "address": "230 N Main St, Keller, TX 76248"
+  },
+  {
+    "company": "Denton Trinity Roofing, Inc.",
+    "city": "Denton / North DFW Corridor",
+    "website": "http://dentontrinityroofing.com",
+    "icp_archetype": "Archetype C (Institutional & Regional Commercial Contractor)",
+    "annual_revenue_est": " - ",
+    "target_jobs": "Municipal, institutional, university/medical offices, commercial single-ply",
+    "rcat_license": "Commercial & Residential Roofing License #03-0395",
+    "decision_makers": [
+      {
+        "name": "Alan Chamberlain",
+        "title": "President & General Manager",
+        "email_format": "alan@dentontrinityroofing.com / info@dentontrinityroofing.com"
+      }
+    ],
+    "phone": "(940) 382-0664",
+    "address": "1314 Johnson St, Denton, TX 76205"
+  },
+  {
+    "company": "Elevation Roofing LLC",
+    "city": "Waxahachie / Ellis County",
+    "website": "http://www.elevationroofrepair.com",
+    "icp_archetype": "Archetype B (Commercial Asset Management & Industrial)",
+    "annual_revenue_est": " - ",
+    "target_jobs": "Industrial parks, commercial distribution warehouses, retail low-slope",
+    "rcat_license": "Commercial & Residential Roofing License #03-0569",
+    "decision_makers": [
+      {
+        "name": "Jared Cunningham",
+        "title": "Managing Partner & Commercial Qualifier",
+        "email_format": "jared@elevationroofrepair.com / info@elevationroofrepair.com"
+      }
+    ],
+    "phone": "(214) 949-0562",
+    "address": "201 Ferris Ave, Suite L, Waxahachie, TX 75165"
+  },
+  {
+    "company": "GreenLeaf Roofing",
+    "city": "Plano / North DFW",
+    "website": "http://www.greenleaf-roofing.com",
+    "icp_archetype": "Archetype B (High-Tech Commercial & Energy-Efficient Roofing)",
+    "annual_revenue_est": " - ",
+    "target_jobs": "Commercial cool roofs, solar-ready TPO, corporate office low-slope retrofits",
+    "rcat_license": "Commercial & Residential Roofing License #03-0737 N. Bass",
+    "decision_makers": [
+      {
+        "name": "Nicholas Bass",
+        "title": "President & Commercial Qualifier",
+        "email_format": "nbass@greenleaf-roofing.com / info@greenleaf-roofing.com"
+      }
+    ],
+    "phone": "(972) 379-9109",
+    "address": "1851 N. Central Expy, Plano, TX 75075"
+  },
+  {
+    "company": "Hail King Professional Roofing",
+    "city": "Colleyville / Tarrant County",
+    "website": "http://www.hailkingpros.com",
+    "icp_archetype": "Archetype B (Commercial Large-Loss Storm & Flat Roof Specialists)",
+    "annual_revenue_est": " - ",
+    "target_jobs": "Commercial storm damage replacement, multi-building commercial portfolios, TPO",
+    "rcat_license": "Commercial & Residential Roofing License #03-0649 L. Stokes",
+    "decision_makers": [
+      {
+        "name": "Landon Stokes",
+        "title": "President & Commercial Qualifier",
+        "email_format": "landon@hailkingpros.com / contact@hailkingpros.com"
+      }
+    ],
+    "phone": "(682) 235-2880",
+    "address": "1900 Industrial Blvd, Colleyville, TX 76034"
+  },
+  {
+    "company": "Hart Construction",
+    "city": "Southlake / Tarrant County",
+    "website": "http://www.hart.build",
+    "icp_archetype": "Archetype A (Commercial General Contracting & Roofing Division)",
+    "annual_revenue_est": " - ",
+    "target_jobs": "Commercial ground-up & re-roofing, institutional, big-box logistics",
+    "rcat_license": "Commercial & Residential Roofing License #03-0376",
+    "decision_makers": [
+      {
+        "name": "Jonathan Hart",
+        "title": "CEO & Principal Contractor",
+        "email_format": "jhart@hart.build / jonathan@hart.build"
+      }
+    ],
+    "phone": "(844) 303-4278",
+    "address": "180 State Street, Suite 225, Southlake, TX 76092"
+  },
+  {
+    "company": "Imperial Roofing and Construction",
+    "city": "Plano / Collin County",
+    "website": "https://imperialroofingandconstruction.net",
+    "icp_archetype": "Archetype B (Commercial Single-Ply & Low-Slope)",
+    "annual_revenue_est": " - ",
+    "target_jobs": "Commercial retail centers, office buildings, flat roof restorative coatings",
+    "rcat_license": "Commercial & Residential Roofing License #03-0575",
+    "decision_makers": [
+      {
+        "name": "Igor Dozortsev",
+        "title": "Managing Principal & Commercial Qualifier",
+        "email_format": "igor@imperialroofingandconstruction.net / info@imperialroofingandconstruction.net"
+      }
+    ],
+    "phone": "(469) 344-9519",
+    "address": "400 Chisholm Place, Suite 213, Plano, TX 75075"
+  },
+  {
+    "company": "Invictus Roofing and Construction",
+    "city": "Frisco / Collin County",
+    "website": "http://www.invictusroofing.com",
+    "icp_archetype": "Archetype B (Commercial Low-Slope & Corporate Real Estate)",
+    "annual_revenue_est": " - ",
+    "target_jobs": "Commercial asset replacement, TPO/PVC single-ply, medical office parks",
+    "rcat_license": "Commercial & Residential Roofing License #03-0582 K. Kirkwood",
+    "decision_makers": [
+      {
+        "name": "Kevin Kirkwood",
+        "title": "Managing Partner & License Qualifier",
+        "email_format": "kkirkwood@invictusroofing.com / kevin@invictusroofing.com"
+      }
+    ],
+    "phone": "(469) 649-0288",
+    "address": "3245 Main Street, Suite 235-380, Frisco, TX 75034"
+  },
+  {
+    "company": "JWC General Contractors",
+    "city": "Southlake / DFW Metro",
+    "website": "https://www.jwconstructiongroup.net",
+    "icp_archetype": "Archetype A (Commercial Building & Roof Systems Contractor)",
+    "annual_revenue_est": " - ",
+    "target_jobs": "Commercial developments, distribution warehouses, large flat roof restorations",
+    "rcat_license": "Commercial & Residential Roofing License #03-0474 W. Webber",
+    "decision_makers": [
+      {
+        "name": "Jason Webber",
+        "title": "President & Managing Director",
+        "email_format": "jwebber@jwconstructiongroup.net / info@jwconstructiongroup.net"
+      }
+    ],
+    "phone": "(214) 972-4266",
+    "address": "515 W. Southlake Blvd, Suite 150, Southlake, TX 76092"
+  },
+  {
+    "company": "Legacy Roofing & Construction",
+    "city": "Allen / Collin County",
+    "website": "http://www.legacyroofingusa.com",
+    "icp_archetype": "Archetype B (Dual Commercial & Multi-Family Roofing)",
+    "annual_revenue_est": " - ",
+    "target_jobs": "Multi-family residential, retail strip centers, industrial low-slope TPO",
+    "rcat_license": "Commercial & Residential Roofing License #03-0549 R. Hansen",
+    "decision_makers": [
+      {
+        "name": "Rhett Hansen",
+        "title": "Managing Principal & Qualifier",
+        "email_format": "rhansen@legacyroofingusa.com / rhett@legacyroofingusa.com"
+      }
+    ],
+    "phone": "(469) 767-6069",
+    "address": "450 Century Parkway, #250, Allen, TX 75013"
+  },
+  {
+    "company": "Michael Young Roofing & Construction Inc.",
+    "city": "Dallas / North Dallas Corridor",
+    "website": "http://www.michaelyoungroofing.com",
+    "icp_archetype": "Archetype C (Institutional, Commercial Low-Slope & Corporate)",
+    "annual_revenue_est": " - ",
+    "target_jobs": "Corporate campus re-roofs, commercial flat systems, maintenance contracts",
+    "rcat_license": "Commercial & Residential Roofing License #03-0380",
+    "decision_makers": [
+      {
+        "name": "Michael Young",
+        "title": "President & Founder",
+        "email_format": "myoung@michaelyoungroofing.com / service@michaelyoungroofing.com"
+      }
+    ],
+    "phone": "(469) 274-4900",
+    "address": "2727 LBJ Freeway, Suite 770, Dallas, TX 75234"
+  },
+  {
+    "company": "NWC General Construction",
+    "city": "Grapevine / DFW Airport Hub",
+    "website": "http://www.nwcgeneralconstruction.com",
+    "icp_archetype": "Archetype B (Commercial Industrial & Flex Space)",
+    "annual_revenue_est": " - ",
+    "target_jobs": "Commercial warehouses, airport-adjacent logistics, low-slope membrane roofing",
+    "rcat_license": "Commercial & Residential Roofing License #03-0230",
+    "decision_makers": [
+      {
+        "name": "Ryan Turner",
+        "title": "Executive Vice President & Partner",
+        "email_format": "rturner@nwcgeneralconstruction.com / ryan@nwcgeneralconstruction.com"
+      }
+    ],
+    "phone": "(325) 692-5003",
+    "address": "1701 W Northwest HWY, Suite 100, Grapevine, TX 76051"
+  },
+  {
+    "company": "Proficient Roofing, LLC",
+    "city": "Frisco / Collin County",
+    "website": "http://www.proficientroofing.com",
+    "icp_archetype": "Archetype B (Commercial Single-Ply & Low-Slope Specialist)",
+    "annual_revenue_est": " - ",
+    "target_jobs": "Retail complexes, low-slope business centers, modified bitumen & TPO",
+    "rcat_license": "Commercial & Residential Roofing License #03-0232",
+    "decision_makers": [
+      {
+        "name": "Juan F. Tapia",
+        "title": "President & Qualifying Contractor",
+        "email_format": "jtapia@proficientroofing.com / info@proficientroofing.com"
+      }
+    ],
+    "phone": "(214) 842-1064",
+    "address": "10400 Frisco Road, Suite 111, Frisco, TX 75033"
+  },
+  {
+    "company": "Texas Star Roofing, Inc.",
+    "city": "Plano / North Dallas",
+    "website": "http://www.texasstarroofing.com",
+    "icp_archetype": "Archetype B (Established Commercial Low-Slope & Multi-Facility)",
+    "annual_revenue_est": " - ",
+    "target_jobs": "Commercial flat roofing, institutional buildings, light industrial facilities",
+    "rcat_license": "Commercial & Residential Roofing License #03-0184 L. Williamson",
+    "decision_makers": [
+      {
+        "name": "Lee Williamson",
+        "title": "President & Commercial Qualifier",
+        "email_format": "lwilliamson@texasstarroofing.com / info@texasstarroofing.com"
+      }
+    ],
+    "phone": "(972) 509-7570",
+    "address": "1000 18th Place, Plano, TX 75074"
+  },
+  {
+    "company": "TXO Restoration LLC",
+    "city": "Fort Worth / West Metro",
+    "website": "http://www.txoroof.com",
+    "icp_archetype": "Archetype B (Commercial Asset Management & Large Storm Restoration)",
+    "annual_revenue_est": " - ",
+    "target_jobs": "Commercial multi-facility portfolios, distribution hubs, TPO re-roofing",
+    "rcat_license": "Commercial & Residential Roofing License #03-0457 J. Sterrett",
+    "decision_makers": [
+      {
+        "name": "James Sterrett",
+        "title": "Co-Founder & Commercial Qualifier",
+        "email_format": "jsterrett@txoroof.com / info@txoroof.com"
+      },
+      {
+        "name": "George Denton",
+        "title": "Managing Partner",
+        "email_format": "gdenton@txoroof.com"
+      }
+    ],
+    "phone": "(817) 332-7733",
+    "address": "3220 Collinsworth St, Fort Worth, TX 76107"
+  }
+]

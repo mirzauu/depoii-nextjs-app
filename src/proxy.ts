@@ -10,6 +10,7 @@ function isPublicAsset(pathname: string) {
     pathname.startsWith("/api/aerial") ||
     pathname.startsWith("/api/timeline-aerial") ||
     pathname.startsWith("/api/parcel-boundary") ||
+    (pathname.startsWith("/api/parcels/") && pathname.endsWith("/photo")) ||
     pathname.startsWith("/aerial_cache") ||
     pathname.startsWith("/cesium")
   );
@@ -24,13 +25,16 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect("https://depoii.com", 308);
   }
 
-  // Allow static assets, health checks, and public onboarding/auth flows
+  // Allow static assets, health checks, shared property links, and public onboarding/auth flows
   if (
     isPublicAsset(pathname) ||
     pathname.startsWith("/onboarding") ||
+    pathname.startsWith("/share/") ||
+    pathname === "/share" ||
     pathname.startsWith("/api/auth") ||
     pathname.startsWith("/api/pilot") ||
     pathname.startsWith("/api/feedback") ||
+    pathname.startsWith("/api/public/property-share/") ||
     pathname === "/api/engine/health"
   ) {
     return NextResponse.next();

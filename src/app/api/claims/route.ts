@@ -37,20 +37,33 @@ export async function POST(req: Request) {
 
     if (!result.ok) {
       const status =
-        result.code === "ALREADY_CLAIMED"
-          ? 409
-          : result.code === "WRONG_TIER" || result.code === "NO_SUBSCRIPTION"
-          ? 403
-          : result.code === "MAX_ACTIVE" || result.code === "MAX_MONTHLY"
-          ? 429
-          : result.code === "NOT_FOUND"
-          ? 404
-          : 400;
+        result.code === "INSUFFICIENT_COINS"
+          ? 402
+          : result.code === "ALREADY_CLAIMED"
+            ? 409
+            : result.code === "WRONG_TIER" || result.code === "NO_SUBSCRIPTION"
+              ? 403
+              : result.code === "MAX_ACTIVE" || result.code === "MAX_MONTHLY"
+                ? 429
+                : result.code === "NOT_FOUND"
+                  ? 404
+                  : 400;
 
-      return Response.json({ error: result.error, code: result.code }, { status });
+      return Response.json(
+        {
+          error: result.error,
+          code: result.code,
+          requiredCoins: result.requiredCoins,
+          availableCoins: result.availableCoins,
+        },
+        { status }
+      );
     }
 
-    return Response.json({ claim: result.claim }, { status: 201 });
+    return Response.json(
+      { claim: result.claim, coinsSpent: result.coinsSpent, wallet: result.wallet },
+      { status: 201 }
+    );
   } catch {
     return Response.json({ error: "Sign in required." }, { status: 401 });
   }

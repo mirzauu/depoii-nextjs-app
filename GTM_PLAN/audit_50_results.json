@@ -1,0 +1,474 @@
+[
+  {
+    "company": "Empire Roofing, Inc.",
+    "batch": "Batch 1 (10)",
+    "city": "Fort Worth",
+    "license": "Commercial & Residential Roofing License",
+    "status": "MATCH",
+    "issues": [],
+    "website": "http://www.empireroofing.com"
+  },
+  {
+    "company": "Elite Roof Systems Inc.",
+    "batch": "Batch 1 (10)",
+    "city": "Frisco",
+    "license": "Commercial Roofing License",
+    "status": "MATCH",
+    "issues": [],
+    "website": "http://eliteroofinc.com"
+  },
+  {
+    "company": "Elevated Roofing, LLC",
+    "batch": "Batch 1 (10)",
+    "city": "Frisco",
+    "license": "Commercial & Residential Roofing License",
+    "status": "MATCH",
+    "issues": [],
+    "website": "http://www.elevatedroofing.com"
+  },
+  {
+    "company": "AVCO Roofing",
+    "batch": "Batch 1 (10)",
+    "city": "Richardson / DFW Metro",
+    "license": "Commercial & Residential Roofing License",
+    "status": "MATCH",
+    "issues": [],
+    "website": "https://avcoroofing.com"
+  },
+  {
+    "company": "Dorsey Construction Company, Inc.",
+    "batch": "Batch 1 (10)",
+    "city": "Dallas",
+    "license": "Commercial & Residential Roofing License",
+    "status": "MISMATCH",
+    "issues": [
+      "Web domain is hijacked / parked by foreign spam (汶川县工程多西屋面防水)"
+    ],
+    "website": "http://www.dorseyroof.com"
+  },
+  {
+    "company": "Benchmark Roofing & Construction",
+    "batch": "Batch 1 (10)",
+    "city": "Garland",
+    "license": "Commercial & Residential Roofing License",
+    "status": "MATCH",
+    "issues": [],
+    "website": "http://www.bmrac.com"
+  },
+  {
+    "company": "Absolute Roofing & Waterproofing",
+    "batch": "Batch 1 (10)",
+    "city": "Lewisville",
+    "license": "Residential Roofing License",
+    "status": "MISMATCH",
+    "issues": [
+      "RCAT License is 'Residential Roofing License' (Residential Only, lacks Commercial License)"
+    ],
+    "website": "http://www.absoluterooftx.net"
+  },
+  {
+    "company": "First United Roofing & Construction, LLC",
+    "batch": "Batch 1 (10)",
+    "city": "Mansfield",
+    "license": "Commercial & Residential Roofing License",
+    "status": "MATCH",
+    "issues": [],
+    "website": "http://www.firstunitedroofing.com"
+  },
+  {
+    "company": "3:16 Roofing & Construction, LLC",
+    "batch": "Batch 1 (10)",
+    "city": "Keller",
+    "license": "Commercial & Residential Roofing License",
+    "status": "MATCH",
+    "issues": [],
+    "website": "https://www.316roofingtx.com"
+  },
+  {
+    "company": "Ahlers Commercial Roofing and Construction",
+    "batch": "Batch 1 (10)",
+    "city": "Haltom City",
+    "license": "Commercial Roofing License (CRRL)",
+    "status": "MATCH",
+    "issues": [],
+    "website": "http://www.ahlersroofing.com"
+  },
+  {
+    "company": "Lon Smith Roofing",
+    "batch": "Batch 2 (20)",
+    "city": "Dallas / Fort Worth",
+    "license": "Commercial & Residential Roofing License",
+    "status": "MATCH",
+    "issues": [],
+    "website": "http://www.lonsmith.com"
+  },
+  {
+    "company": "PROCO Roofing, LLC",
+    "batch": "Batch 2 (20)",
+    "city": "Grapevine",
+    "license": "Commercial & Residential Roofing License",
+    "status": "MATCH",
+    "issues": [],
+    "website": "http://www.procoroof.com"
+  },
+  {
+    "company": "Ja-Mar Roofing & Sheet Metal",
+    "batch": "Batch 2 (20)",
+    "city": "Dallas / North Texas Region",
+    "license": "Commercial & Residential Roofing License",
+    "status": "MATCH",
+    "issues": [],
+    "website": "https://jamarroofing.com"
+  },
+  {
+    "company": "Paradigm Roof+Shield",
+    "batch": "Batch 2 (20)",
+    "city": "McKinney",
+    "license": "Commercial & Residential Roofing License",
+    "status": "MATCH",
+    "issues": [],
+    "website": "http://www.paradigmroofs.com"
+  },
+  {
+    "company": "Pitts Roofing Company, Inc.",
+    "batch": "Batch 2 (20)",
+    "city": "Fort Worth",
+    "license": "Commercial & Residential Roofing License",
+    "status": "BORDERLINE",
+    "issues": [
+      "Website throwing WordPress database connection error"
+    ],
+    "website": "http://www.pittsroofing.com"
+  },
+  {
+    "company": "Tice Enterprises, LTD",
+    "batch": "Batch 2 (20)",
+    "city": "Dallas",
+    "license": "Commercial & Residential Roofing License",
+    "status": "MATCH",
+    "issues": [],
+    "website": "http://www.ticeenterprises.net"
+  },
+  {
+    "company": "Scott Exteriors",
+    "batch": "Batch 2 (20)",
+    "city": "Dallas",
+    "license": "Commercial & Residential Roofing License",
+    "status": "MISMATCH",
+    "issues": [
+      "Residential remodeling & window/siding contractor; no active commercial TPO/warehouse reroof division"
+    ],
+    "website": "http://www.scottexteriors.com"
+  },
+  {
+    "company": "Reclaim Construction, LLC",
+    "batch": "Batch 2 (20)",
+    "city": "Carrollton",
+    "license": "Commercial Roofing License",
+    "status": "MATCH",
+    "issues": [],
+    "website": "http://reclaimconstruct.com"
+  },
+  {
+    "company": "Renown Roofing and Construction",
+    "batch": "Batch 2 (20)",
+    "city": "Flower Mound",
+    "license": "Commercial & Residential Roofing License",
+    "status": "MATCH",
+    "issues": [],
+    "website": "http://www.renownconstruction.com"
+  },
+  {
+    "company": "Pillar Roofing & Construction",
+    "batch": "Batch 2 (20)",
+    "city": "Richardson",
+    "license": "Commercial & Residential Roofing License",
+    "status": "MATCH",
+    "issues": [],
+    "website": "http://www.pillartx.com"
+  },
+  {
+    "company": "Atlas Restoration",
+    "batch": "Batch 2 (20)",
+    "city": "Rockwall",
+    "license": "Commercial & Residential Roofing License",
+    "status": "MATCH",
+    "issues": [],
+    "website": "http://www.restorewithatlas.com"
+  },
+  {
+    "company": "Canek Construction LLC",
+    "batch": "Batch 2 (20)",
+    "city": "Arlington",
+    "license": "Commercial & Residential Roofing License",
+    "status": "MISMATCH",
+    "issues": [
+      "Residential shingle storm contractor; no commercial TPO/flat roof division"
+    ],
+    "website": "https://canekllc.com"
+  },
+  {
+    "company": "Pickle Roofing Solutions, LLC",
+    "batch": "Batch 2 (20)",
+    "city": "Allen",
+    "license": "Commercial & Residential Roofing License",
+    "status": "MATCH",
+    "issues": [],
+    "website": "http://www.pickleroofing.com"
+  },
+  {
+    "company": "Brettco Roofing II, LLC",
+    "batch": "Batch 2 (20)",
+    "city": "Fort Worth",
+    "license": "Commercial & Residential Roofing License",
+    "status": "MATCH",
+    "issues": [],
+    "website": "http://www.brettcoroofing.com"
+  },
+  {
+    "company": "Infinite Roofing GC LLC",
+    "batch": "Batch 2 (20)",
+    "city": "Plano",
+    "license": "Commercial & Residential Roofing License",
+    "status": "MATCH",
+    "issues": [],
+    "website": "https://www.infiniteroofing.com"
+  },
+  {
+    "company": "Silverado Roofing Group, LLC",
+    "batch": "Batch 2 (20)",
+    "city": "Frisco",
+    "license": "Commercial & Residential Roofing License",
+    "status": "MATCH",
+    "issues": [],
+    "website": "http://www.silverado-roof.com"
+  },
+  {
+    "company": "Alexander and Sons Roofing",
+    "batch": "Batch 2 (20)",
+    "city": "Hurst",
+    "license": "Commercial & Residential Roofing License",
+    "status": "BORDERLINE",
+    "issues": [
+      "Primarily residential shingle / small family operation (< $2.5M est. scale)"
+    ],
+    "website": "https://www.alexanderandsonsroofing.com"
+  },
+  {
+    "company": "Triangle DJ Contractors LLC (TDJ Contractors)",
+    "batch": "Batch 2 (20)",
+    "city": "Fort Worth",
+    "license": "Commercial & Residential Roofing License",
+    "status": "MATCH",
+    "issues": [],
+    "website": "https://tdjcontractors.com"
+  },
+  {
+    "company": "D. Bassett Roofing & Renovation, LLC",
+    "batch": "Batch 2 (20)",
+    "city": "Arlington",
+    "license": "Commercial & Residential Roofing License",
+    "status": "MISMATCH",
+    "issues": [
+      "Home remodeling & residential repair focus; lacks institutional flat-roof scale"
+    ],
+    "website": "http://www.dbassettroofing.com"
+  },
+  {
+    "company": "Best Contracting Services, LLC",
+    "batch": "Batch 2 (20)",
+    "city": "Frisco",
+    "license": "Commercial & Residential Roofing License",
+    "status": "MATCH",
+    "issues": [],
+    "website": "http://www.mybestcontracting.com"
+  },
+  {
+    "company": "24-7 Restoration and Roofing",
+    "batch": "Batch 3 (20)",
+    "city": "Mansfield / Fort Worth Metro",
+    "license": "Commercial & Residential Roofing License",
+    "status": "MATCH",
+    "issues": [],
+    "website": "http://www.247roofingsolutions.com"
+  },
+  {
+    "company": "3B Roofing",
+    "batch": "Batch 3 (20)",
+    "city": "Cleburne / South DFW Metro",
+    "license": "Commercial & Residential Roofing License",
+    "status": "MISMATCH",
+    "issues": [
+      "Website is offline / DNS broken (\"SITE NOT FOUND\")"
+    ],
+    "website": "http://www.3broofing.com"
+  },
+  {
+    "company": "911 Exteriors Roofing & Construction",
+    "batch": "Batch 3 (20)",
+    "city": "Irving / Dallas County",
+    "license": "Commercial & Residential Roofing License #03-0292 A. Abraham",
+    "status": "MATCH",
+    "issues": [],
+    "website": "http://www.911exteriors.com"
+  },
+  {
+    "company": "All Available Roofing LLC",
+    "batch": "Batch 3 (20)",
+    "city": "Plano / North Dallas",
+    "license": "Commercial & Residential Roofing License",
+    "status": "MATCH",
+    "issues": [],
+    "website": "http://allavailableroofing.com"
+  },
+  {
+    "company": "Banner Roofing & Construction LLC",
+    "batch": "Batch 3 (20)",
+    "city": "Frisco / Collin County",
+    "license": "Commercial & Residential Roofing License",
+    "status": "MATCH",
+    "issues": [],
+    "website": "http://www.banner-roofing.com"
+  },
+  {
+    "company": "CSI Renovations and Roofing LLC",
+    "batch": "Batch 3 (20)",
+    "city": "Keller / Tarrant County",
+    "license": "Commercial & Residential Roofing License",
+    "status": "MATCH",
+    "issues": [],
+    "website": "http://www.csiroofers.com"
+  },
+  {
+    "company": "Denton Trinity Roofing, Inc.",
+    "batch": "Batch 3 (20)",
+    "city": "Denton / North DFW Corridor",
+    "license": "Commercial & Residential Roofing License",
+    "status": "MATCH",
+    "issues": [],
+    "website": "http://dentontrinityroofing.com"
+  },
+  {
+    "company": "Elevation Roofing LLC",
+    "batch": "Batch 3 (20)",
+    "city": "Waxahachie / Ellis County",
+    "license": "Commercial & Residential Roofing License",
+    "status": "MATCH",
+    "issues": [],
+    "website": "http://www.elevationroofrepair.com"
+  },
+  {
+    "company": "GreenLeaf Roofing",
+    "batch": "Batch 3 (20)",
+    "city": "Plano / North DFW",
+    "license": "Commercial & Residential Roofing License",
+    "status": "MATCH",
+    "issues": [],
+    "website": "http://www.greenleaf-roofing.com"
+  },
+  {
+    "company": "Hail King Professional Roofing",
+    "batch": "Batch 3 (20)",
+    "city": "Colleyville / Tarrant County",
+    "license": "Commercial & Residential Roofing License",
+    "status": "MATCH",
+    "issues": [],
+    "website": "http://www.hailkingpros.com"
+  },
+  {
+    "company": "Hart Construction",
+    "batch": "Batch 3 (20)",
+    "city": "Southlake / Tarrant County",
+    "license": "Commercial & Residential Roofing License",
+    "status": "MATCH",
+    "issues": [],
+    "website": "http://www.hart.build"
+  },
+  {
+    "company": "Imperial Roofing and Construction",
+    "batch": "Batch 3 (20)",
+    "city": "Plano / Collin County",
+    "license": "Commercial & Residential Roofing License",
+    "status": "BORDERLINE",
+    "issues": [
+      "Website SSL handshake error / insecure server configuration"
+    ],
+    "website": "https://imperialroofingandconstruction.net"
+  },
+  {
+    "company": "Invictus Roofing and Construction",
+    "batch": "Batch 3 (20)",
+    "city": "Frisco / Collin County",
+    "license": "Commercial & Residential Roofing License",
+    "status": "MATCH",
+    "issues": [],
+    "website": "http://www.invictusroofing.com"
+  },
+  {
+    "company": "JWC General Contractors",
+    "batch": "Batch 3 (20)",
+    "city": "Southlake / DFW Metro",
+    "license": "Commercial & Residential Roofing License",
+    "status": "MATCH",
+    "issues": [],
+    "website": "https://www.jwconstructiongroup.net"
+  },
+  {
+    "company": "Legacy Roofing & Construction",
+    "batch": "Batch 3 (20)",
+    "city": "Allen / Collin County",
+    "license": "Commercial & Residential Roofing License",
+    "status": "MATCH",
+    "issues": [],
+    "website": "http://www.legacyroofingusa.com"
+  },
+  {
+    "company": "Michael Young Roofing & Construction Inc.",
+    "batch": "Batch 3 (20)",
+    "city": "Dallas / North Dallas Corridor",
+    "license": "Commercial & Residential Roofing License",
+    "status": "MISMATCH",
+    "issues": [
+      "Website unreachable / server down (curl failed, textLength 114)"
+    ],
+    "website": "http://www.michaelyoungroofing.com"
+  },
+  {
+    "company": "NWC General Construction",
+    "batch": "Batch 3 (20)",
+    "city": "Grapevine / DFW Airport Hub",
+    "license": "Commercial & Residential Roofing License",
+    "status": "MISMATCH",
+    "issues": [
+      "Website dead / empty blank response (content length 114)"
+    ],
+    "website": "http://www.nwcgeneralconstruction.com"
+  },
+  {
+    "company": "Proficient Roofing, LLC",
+    "batch": "Batch 3 (20)",
+    "city": "Frisco / Collin County",
+    "license": "Commercial & Residential Roofing License",
+    "status": "MATCH",
+    "issues": [],
+    "website": "http://www.proficientroofing.com"
+  },
+  {
+    "company": "Texas Star Roofing, Inc.",
+    "batch": "Batch 3 (20)",
+    "city": "Plano / North Dallas",
+    "license": "Commercial & Residential Roofing License",
+    "status": "MATCH",
+    "issues": [],
+    "website": "http://www.texasstarroofing.com"
+  },
+  {
+    "company": "TXO Restoration LLC",
+    "batch": "Batch 3 (20)",
+    "city": "Fort Worth / West Metro",
+    "license": "Commercial & Residential Roofing License",
+    "status": "MATCH",
+    "issues": [],
+    "website": "http://www.txoroof.com"
+  }
+]

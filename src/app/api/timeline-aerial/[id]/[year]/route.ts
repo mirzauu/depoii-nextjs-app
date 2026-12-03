@@ -1,6 +1,7 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
+import { getR2Object, isR2Configured, putR2Object } from "@/lib/r2";
 
 export const dynamic = "force-dynamic";
 
@@ -134,6 +135,37 @@ export async function GET(
   const id = decodeURIComponent(rawId || "").trim();
 
   const url = new URL(req.url);
+  const shareToken = url.searchParams.get("share")?.trim() || "";
+
+  let user: Awaited<ReturnType<typeof import("@/lib/auth")["requireUser"]>> | null = null;
+  try {
+    const { requireUser } = await import("@/lib/auth");
+    user = await requireUser();
+  } catch {
+    const { isValidShareTokenForParcel } = await import("@/lib/property-share");
+    const allowedByShare = shareToken ? await isValidShareTokenForParcel(shareToken, id) : false;
+    if (!allowedByShare) {
+      return Response.json({ error: "Sign in required." }, { status: 401 });
+    }
+  }
+
+  if (user && user.platformRole !== "superadmin") {
+    const { canOrgAccessParcel } = await import("@/lib/territories");
+    const access = await canOrgAccessParcel(user.orgId, id, false);
+    if (!access.allowed) {
+      return Response.json({ error: access.reason || "Outside subscribed territory." }, { status: 403 });
+    }
+    const { getOrgUnlockSet } = await import("@/lib/coins");
+    const unlockMap = await getOrgUnlockSet(user.orgId, "parcel", [id]);
+    const scopes = unlockMap.get(id);
+    if (!scopes?.has("timeline_permits_aerial")) {
+      return Response.json(
+        { error: "Unlock Timeline, Permits & Aerials to view historical imagery.", code: "LOCKED" },
+        { status: 402 }
+      );
+    }
+  }
+
   const lat = Number(url.searchParams.get("lat"));
   const lng = Number(url.searchParams.get("lng"));
 
@@ -152,7 +184,34 @@ export async function GET(
     ])
   ).filter(Boolean);
 
-  // 1. For all timeline years (2020-2024), check for enhanced stitched cache file (hd_opt_{year}.jpg)
+  // 1. For all timeline years (2020-2024), check R2 (.webp first, then .jpg) and local cache
+  if (isR2Configured()) {
+    const r2WebpHits = await Promise.all(
+      candidates.map((cand) => getR2Object(`aerial-cache/${cand}/hd_opt_${year}.webp`))
+    );
+    const r2Webp = r2WebpHits.find((hit) => hit && hit.body.byteLength > 8000);
+    if (r2Webp) {
+      return new Response(new Uint8Array(r2Webp.body), {
+        headers: {
+          "Content-Type": r2Webp.contentType || "image/webp",
+          "Cache-Control": "public, max-age=604800, stale-while-revalidate=86400",
+        },
+      });
+    }
+    const r2Hits = await Promise.all(
+      candidates.map((cand) => getR2Object(`aerial-cache/${cand}/hd_opt_${year}.jpg`))
+    );
+    const r2File = r2Hits.find((hit) => hit && hit.body.byteLength > 15000);
+    if (r2File) {
+      return new Response(new Uint8Array(r2File.body), {
+        headers: {
+          "Content-Type": r2File.contentType || "image/jpeg",
+          "Cache-Control": "public, max-age=604800, stale-while-revalidate=86400",
+        },
+      });
+    }
+  }
+
   for (const cand of candidates) {
     const enhancedYearPath = path.join(CACHE_DIR, cand, `hd_opt_${year}.jpg`);
     try {
@@ -175,6 +234,13 @@ export async function GET(
       const targetPath = path.join(CACHE_DIR, id, `hd_opt_${year}.jpg`);
       mkdir(path.dirname(targetPath), { recursive: true }).catch(() => {});
       writeFile(targetPath, stitchedBuf).catch(() => {});
+      if (isR2Configured()) {
+        sharp(stitchedBuf)
+          .webp({ quality: 92, effort: 4 })
+          .toBuffer()
+          .then((webpBuf) => putR2Object(`aerial-cache/${id}/hd_opt_${year}.webp`, webpBuf, "image/webp"))
+          .catch(() => {});
+      }
       return new Response(new Uint8Array(stitchedBuf), {
         headers: {
           "Content-Type": "image/jpeg",
@@ -186,7 +252,25 @@ export async function GET(
     }
   }
 
-  // 4. Fallback to older tile cache if available
+  // 4. Fallback to older tile cache (R2 then local) if available
+  if (isR2Configured()) {
+    const r2LegacyHits = await Promise.all(
+      candidates.flatMap((cand) => [
+        getR2Object(`aerial-cache/${cand}/${year}.webp`),
+        getR2Object(`aerial-cache/${cand}/${year}.jpg`),
+      ])
+    );
+    const r2Legacy = r2LegacyHits.find(Boolean);
+    if (r2Legacy) {
+      return new Response(new Uint8Array(r2Legacy.body), {
+        headers: {
+          "Content-Type": r2Legacy.contentType || "image/webp",
+          "Cache-Control": "public, max-age=604800",
+        },
+      });
+    }
+  }
+
   for (const cand of candidates) {
     const localYearPath = path.join(CACHE_DIR, cand, `${year}.jpg`);
     try {

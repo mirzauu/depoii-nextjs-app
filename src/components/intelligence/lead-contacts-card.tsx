@@ -15,7 +15,10 @@ import {
   Search,
   ShieldCheck,
 } from "lucide-react";
+import { UnlockActionButton, UnlockGate, getScopeCost, hasUnlockedScope } from "@/components/coins/unlock-gate";
+import { refreshMe } from "@/hooks/use-me";
 import type { ParcelContact, ParcelEntity, ParcelOfficer } from "@/lib/engine-api";
+import type { UnlockMeta } from "@/lib/redaction";
 import { RealLogo } from "@/components/real-logo";
 import type { ApolloCandidate, ApolloOrganization } from "@/lib/apollo/client";
 import { cn } from "@/lib/utils";
@@ -27,6 +30,8 @@ interface LeadContactsCardProps {
   ownerName?: string;
   ownerAddress?: string;
   parcelId?: string;
+  unlockMeta?: UnlockMeta | null;
+  onUnlocked?: () => void;
   className?: string;
 }
 
@@ -92,12 +97,21 @@ export function LeadContactsCard({
   ownerName,
   ownerAddress,
   parcelId,
+  unlockMeta,
+  onUnlocked,
   className,
 }: LeadContactsCardProps) {
   const [copiedField, setCopiedField] = useState<string | null>(null);
   const [primaryOpen, setPrimaryOpen] = useState(true);
   const [officersOpen, setOfficersOpen] = useState(true);
   const [entityOpen, setEntityOpen] = useState(true);
+  const [contactError, setContactError] = useState<string | null>(null);
+
+  const ownerUnlocked = hasUnlockedScope(unlockMeta, "owner_entity");
+  const emailUnlocked = hasUnlockedScope(unlockMeta, "contact_email");
+  const phoneUnlocked = hasUnlockedScope(unlockMeta, "contact_phone");
+  const emailCost = getScopeCost(unlockMeta, "contact_email", 2);
+  const phoneCost = getScopeCost(unlockMeta, "contact_phone", 10);
 
   // Executive directory inline state
   const [directoryOpen, setDirectoryOpen] = useState(false);
@@ -194,10 +208,11 @@ export function LeadContactsCard({
   const [loadingOrg, setLoadingOrg] = useState(false);
 
   useEffect(() => {
-    if (!targetDomain) return;
+    if (!targetDomain || !ownerUnlocked) return;
     let active = true;
     setLoadingOrg(true);
-    fetch(`/api/apollo/organization?domain=${encodeURIComponent(targetDomain)}`)
+    const parcelQ = parcelId ? `&parcelId=${encodeURIComponent(parcelId)}` : "";
+    fetch(`/api/apollo/organization?domain=${encodeURIComponent(targetDomain)}${parcelQ}`)
       .then((r) => r.json())
       .then((data) => {
         if (active && data.success && data.organization) {
@@ -211,7 +226,7 @@ export function LeadContactsCard({
     return () => {
       active = false;
     };
-  }, [targetDomain]);
+  }, [targetDomain, ownerUnlocked, parcelId]);
 
   const resolutionTrace = useMemo(() => {
     const legal = entity?.legalName || ownerName || "Dallas CAD Tax Roll";
@@ -254,6 +269,7 @@ export function LeadContactsCard({
         body: JSON.stringify({
           domain: targetDomain || undefined,
           organizationName: targetOrg || undefined,
+          parcelId,
           seniorities,
           page: 1,
           perPage: 15,
@@ -274,6 +290,7 @@ export function LeadContactsCard({
 
   const handleReveal = async (candidate: ApolloCandidate, revealPhone = false) => {
     setUnlockingId(candidate.id);
+    setDirectoryError(null);
     try {
       const res = await fetch("/api/apollo/reveal", {
         method: "POST",
@@ -289,6 +306,7 @@ export function LeadContactsCard({
 
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Could not reveal contact");
+      await refreshMe().catch(() => {});
 
       setCandidates((prev) =>
         prev.map((c) =>
@@ -302,8 +320,9 @@ export function LeadContactsCard({
             : c
         )
       );
+      onUnlocked?.();
     } catch (err: any) {
-      alert(err.message || "Could not reveal contact");
+      setDirectoryError(err.message || "Could not reveal contact");
     } finally {
       setUnlockingId(null);
     }
@@ -467,6 +486,27 @@ export function LeadContactsCard({
                       {copiedField === "phone" ? <Check className="size-3 text-emerald-600 dark:text-emerald-400" /> : <Copy className="size-3" />}
                     </button>
                   </div>
+                ) : !phoneUnlocked && contact.hasPhone && parcelId ? (
+                  <div className="rounded-lg border border-border bg-neutral-50 dark:bg-[#171714] px-3.5 py-2.5 text-xs flex items-center justify-between gap-2">
+                    <div className="min-w-0">
+                      <span className="text-[11px] text-muted-foreground block">
+                        {contact.phoneType || "Direct / Mobile Phone"}
+                      </span>
+                      <span className="font-mono text-foreground/70">•••-•••-••••</span>
+                    </div>
+                    <UnlockActionButton
+                      targetType="parcel"
+                      targetId={parcelId}
+                      actionKey="contact_phone"
+                      label="Reveal Phone"
+                      cost={phoneCost}
+                      onUnlocked={() => {
+                        setContactError(null);
+                        onUnlocked?.();
+                      }}
+                      onInsufficientCoins={(info) => setContactError(info.error)}
+                    />
+                  </div>
                 ) : (
                   <div className="rounded-lg border border-dashed border-border bg-neutral-50/50 dark:bg-[#171714]/50 px-3.5 py-2.5 text-xs text-muted-foreground flex items-center justify-between gap-2">
                     <span>Direct phone not on public file</span>
@@ -507,6 +547,25 @@ export function LeadContactsCard({
                       {copiedField === "email" ? <Check className="size-3 text-emerald-600 dark:text-emerald-400" /> : <Copy className="size-3" />}
                     </button>
                   </div>
+                ) : !emailUnlocked && contact.hasEmail && parcelId ? (
+                  <div className="rounded-lg border border-border bg-neutral-50 dark:bg-[#171714] px-3.5 py-2.5 text-xs flex items-center justify-between gap-2">
+                    <div className="min-w-0">
+                      <span className="text-[11px] text-muted-foreground block">Verified Work Email</span>
+                      <span className="font-mono text-foreground/70">••••@••••.com</span>
+                    </div>
+                    <UnlockActionButton
+                      targetType="parcel"
+                      targetId={parcelId}
+                      actionKey="contact_email"
+                      label="Reveal Email"
+                      cost={emailCost}
+                      onUnlocked={() => {
+                        setContactError(null);
+                        onUnlocked?.();
+                      }}
+                      onInsufficientCoins={(info) => setContactError(info.error)}
+                    />
+                  </div>
                 ) : (
                   <div className="rounded-lg border border-dashed border-border bg-neutral-50/50 dark:bg-[#171714]/50 px-3.5 py-2.5 text-xs text-muted-foreground flex items-center justify-between gap-2">
                     <span>Direct email in research queue</span>
@@ -521,8 +580,14 @@ export function LeadContactsCard({
                   </div>
                 )}
               </div>
+              {contactError && (
+                <div className="rounded-md border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-700 dark:text-amber-300">
+                  {contactError}
+                </div>
+              )}
 
               {/* External Search Links */}
+              {ownerUnlocked && (
               <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
                 {contact.websiteUrl && (
                   <a
@@ -572,6 +637,7 @@ export function LeadContactsCard({
                   </a>
                 )}
               </div>
+              )}
 
               {/* Corporate Headquarters Address */}
               {orgData && (orgData.streetAddress || orgData.rawAddress) && (
@@ -850,19 +916,28 @@ export function LeadContactsCard({
                               type="button"
                               disabled={unlockingId === c.id}
                               onClick={() => handleReveal(c, false)}
-                              className="h-7 px-2.5 text-xs font-medium rounded border border-border bg-neutral-100 hover:bg-neutral-200 dark:bg-[#232320] dark:hover:bg-[#2a2a25] text-foreground transition-colors cursor-pointer disabled:opacity-50"
+                              title={`Uses ${emailCost} credit`}
+                              aria-label={`Uses ${emailCost} credit`}
+                              className="group/lock relative inline-flex size-7 items-center justify-center rounded border border-[#EA580C]/40 bg-[#FFEDD5]/85 hover:bg-[#FED7AA] text-[#9A3412] dark:border-[#F97316]/35 dark:bg-[#EA580C]/15 dark:hover:bg-[#EA580C]/25 dark:text-[#FB923C] transition-colors cursor-pointer disabled:opacity-50"
                             >
-                              {unlockingId === c.id ? "Unmasking..." : "Reveal email (1 credit)"}
+                              <Mail className="size-3.5" />
+                              <span className="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 hidden group-hover/lock:block whitespace-nowrap rounded border border-border bg-popover px-2 py-0.5 text-[11px] font-medium text-popover-foreground shadow-sm z-30">
+                                Uses {emailCost} credit
+                              </span>
                             </button>
                             {c.hasPhone && (
                               <button
                                 type="button"
                                 disabled={unlockingId === c.id}
                                 onClick={() => handleReveal(c, true)}
-                                className="h-7 px-2 text-xs font-medium rounded border border-border bg-transparent hover:bg-neutral-100 dark:hover:bg-[#232320] text-muted-foreground hover:text-foreground transition-colors cursor-pointer disabled:opacity-50"
-                                title="Reveal direct phone and email (+8 credits)"
+                                title={`Uses ${emailCost + phoneCost} credit`}
+                                aria-label={`Uses ${emailCost + phoneCost} credit`}
+                                className="group/lock relative inline-flex size-7 items-center justify-center rounded border border-[#EA580C]/40 bg-[#FFEDD5]/85 hover:bg-[#FED7AA] text-[#9A3412] dark:border-[#F97316]/35 dark:bg-[#EA580C]/15 dark:hover:bg-[#EA580C]/25 dark:text-[#FB923C] transition-colors cursor-pointer disabled:opacity-50"
                               >
-                                + Phone
+                                <Phone className="size-3.5" />
+                                <span className="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 hidden group-hover/lock:block whitespace-nowrap rounded border border-border bg-popover px-2 py-0.5 text-[11px] font-medium text-popover-foreground shadow-sm z-30">
+                                  Uses {emailCost + phoneCost} credit
+                                </span>
                               </button>
                             )}
                           </div>
@@ -891,6 +966,28 @@ export function LeadContactsCard({
         )}
       </div>
       )}
+
+      {/* Owner Entity, Corporate Officers & Registered Filing Entity Gate */}
+      {parcelId && !ownerUnlocked ? (
+        <UnlockGate
+          meta={unlockMeta}
+          scope="owner_entity"
+          targetType="parcel"
+          targetId={parcelId}
+          title="Owner Identity, Corporate Entity & SOS Officers Locked"
+          description="Unlock deed owner name, corporate mailing address, LLC-to-Sponsor trace, Texas Secretary of State officers, registered agent, and company domain."
+          highlights={[
+            unlockMeta?.availability?.officersCount
+              ? `${unlockMeta.availability.officersCount} Texas SOS Officers`
+              : "Corporate Entity Record",
+            "Owner Mailing Address",
+            "Official CAD Link",
+          ]}
+          onUnlocked={onUnlocked}
+        >
+          <div />
+        </UnlockGate>
+      ) : null}
 
       {/* ================================================================= */}
       {/* BOX 2: CORPORATE OFFICERS (TEXAS SOS)                             */}
@@ -1051,7 +1148,7 @@ export function LeadContactsCard({
       )}
 
       {/* Fallback Ownership Record */}
-      {!hasDirectContact && !hasOfficers && !hasEntity && (
+      {ownerUnlocked && !hasDirectContact && !hasOfficers && !hasEntity && (
         <div className="rounded-xl border border-border bg-white dark:bg-[#1c1c18] p-5 text-xs space-y-2">
           <h3 className="text-base font-semibold tracking-tight text-foreground">
             Property ownership record

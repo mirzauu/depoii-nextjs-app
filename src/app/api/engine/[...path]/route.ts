@@ -58,8 +58,8 @@ async function localGet(path: string[], q: URLSearchParams, user?: AuthUser | nu
     case "contractors/profile": return wh.contractorProfile(q);
     case "contractors/buildings": return wh.contractorBuildings(q);
     case "owners":
-    case "owners/directory": return wh.queryOwnersDirectory(q);
-    case "owners/profile": return wh.ownerProfile(q.get("id") || q.get("name") || "");
+    case "owners/directory": return wh.queryOwnersDirectory(q, user ?? undefined);
+    case "owners/profile": return wh.ownerProfile(q.get("id") || q.get("name") || "", user ?? undefined);
     case "locations/hierarchy": return wh.locations("hierarchy");
     case "locations/states": return wh.locations("states");
     case "locations/cities": return wh.locations("cities");
@@ -86,7 +86,7 @@ async function localGet(path: string[], q: URLSearchParams, user?: AuthUser | nu
   }
   if (path[0] === "owners" && path[1] && path[1] !== "directory" && path[1] !== "profile") {
     const ownerId = decodeURIComponent(path[1]);
-    return (await wh.ownerProfile(ownerId)) ?? notFound();
+    return (await wh.ownerProfile(ownerId, user ?? undefined)) ?? notFound();
   }
   if (path[0] === "permits" && path[1] === "parcels" && path[2]) {
     const parcelId = decodeURIComponent(path[2]);
@@ -101,6 +101,13 @@ async function localGet(path: string[], q: URLSearchParams, user?: AuthUser | nu
   }
   if (path[0] === "parcels" && path[1] === "browse" && path[2]) {
     const parcelId = decodeURIComponent(path[2]);
+    if (user && user.platformRole !== "superadmin") {
+      const { canOrgAccessParcel } = await import("@/lib/territories");
+      const access = await canOrgAccessParcel(user.orgId, parcelId, false);
+      if (!access.allowed) {
+        return { __status: 403, error: access.reason || "This property is outside your subscribed territories." };
+      }
+    }
     return (await wh.parcelBrowseDetail(parcelId)) ?? notFound();
   }
   if (path[0] === "parcels" && path[1]) {
@@ -168,17 +175,140 @@ async function localPost(path: string[], body: Record<string, unknown>): Promise
   return undefined;
 }
 
-function respond(body: unknown, path: string[]) {
+async function applyServerRedaction(body: unknown, path: string[], user: AuthUser | null): Promise<unknown> {
+  if (!body || typeof body !== "object" || !user?.orgId) return body;
+
+  const isSuperAdmin = user.platformRole === "superadmin";
+  const joined = path.join("/");
+  const { getOrgRevealedApolloParcelIds, getOrgUnlockSet, getPricingMap } = await import("@/lib/coins");
+  const red = await import("@/lib/redaction");
+  const costs = await getPricingMap();
+  const payload = body as Record<string, any>;
+
+  const parcelIdsFrom = (rows: any[] | undefined): string[] =>
+    Array.isArray(rows) ? rows.map((r) => String(r?.parcel_id || r?.parcelId || r?.id || "")).filter(Boolean) : [];
+
+  if (["parcels", "parcels/search", "parcels/dallas", "parcels/tarrant", "parcels/browse"].includes(joined)) {
+    const ids = parcelIdsFrom(payload.parcels);
+    const [unlockMap, apolloMap] = await Promise.all([
+      isSuperAdmin ? Promise.resolve(new Map()) : getOrgUnlockSet(user.orgId, "parcel", ids),
+      getOrgRevealedApolloParcelIds(user.orgId, ids),
+    ]);
+    return red.redactParcelListPayload(payload, unlockMap, costs, isSuperAdmin, apolloMap);
+  }
+
+  if (
+    (path[0] === "permits" && path[1] === "parcels" && path[2]) ||
+    (path[0] === "parcels" && path[1] === "browse" && path[2]) ||
+    (path[0] === "parcels" && path[1] && !["search", "dallas", "tarrant", "dark-market", "browse"].includes(path[1]))
+  ) {
+    const id = String(payload.id || decodeURIComponent(path[path.length - 1] || ""));
+    const [unlockMap, apolloMap] = await Promise.all([
+      isSuperAdmin ? Promise.resolve(new Map()) : getOrgUnlockSet(user.orgId, "parcel", [id]),
+      getOrgRevealedApolloParcelIds(user.orgId, [id]),
+    ]);
+    return red.redactParcelDetailPayload(payload, unlockMap, costs, isSuperAdmin, apolloMap.get(id));
+  }
+
+  if (joined === "brief") {
+    const ids = parcelIdsFrom(payload.opportunities);
+    if (payload.top_owner?.parcel_id) ids.push(String(payload.top_owner.parcel_id));
+    const [unlockMap, apolloMap] = await Promise.all([
+      isSuperAdmin ? Promise.resolve(new Map()) : getOrgUnlockSet(user.orgId, "parcel", ids),
+      getOrgRevealedApolloParcelIds(user.orgId, ids),
+    ]);
+    return red.redactBriefPayload(payload, unlockMap, costs, isSuperAdmin, apolloMap);
+  }
+
+  if (joined === "intelligence/leads/ranked") {
+    const ids = parcelIdsFrom(payload.leads);
+    const unlockMap = isSuperAdmin ? new Map() : await getOrgUnlockSet(user.orgId, "parcel", ids);
+    return red.redactPropertyCollectionPayload(payload, "leads", unlockMap, costs, isSuperAdmin);
+  }
+
+  if (joined === "intelligence/unresolved-exposure") {
+    const ids = parcelIdsFrom(payload.targets);
+    const unlockMap = isSuperAdmin ? new Map() : await getOrgUnlockSet(user.orgId, "parcel", ids);
+    return red.redactPropertyCollectionPayload(payload, "targets", unlockMap, costs, isSuperAdmin);
+  }
+
+  if (joined === "permits/roof-aging-alarm") {
+    const ids = parcelIdsFrom(payload.leads);
+    const [unlockMap, apolloMap] = await Promise.all([
+      isSuperAdmin ? new Map() : getOrgUnlockSet(user.orgId, "parcel", ids),
+      getOrgRevealedApolloParcelIds(user.orgId, ids),
+    ]);
+    return red.redactPropertyCollectionPayload(payload, "leads", unlockMap, costs, isSuperAdmin, apolloMap);
+  }
+
+  if (joined === "parcels/dark-market/overdue") {
+    const ids = parcelIdsFrom(payload.overdueParcels);
+    const [unlockMap, apolloMap] = await Promise.all([
+      isSuperAdmin ? new Map() : getOrgUnlockSet(user.orgId, "parcel", ids),
+      getOrgRevealedApolloParcelIds(user.orgId, ids),
+    ]);
+    return red.redactPropertyCollectionPayload(payload, "overdueParcels", unlockMap, costs, isSuperAdmin, apolloMap);
+  }
+
+  if (joined === "storms/active-swaths") {
+    const ids = parcelIdsFrom(payload.selected?.buildings);
+    const unlockMap = isSuperAdmin ? new Map() : await getOrgUnlockSet(user.orgId, "parcel", ids);
+    return red.redactSwathsPayload(payload, unlockMap, costs, isSuperAdmin);
+  }
+
+  if (path[0] === "intelligence" && path[1] === "leads" && path[3] === "dossier") {
+    const id = String(payload.parcel_id || decodeURIComponent(path[2]));
+    const unlockMap = isSuperAdmin ? new Map() : await getOrgUnlockSet(user.orgId, "parcel", [id]);
+    return red.redactLeadDossierPayload(payload, unlockMap, costs, isSuperAdmin);
+  }
+
+  if (path[0] === "verifications" && path[1] === "evidence-card" && path[2]) {
+    const id = String(payload.lead_id || decodeURIComponent(path[2]));
+    const unlockMap = isSuperAdmin ? new Map() : await getOrgUnlockSet(user.orgId, "parcel", [id]);
+    return red.redactEvidenceCardPayload(payload, unlockMap, costs, isSuperAdmin);
+  }
+
+  if (joined === "owners" || joined === "owners/directory") {
+    const owners = Array.isArray(payload.owners) ? payload.owners : [];
+    const ownerIds = owners.map((o: any) => String(o.id || "")).filter(Boolean);
+    const contactIds = owners.flatMap((o: any) =>
+      Array.isArray(o.contacts) ? o.contacts.map((c: any) => String(c.id || "")).filter(Boolean) : []
+    );
+    const [ownerUnlockMap, contactUnlockMap] = await Promise.all([
+      isSuperAdmin ? Promise.resolve(new Map()) : getOrgUnlockSet(user.orgId, "owner", ownerIds),
+      isSuperAdmin ? Promise.resolve(new Map()) : getOrgUnlockSet(user.orgId, "owner_contact", contactIds),
+    ]);
+    return red.redactOwnersDirectoryPayload(payload, ownerUnlockMap, contactUnlockMap, costs, isSuperAdmin);
+  }
+
+  if (path[0] === "owners" && (path[1] === "profile" || (path[1] && path[1] !== "directory"))) {
+    const o = payload.owner;
+    if (!o) return payload;
+    const ownerId = String(o.id || "");
+    const contactIds = Array.isArray(o.contacts) ? o.contacts.map((c: any) => String(c.id || "")).filter(Boolean) : [];
+    const [ownerUnlockMap, contactUnlockMap] = await Promise.all([
+      isSuperAdmin ? Promise.resolve(new Map()) : getOrgUnlockSet(user.orgId, "owner", [ownerId]),
+      isSuperAdmin ? Promise.resolve(new Map()) : getOrgUnlockSet(user.orgId, "owner_contact", contactIds),
+    ]);
+    return red.redactOwnerProfilePayload(payload as { owner: Record<string, any> | null }, ownerUnlockMap, contactUnlockMap, costs, isSuperAdmin);
+  }
+
+  return body;
+}
+
+async function respond(body: unknown, path: string[], user: AuthUser | null) {
   if (body && typeof body === "object" && "__status" in body) {
     const b = body as { __status: number; error: string };
     return Response.json({ error: b.error }, { status: b.__status });
   }
   const joined = path.join("/");
+  let next = body;
   if (joined === "brief" || joined === "intelligence/leads/ranked") {
-    // Keep the customer-release filter the proxy applied before.
-    return import("@/lib/customer-rows").then(({ filterCustomerPayload }) => Response.json(filterCustomerPayload(body)));
+    const { filterCustomerPayload } = await import("@/lib/customer-rows");
+    next = filterCustomerPayload(next);
   }
-  return Response.json(body);
+  next = await applyServerRedaction(next, path, user);
+  return Response.json(next);
 }
 
 /* ---------------- legacy FastAPI proxy (ENGINE_BACKEND=fastapi) ---------------- */
@@ -247,7 +377,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ path: st
   if (engineBackend() === "supabase") {
     try {
       const body = await localGet(path, new URL(req.url).searchParams, user);
-      if (body !== undefined) return respond(body, path);
+      if (body !== undefined) return await respond(body, path, user);
     } catch (err) {
       console.error("[engine] warehouse query failed", path.join("/"), err);
       return Response.json({ error: "The warehouse query failed." }, { status: 502 });
@@ -262,9 +392,10 @@ export async function POST(req: Request, { params }: { params: Promise<{ path: s
     return Response.json({ error: `The data engine route ${path.join("/")} cannot receive POST requests.` }, { status: 404 });
   }
 
+  let postUser: AuthUser | null = null;
   try {
     const { requireUser } = await import("@/lib/auth");
-    await requireUser();
+    postUser = await requireUser();
   } catch {
     return Response.json({ error: "Sign in required." }, { status: 401 });
   }
@@ -273,7 +404,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ path: s
     const body = (await req.json().catch(() => ({}))) as Record<string, unknown>;
     try {
       const result = await localPost(path, body);
-      if (result !== undefined) return respond(result, path);
+      if (result !== undefined) return await respond(result, path, postUser);
     } catch (err) {
       console.error("[engine] job enqueue failed", err);
       return Response.json({ error: "Could not queue the job." }, { status: 502 });

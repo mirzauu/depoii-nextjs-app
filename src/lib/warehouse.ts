@@ -1,4 +1,11 @@
 import { query, queryOne } from "@/lib/pg";
+import {
+  buildPropertyTimeline,
+  haversineMiles,
+  pointInSwath,
+  type TimelineHailReportInput,
+  type TimelineSwathInput,
+} from "@/lib/property-timeline";
 
 /**
  * Warehouse repositories: Next.js replacements for the FastAPI read
@@ -418,7 +425,15 @@ export async function roofAging(q: Q, user?: { id?: string; orgId?: string; plat
       if (search) {
         zParams.push(`%${search.toLowerCase()}%`);
         const idx = zParams.length;
-        zClauses.push(`(lower(s.address) like $${idx} or lower(coalesce(s.owner_name,'')) like $${idx} or lower(s.city) like $${idx} or lower(s.parcel_id) like $${idx})`);
+        if (!isSuperAdmin && user?.orgId) {
+          zParams.push(user.orgId);
+          const oIdx = zParams.length;
+          zClauses.push(
+            `(lower(s.address) like $${idx} or lower(s.city) like $${idx} or lower(s.parcel_id) like $${idx} or (lower(coalesce(s.owner_name,'')) like $${idx} and exists (select 1 from app.org_unlocks u where u.org_id = $${oIdx} and u.target_type = 'parcel' and u.scope = 'owner_entity' and (u.target_id = s.parcel_id or u.target_id = regexp_replace(s.parcel_id, '^(?:DCAD|TAD)(?:-PARCEL-|:)', '', 'i')))))`
+          );
+        } else {
+          zClauses.push(`(lower(s.address) like $${idx} or lower(coalesce(s.owner_name,'')) like $${idx} or lower(s.city) like $${idx} or lower(s.parcel_id) like $${idx})`);
+        }
       }
 
       const zWhere = zClauses.join(" and ");
@@ -567,7 +582,19 @@ export async function roofAging(q: Q, user?: { id?: string; orgId?: string; plat
   if (tier === "critical") clauses.push(`${age} >= 20`);
   else if (tier === "high") clauses.push(`${age} between 15 and 19`);
   else if (tier === "approaching") clauses.push(`${age} between 10 and 14`);
-  if (search) { params.push(`%${search.toLowerCase()}%`); const i = params.length; clauses.push(`(lower(p.normalized_address) like $${i} or lower(p.raw_permit_number) like $${i} or lower(p.contractor_name) like $${i} or lower(p.city) like $${i})`); }
+      if (search) {
+        params.push(`%${search.toLowerCase()}%`);
+        const i = params.length;
+        if (!isSuperAdmin && user?.orgId) {
+          params.push(user.orgId);
+          const oIdx = params.length;
+          clauses.push(
+            `(lower(p.normalized_address) like $${i} or lower(p.raw_permit_number) like $${i} or lower(p.city) like $${i} or (lower(p.contractor_name) like $${i} and exists (select 1 from app.org_unlocks u where u.org_id = $${oIdx} and u.target_type = 'parcel' and u.scope = 'timeline_permits_aerial' and (u.target_id = p.parcel_id or u.target_id = regexp_replace(coalesce(p.parcel_id,''), '^(?:DCAD|TAD)(?:-PARCEL-|:)', '', 'i')))))`
+          );
+        } else {
+          clauses.push(`(lower(p.normalized_address) like $${i} or lower(p.raw_permit_number) like $${i} or lower(p.contractor_name) like $${i} or lower(p.city) like $${i})`);
+        }
+      }
   const where = clauses.join(" and ");
   const sum = await queryOne<{ total: string; critical: string; warranty: string; approaching: string }>(
     `select count(*)::text as total, count(case when ${age} >= 20 then 1 end)::text as critical, count(case when ${age} between 15 and 19 then 1 end)::text as warranty, count(case when ${age} between 10 and 14 then 1 end)::text as approaching from warehouse.normalized_permits p where ${where}`, params);
@@ -610,7 +637,7 @@ export async function roofAging(q: Q, user?: { id?: string; orgId?: string; plat
       const fmt = (v: number) => (v >= 1e6 ? `${(v / 1e6).toFixed(2)}M` : v > 0 ? `${Math.trunc(v).toLocaleString()}` : "$0");
       const ownerMail = [r.owner_address, r.owner_city, r.owner_state, r.owner_zip].filter(Boolean).join(", ");
       return {
-        id: r.id, permit_number: r.raw_permit_number, address: r.normalized_address, city: r.city, state: r.state, zip_code: r.zip_code,
+        id: r.id, parcel_id: r.parcel_id || r.id, permit_number: r.raw_permit_number, address: r.normalized_address, city: r.city, state: r.state, zip_code: r.zip_code,
         jurisdiction: r.jurisdiction, install_date: r.issue_date ? String(r.issue_date).slice(0, 10) : "", roof_age_years: a,
         warranty_status: status, risk_level: risk, historical_contractor: r.contractor_name, historical_contractor_phone: r.phone_number || null,
         historical_valuation: h, historical_valuation_formatted: fmt(h), estimated_replacement_cost_usd: repl,
@@ -704,6 +731,46 @@ export async function multiphase(q: Q, user?: { id?: string; orgId?: string; pla
   };
 }
 
+async function getCachedWeatherEvidence(): Promise<{
+  swaths: TimelineSwathInput[];
+  hailReports: TimelineHailReportInput[];
+}> {
+  return withCache("weather_timeline_evidence_v1", 30 * 60 * 1000, async () => {
+    const [swathRows, hailRows] = await Promise.all([
+      query<Record<string, unknown>>(
+        `select id, storm_name, event_date::text as event_date, max_hail_inches, max_gust_mph,
+                properties->'polygon' as polygon
+         from warehouse.storm_swaths
+         where properties->'polygon' is not null`
+      ).catch(() => [] as Record<string, unknown>[]),
+      query<Record<string, unknown>>(
+        `select storm_date, lat, lng, inches, city, source
+         from warehouse.hail_reports
+         where lat is not null and lng is not null`
+      ).catch(() => [] as Record<string, unknown>[]),
+    ]);
+
+    return {
+      swaths: swathRows.map((s) => ({
+        id: String(s.id || ""),
+        stormName: String(s.storm_name || "Severe Storm Swath"),
+        eventDate: s.event_date ? String(s.event_date).slice(0, 10) : "",
+        maxHailInches: Number(s.max_hail_inches || 0),
+        maxGustMph: Number(s.max_gust_mph || 0),
+        polygon: s.polygon,
+      })),
+      hailReports: hailRows.map((h) => ({
+        stormDate: h.storm_date ? String(h.storm_date).slice(0, 10) : "",
+        lat: Number(h.lat),
+        lng: Number(h.lng),
+        inches: Number(h.inches || 0),
+        city: h.city ? String(h.city) : undefined,
+        source: h.source ? String(h.source) : undefined,
+      })),
+    };
+  });
+}
+
 export async function permitsParcel(parcelId: string) {
   const rawId = parcelId;
   const strippedId = parcelId.replace(/^DCAD-PARCEL-/i, "");
@@ -774,9 +841,9 @@ export async function permitsParcel(parcelId: string) {
 
   if (!parcel) return null;
 
-  // Retrieve permits, contacts, officers and entity in parallel with index-optimized queries
+  // Retrieve permits, contacts, officers, entity, cached weather swaths, and uploaded photos in parallel
   const cleanAddr = parcel.address ? parcel.address.split(",")[0].trim() : "";
-  const [permits, contact, officers, entity] = await Promise.all([
+  const [permits, contact, officers, entity, weatherEvidence, propertyPhotos] = await Promise.all([
     query<Record<string, any>>(
       `select * from warehouse.normalized_permits
        where parcel_id = $1 or parcel_id = $2
@@ -823,7 +890,69 @@ export async function permitsParcel(parcelId: string) {
       `select * from warehouse.owner_entities where lower(owner_name_normalized) = lower(trim($1)) limit 1`,
       [parcel.owner_name]
     ) : Promise.resolve(null),
+    getCachedWeatherEvidence(),
+    loadParcelPhotos(String(parcel.id || parcelId)),
   ]);
+
+  const pLat = Number(parcel.latitude);
+  const pLng = Number(parcel.longitude);
+  const hasCoords = Number.isFinite(pLat) && Number.isFinite(pLng) && pLat !== 0 && pLng !== 0;
+
+  const matchedSwaths = hasCoords
+    ? weatherEvidence.swaths.filter((sw) => pointInSwath(pLat, pLng, sw.polygon))
+    : [];
+  const nearbyHailReports = hasCoords
+    ? weatherEvidence.hailReports
+        .map((rep) => ({ ...rep, distanceMi: haversineMiles(pLat, pLng, rep.lat, rep.lng) }))
+        .filter((rep) => rep.distanceMi <= 6)
+    : [];
+
+  const toIsoDate = (val: unknown): string => {
+    if (!val) return "";
+    if (val instanceof Date) return Number.isNaN(val.getTime()) ? "" : val.toISOString().slice(0, 10);
+    const s = String(val).trim();
+    if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
+    const d = new Date(s);
+    return Number.isNaN(d.getTime()) ? "" : d.toISOString().slice(0, 10);
+  };
+
+  const mappedPermits = permits.map((p) => ({
+    id: p.id,
+    permitNumber: p.raw_permit_number,
+    issueDate: toIsoDate(p.issue_date),
+    valuation: Number(p.valuation || 0),
+    valuationFormatted: p.valuation_formatted || (Number(p.valuation || 0) > 0 ? `$${Number(p.valuation).toLocaleString()}` : ""),
+    status: p.status || "",
+    category: p.category || "",
+    tradeCategory: p.trade_category || "",
+    permitScope: p.permit_scope || "",
+    roofSystem: p.probable_roof_system || "",
+    contractorName: p.contractor_name || "",
+    scopeDescription: p.raw_description || "",
+    squareFootage: Number(p.square_footage || 0),
+    sourceSystem: p.source_system || p.data_source || "",
+    sourceUrl: p.source_url || "",
+  }));
+
+  const timeline = buildPropertyTimeline({
+    parcel: {
+      id: String(parcel.id || parcelId),
+      address: String(parcel.address || ""),
+      city: String(parcel.city || ""),
+      state: String(parcel.state || "TX"),
+      yearBuilt: Number(parcel.year_built || 0),
+      sqft: Number(parcel.building_sqft || 0),
+      landSqft: Number(parcel.land_sqft || 0),
+      stories: Number(parcel.stories || 0),
+      propertyType: parcel.property_type ? String(parcel.property_type) : undefined,
+      ownerName: parcel.owner_name ? String(parcel.owner_name) : undefined,
+      tenantName: contact?.tenant_or_facility_name || undefined,
+      totalValuation: Number(parcel.total_valuation || 0),
+    },
+    permits: mappedPermits,
+    swaths: matchedSwaths,
+    hailReports: nearbyHailReports,
+  });
 
   return {
     ...parcelRowBase(parcel),
@@ -872,28 +1001,51 @@ export async function permitsParcel(parcelId: string) {
     improvementSections: parcel.improvement_sections ? String(parcel.improvement_sections) : "",
     footprintSqft: Number(parcel.footprint_sqft || 0),
     stories: Number(parcel.stories || 0),
-    permits: permits.map((p) => ({
-      id: p.id,
-      permitNumber: p.raw_permit_number,
-      issueDate: p.issue_date ? String(p.issue_date).slice(0, 10) : "",
-      valuationFormatted: p.valuation_formatted || "",
-      status: p.status || "",
-      roofSystem: p.probable_roof_system || "",
-      contractorName: p.contractor_name || "",
-      scopeDescription: p.raw_description || "",
-      sourceSystem: p.source_system || p.data_source || "",
-      sourceUrl: p.source_url || "",
-    })),
+    propertyPhotos,
+    property_photos: propertyPhotos,
+    permits: mappedPermits,
+    timeline,
   };
+}
+
+async function loadParcelPhotos(parcelId: string): Promise<Array<{ index: number; url: string; capturedDate: string; byteSize: number }>> {
+  if (!parcelId || parcelId.startsWith("BLDG-")) return [];
+  try {
+    const rows = await query<{
+      photo_index: number;
+      public_url: string | null;
+      captured_date: string | Date | null;
+      byte_size: number;
+    }>(
+      `select photo_index, public_url, captured_date, byte_size
+       from warehouse.parcel_photos
+       where parcel_id = $1
+       order by photo_index asc`,
+      [parcelId]
+    );
+    return rows.map((row) => ({
+      index: Number(row.photo_index || 0),
+      url: row.public_url || `/api/parcels/${encodeURIComponent(parcelId)}/photo?index=${Number(row.photo_index || 0)}`,
+      capturedDate: row.captured_date
+        ? (row.captured_date instanceof Date ? row.captured_date.toISOString().slice(0, 10) : String(row.captured_date).slice(0, 10))
+        : "",
+      byteSize: Number(row.byte_size || 0),
+    }));
+  } catch {
+    return [];
+  }
 }
 
 function parcelRowBase(r: Record<string, unknown>) {
   const sourceLinks = (r.source_links && typeof r.source_links === "object" ? r.source_links : {}) as Record<string, any>;
   const dcadLink = typeof sourceLinks.dcad === "string" && sourceLinks.dcad.startsWith("http") ? sourceLinks.dcad : "";
   const accelaLink = typeof sourceLinks.accela === "string" && sourceLinks.accela.startsWith("http") ? sourceLinks.accela : "";
+  const photoUrl = typeof r.property_photo_url === "string" ? r.property_photo_url : "";
+  const photoStatus = typeof r.dcad_photo_status === "string" ? r.dcad_photo_status : "";
   return {
     id: r.id, address: r.address, city: r.city, county: r.county || "", state: r.state, zip_code: r.zip_code || "",
     building_sqft: Number(r.building_sqft || 0), land_sqft: Number(r.land_sqft || 0), year_built: Number(r.year_built || 0),
+    stories: Number(r.stories || 0),
     property_type: r.property_type || "", owner_name: r.owner_name || "", total_valuation: Number(r.total_valuation || 0),
     data_source: r.data_source || "", latitude: r.latitude, longitude: r.longitude,
     source_links: sourceLinks,
@@ -902,6 +1054,9 @@ function parcelRowBase(r: Record<string, unknown>) {
     cadUrl: dcadLink,
     accela_url: accelaLink,
     accelaUrl: accelaLink,
+    property_photo_url: photoUrl,
+    propertyPhotoUrl: photoUrl,
+    dcad_photo_status: photoStatus,
   };
 }
 
@@ -1360,7 +1515,8 @@ export async function locations(kind: "hierarchy" | "states" | "cities") {
   });
 }
 
-function parcelFilters(q: Q, params: unknown[], alias = "p"): string {
+function parcelFilters(q: Q, params: unknown[], alias = "p", user?: { orgId?: string; platformRole?: string }): string {
+  const isSuperAdmin = user?.platformRole === "superadmin";
   const clauses = [`coalesce(${alias}.is_mock,false) = false`];
   const jp = jurisdictionParts(q);
   const zip = str(q, "zip") || str(q, "zipcode") || str(q, "zip_code");
@@ -1375,14 +1531,31 @@ function parcelFilters(q: Q, params: unknown[], alias = "p"): string {
     }
   }
   if (state) { params.push(state.toUpperCase()); clauses.push(`upper(${alias}.state) = $${params.length}`); }
-  if (str(q, "search")) {
-    params.push(`%${str(q, "search").toLowerCase()}%`);
+  if (search) {
+    params.push(`%${search.toLowerCase()}%`);
     const i = params.length;
-    clauses.push(`(lower(${alias}.address) like $${i} or lower(${alias}.owner_name) like $${i} or lower(${alias}.id) like $${i} or lower(coalesce(${alias}.account_number,'')) like $${i})`);
+    if (!isSuperAdmin && user?.orgId) {
+      params.push(user.orgId);
+      const oIdx = params.length;
+      clauses.push(
+        `(lower(${alias}.address) like $${i} or lower(${alias}.id) like $${i} or lower(coalesce(${alias}.account_number,'')) like $${i} or (lower(coalesce(${alias}.owner_name,'')) like $${i} and exists (select 1 from app.org_unlocks u where u.org_id = $${oIdx} and u.target_type = 'parcel' and u.scope = 'owner_entity' and (u.target_id = ${alias}.id or u.target_id = regexp_replace(${alias}.id, '^(?:DCAD|TAD)(?:-PARCEL-|:)', '', 'i')))))`
+      );
+    } else {
+      clauses.push(`(lower(${alias}.address) like $${i} or lower(${alias}.owner_name) like $${i} or lower(${alias}.id) like $${i} or lower(coalesce(${alias}.account_number,'')) like $${i})`);
+    }
   }
   if (str(q, "owner")) {
     params.push(`%${str(q, "owner").toLowerCase()}%`);
-    clauses.push(`lower(${alias}.owner_name) like $${params.length}`);
+    const i = params.length;
+    if (!isSuperAdmin && user?.orgId) {
+      params.push(user.orgId);
+      const oIdx = params.length;
+      clauses.push(
+        `(lower(${alias}.owner_name) like $${i} and exists (select 1 from app.org_unlocks u where u.org_id = $${oIdx} and u.target_type = 'parcel' and u.scope = 'owner_entity' and (u.target_id = ${alias}.id or u.target_id = regexp_replace(${alias}.id, '^(?:DCAD|TAD)(?:-PARCEL-|:)', '', 'i'))))`
+      );
+    } else {
+      clauses.push(`lower(${alias}.owner_name) like $${i}`);
+    }
   }
   if (q.get("min_sqft")) { params.push(int(q, "min_sqft", 0)); clauses.push(`${alias}.building_sqft >= $${params.length}`); }
   if (q.get("min_age")) { params.push(int(q, "min_age", 0)); clauses.push(`${alias}.year_built > 0 and (extract(year from current_date) - ${alias}.year_built) >= $${params.length}`); }
@@ -1464,7 +1637,7 @@ export async function parcelsSearch(q: Q, user?: { id?: string; orgId?: string; 
   }
 
   const params: unknown[] = [];
-  const baseWhere = parcelFilters(q, params);
+  const baseWhere = parcelFilters(q, params, "p", user);
   const clauses = [baseWhere];
   if (allowedZips && allowedZips.length > 0) {
     params.push(allowedZips);
@@ -1536,7 +1709,7 @@ export async function parcelsBrowse(q: Q, user?: { id?: string; orgId?: string; 
   }
 
   const params: unknown[] = [];
-  const baseWhere = parcelFilters(q, params);
+  const baseWhere = parcelFilters(q, params, "p", user);
   const clauses = [baseWhere];
   if (allowedZips && allowedZips.length > 0) {
     params.push(allowedZips);
@@ -1575,7 +1748,7 @@ export async function parcelBrowseDetail(id: string) {
   if (!r) return null;
 
   const cleanAddr = r.address ? r.address.split(",")[0].trim() : "";
-  const [permits, evidence, contact, officers, entity] = await Promise.all([
+  const [permits, evidence, contact, officers, entity, propertyPhotos] = await Promise.all([
     query(
       `select * from warehouse.normalized_permits 
        where parcel_id = $1 or (coalesce($2,'') <> '' and lower(trim(normalized_address)) = lower(trim($2))) 
@@ -1625,6 +1798,7 @@ export async function parcelBrowseDetail(id: string) {
       `select * from warehouse.owner_entities where lower(owner_name_normalized) = lower(trim($1)) limit 1`,
       [r.owner_name]
     ) : Promise.resolve(null),
+    loadParcelPhotos(String(r.id)),
   ]);
   const ev = Object.fromEntries(evidence.map((e) => [e.field_name, e.stored_value]));
 
@@ -1697,6 +1871,8 @@ export async function parcelBrowseDetail(id: string) {
     last_reroof_date: r.last_reroof_date || "", last_reroof_permit_no: r.last_reroof_permit_no || "",
     permit_count: permits.length, released: Boolean(r.released),
     has_contact: contactsList.length > 0,
+    propertyPhotos,
+    property_photos: propertyPhotos,
     maps_url: r.latitude && r.longitude ? `https://www.google.com/maps?q=${r.latitude},${r.longitude}` : "",
     permits: permits.map((p) => ({
       id: p.id, permit_number: p.raw_permit_number, issue_date: p.issue_date ? String(p.issue_date).slice(0, 10) : "",
@@ -1813,11 +1989,19 @@ export async function darkMarket(q: Q, user?: { id?: string; orgId?: string; pla
     clauses.push(`upper(p.state) = $${params.length}`);
   }
 
-  // Server-side search filter across full database
+  // Server-side search filter across full database (anti-oracle guard for locked owner/contact names)
   if (search) {
     params.push(`%${search.toLowerCase()}%`);
     const sIdx = params.length;
-    clauses.push(`(lower(p.address) like $${sIdx} or lower(coalesce(p.owner_name,'')) like $${sIdx} or lower(coalesce(lc.organization_name,'')) like $${sIdx} or lower(coalesce(lc.decision_maker_name,'')) like $${sIdx} or lower(p.id) like $${sIdx})`);
+    if (!isSuperAdmin && user?.orgId) {
+      params.push(user.orgId);
+      const oIdx = params.length;
+      clauses.push(
+        `(lower(p.address) like $${sIdx} or lower(p.id) like $${sIdx} or ((lower(coalesce(p.owner_name,'')) like $${sIdx} or lower(coalesce(lc.organization_name,'')) like $${sIdx} or lower(coalesce(lc.decision_maker_name,'')) like $${sIdx}) and exists (select 1 from app.org_unlocks u where u.org_id = $${oIdx} and u.target_type = 'parcel' and u.scope = 'owner_entity' and (u.target_id = p.id or u.target_id = regexp_replace(p.id, '^(?:DCAD|TAD)(?:-PARCEL-|:)', '', 'i')))))`
+      );
+    } else {
+      clauses.push(`(lower(p.address) like $${sIdx} or lower(coalesce(p.owner_name,'')) like $${sIdx} or lower(coalesce(lc.organization_name,'')) like $${sIdx} or lower(coalesce(lc.decision_maker_name,'')) like $${sIdx} or lower(p.id) like $${sIdx})`);
+    }
   }
 
   const where = clauses.join(" and ");
@@ -1902,14 +2086,24 @@ export async function darkMarket(q: Q, user?: { id?: string; orgId?: string; pla
   };
 }
 
-export async function queryOwnersDirectory(q: Q) {
+export async function queryOwnersDirectory(q: Q, user?: { id?: string; orgId?: string; platformRole?: string }) {
+  const isSuperAdmin = user?.platformRole === "superadmin";
   const clauses: string[] = ["1=1"];
   const params: unknown[] = [];
 
   const search = str(q, "search");
   if (search) {
     params.push(`%${search}%`);
-    clauses.push(`(o.canonical_name ILIKE $${params.length} OR o.normalized_name ILIKE $${params.length} OR o.headquarters_city ILIKE $${params.length})`);
+    const sIdx = params.length;
+    if (!isSuperAdmin && user?.orgId) {
+      params.push(user.orgId);
+      const oIdx = params.length;
+      clauses.push(
+        `(o.headquarters_city ILIKE $${sIdx} OR ((o.canonical_name ILIKE $${sIdx} OR o.normalized_name ILIKE $${sIdx}) AND EXISTS (SELECT 1 FROM app.org_unlocks u WHERE u.org_id = $${oIdx} AND u.target_type = 'owner' AND u.target_id = o.id AND u.scope = 'owner_portfolio')))`
+      );
+    } else {
+      clauses.push(`(o.canonical_name ILIKE $${sIdx} OR o.normalized_name ILIKE $${sIdx} OR o.headquarters_city ILIKE $${sIdx})`);
+    }
   }
 
   const entityType = str(q, "entity_type");
@@ -2047,8 +2241,15 @@ export async function queryOwnersDirectory(q: Q) {
   };
 }
 
-export async function ownerProfile(idOrName: string) {
+export async function ownerProfile(idOrName: string, user?: { id?: string; orgId?: string; platformRole?: string }) {
   if (!idOrName) return { owner: null };
+  const isSuperAdmin = user?.platformRole === "superadmin";
+  let allowedZips: string[] | null = null;
+  if (!isSuperAdmin && user?.orgId) {
+    const { getOrgTerritories } = await import("@/lib/territories");
+    const subs = await getOrgTerritories(user.orgId);
+    allowedZips = subs.flatMap((s) => s.zipCodes || []).map((z) => z.slice(0, 5));
+  }
 
   const owner = await queryOne<Record<string, any>>(
     `SELECT o.*
@@ -2074,10 +2275,11 @@ export async function ownerProfile(idOrName: string) {
        p.building_sqft, p.year_built, p.roof_age_years, p.last_reroof_date,
        p.last_reroof_permit_no, p.total_valuation, p.latitude, p.longitude
      FROM warehouse.parcels p
-     WHERE p.canonical_owner_id = $1 OR trim(p.owner_name) = $2
+     WHERE (p.canonical_owner_id = $1 OR trim(p.owner_name) = $2)
+       AND ($3::text[] IS NULL OR substring(coalesce(p.zip_code,'') from 1 for 5) = ANY($3))
      ORDER BY coalesce(p.building_sqft, 0) DESC
      LIMIT 100`,
-    [owner.id, owner.canonical_name]
+    [owner.id, owner.canonical_name, allowedZips]
   );
 
   const val = Number(owner.total_assessed_valuation || 0);

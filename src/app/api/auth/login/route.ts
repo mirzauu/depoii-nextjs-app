@@ -16,11 +16,31 @@ export async function POST(req: Request) {
   const email = (body.email || "").trim();
   const code = (body.code || "").trim();
 
-  // If email is admin@depoii.local (or configured superadmin bypass), bypass OTP entirely and log in directly
+  // If email is admin@depoii.local or a dev-stage bypass email, bypass OTP and log in directly
   if (isOtpBypassEmail(email)) {
     const result = await loginWithoutOtp(email);
     if ("error" in result) {
       return Response.json({ error: result.error }, { status: 400 });
+    }
+    if ("needsOnboarding" in result) {
+      const onboardingToken = createOnboardingToken({
+        email: result.email,
+        name: result.email.split("@")[0],
+        googleId: "email-otp",
+        next: "/",
+      });
+      const res = Response.json({
+        ok: true,
+        bypassed: true,
+        step: "onboarding",
+        next: "/onboarding",
+      });
+      const isSecure = req.headers.get("x-forwarded-proto") === "https" || req.url.startsWith("https:");
+      res.headers.append(
+        "Set-Cookie",
+        `${ONBOARDING_COOKIE}=${onboardingToken}; Path=/; HttpOnly; SameSite=Lax; Max-Age=3600${isSecure ? "; Secure" : ""}`,
+      );
+      return res;
     }
     const user = result.user;
     const res = Response.json({

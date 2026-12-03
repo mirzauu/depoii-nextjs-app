@@ -1,5 +1,6 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import path from "node:path";
+import { getR2Object, isR2Configured, putR2Object } from "@/lib/r2";
 
 export const dynamic = "force-dynamic";
 
@@ -29,7 +30,22 @@ export async function GET(
     ])
   ).filter(Boolean);
 
-  // 1. Check local cache
+  // 1. Check R2 and local cache
+  if (isR2Configured()) {
+    const r2Hits = await Promise.all(
+      candidates.map((cand) => getR2Object(`aerial-cache/${cand}/boundary.json`))
+    );
+    const hit = r2Hits.find(Boolean);
+    if (hit) {
+      return new Response(new Uint8Array(hit.body), {
+        headers: {
+          "Content-Type": "application/json",
+          "Cache-Control": "public, max-age=604800, stale-while-revalidate=86400",
+        },
+      });
+    }
+  }
+
   for (const cand of candidates) {
     const cacheFile = path.join(CACHE_DIR, cand, "boundary.json");
     try {
@@ -93,7 +109,10 @@ export async function GET(
 
           const jsonStr = JSON.stringify(boundaryData);
 
-          // Save to cache
+          // Save to cache (R2 + local)
+          if (isR2Configured()) {
+            void putR2Object(`aerial-cache/${id}/boundary.json`, jsonStr, "application/json");
+          }
           const targetDir = path.join(CACHE_DIR, id);
           mkdir(targetDir, { recursive: true }).catch(() => {});
           writeFile(path.join(targetDir, "boundary.json"), jsonStr).catch(() => {});

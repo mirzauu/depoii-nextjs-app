@@ -1,4 +1,5 @@
 import { expireStaleClaims, getClaimsNearingDeadline } from "@/lib/claims";
+import { processAllOrgRollovers } from "@/lib/coins";
 import { sendClaimDeadlineWarningMail } from "@/lib/mail";
 import { query } from "@/lib/pg";
 
@@ -19,8 +20,11 @@ async function handleExpire(req: Request) {
   }
 
   try {
-    // 1. Expire stale claims
-    const expiredResults = await expireStaleClaims();
+    // 1. Expire stale claims + process any due monthly coin rollovers
+    const [expiredResults, coinRollovers] = await Promise.all([
+      expireStaleClaims(),
+      processAllOrgRollovers().catch(() => ({ checked: 0, rolledOver: 0 })),
+    ]);
 
     // 2. Find claims nearing their 7-day activity deadline within 48h
     const urgentClaims = await getClaimsNearingDeadline(48);
@@ -62,6 +66,7 @@ async function handleExpire(req: Request) {
       ok: true,
       timestamp: new Date().toISOString(),
       expired: expiredResults,
+      coinRollovers,
       warningsSent,
     });
   } catch (error) {

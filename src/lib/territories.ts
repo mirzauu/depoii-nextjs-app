@@ -225,7 +225,7 @@ export async function subscribeOrgToTerritory(
 export async function getLeadsForTerritory(
   territoryId: string,
   orgId: string,
-  options?: { limit?: number; offset?: number; search?: string },
+  options?: { limit?: number; offset?: number; search?: string; allowOwnerSearch?: boolean },
 ): Promise<{ leads: TerritoryLead[]; total: number }> {
   const limit = options?.limit || 50;
   const offset = options?.offset || 0;
@@ -253,7 +253,14 @@ export async function getLeadsForTerritory(
   let searchClause = "";
   if (options?.search) {
     params.push(`%${options.search.toLowerCase()}%`);
-    searchClause = ` AND (lower(s.address) LIKE $${params.length} OR lower(s.owner_name) LIKE $${params.length} OR s.zip_code LIKE $${params.length})`;
+    const searchIdx = params.length;
+    if (options.allowOwnerSearch) {
+      searchClause = ` AND (lower(s.address) LIKE $${searchIdx} OR lower(s.owner_name) LIKE $${searchIdx} OR s.zip_code LIKE $${searchIdx})`;
+    } else {
+      params.push(orgId);
+      const orgIdx = params.length;
+      searchClause = ` AND (lower(s.address) LIKE $${searchIdx} OR s.zip_code LIKE $${searchIdx} OR (lower(s.owner_name) LIKE $${searchIdx} AND EXISTS (SELECT 1 FROM app.org_unlocks u WHERE u.org_id = $${orgIdx} AND u.target_type = 'parcel' AND u.scope = 'owner_entity' AND (u.target_id = s.parcel_id OR u.target_id = regexp_replace(s.parcel_id, '^(?:DCAD|TAD)(?:-PARCEL-|:)', '', 'i')))))`;
+    }
   }
 
   // Count total
@@ -440,34 +447,37 @@ export async function canOrgAccessParcel(
   };
 }
 
-/** Get org's subscription tier. */
+/** Get org's subscription tier & claim limits (governed by app.orgs + app.packages). */
 export async function getOrgTier(orgId: string): Promise<{
   tier: string;
+  packageId: string | null;
   maxActiveClaims: number;
   maxMonthlyClaims: number;
 } | null> {
   const row = await queryOne<{
     subscription_tier: string;
+    package_id: string | null;
     max_active_claims: number;
     max_monthly_claims: number;
+    pkg_max_active: number | null;
+    pkg_max_monthly: number | null;
   }>(
-    `SELECT subscription_tier, max_active_claims, max_monthly_claims FROM app.orgs WHERE id = $1`,
+    `SELECT o.subscription_tier, o.package_id, o.max_active_claims, o.max_monthly_claims,
+            p.max_active_claims AS pkg_max_active, p.max_monthly_claims AS pkg_max_monthly
+     FROM app.orgs o
+     LEFT JOIN app.packages p ON p.id = o.package_id
+     WHERE o.id = $1`,
     [orgId],
   );
   if (!row) return null;
-  let tier = row.subscription_tier || "pro_territory";
-  let maxActive = Number(row.max_active_claims) || 0;
-  let maxMonthly = Number(row.max_monthly_claims) || 0;
 
-  // Auto-upgrade for pilot access so claims are active out-of-the-box
-  if (tier === "shared_intelligence" || maxActive === 0) {
-    tier = "pro_territory";
-    maxActive = 15;
-    maxMonthly = 50;
-  }
+  const tier = row.subscription_tier || "shared_intelligence";
+  const maxActive = Number(row.max_active_claims ?? row.pkg_max_active ?? 0);
+  const maxMonthly = Number(row.max_monthly_claims ?? row.pkg_max_monthly ?? 0);
 
   return {
     tier,
+    packageId: row.package_id || null,
     maxActiveClaims: maxActive,
     maxMonthlyClaims: maxMonthly,
   };

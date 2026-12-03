@@ -29,8 +29,37 @@ import { ParcelDetailDrawer } from "@/components/parcel-detail-drawer";
 import { mapJobsites, mapMultiphase, mapPermitSearch, mapStats, type EnginePermit } from "@/lib/engine-api";
 import { num, shortDate, usd } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { TableSkeletonRows, type SkeletonColumn } from "@/components/ui/table-skeleton-rows";
 
 const LIMIT = 50;
+
+const JOBSITES_SKELETON_COLUMNS: SkeletonColumn[] = [
+  { kind: "checkbox" },
+  { kind: "sticky-text", className: "min-w-[240px]", widths: ["w-36", "w-44", "w-32", "w-40"], subWidths: ["w-20", "w-24", "w-16", "w-20"] },
+  { kind: "text", className: "min-w-[300px]", widths: ["w-48", "w-56", "w-40", "w-52"] },
+  { kind: "text", className: "min-w-[260px]", widths: ["w-40", "w-48", "w-36", "w-44"] },
+  { kind: "text", className: "min-w-[120px]", align: "right", widths: ["w-10", "w-12", "w-8", "w-10"] },
+  { kind: "text", className: "min-w-[130px] pr-4", align: "right", widths: ["w-18", "w-20", "w-16", "w-22"] },
+];
+
+const PHASES_SKELETON_COLUMNS: SkeletonColumn[] = [
+  { kind: "checkbox" },
+  { kind: "sticky-text", className: "min-w-[280px]", widths: ["w-44", "w-52", "w-40", "w-48"], subWidths: ["w-24", "w-28", "w-20", "w-24"] },
+  { kind: "text", className: "min-w-[110px]", align: "right", widths: ["w-8", "w-10", "w-8", "w-10"] },
+  { kind: "text", className: "min-w-[260px]", widths: ["w-40", "w-48", "w-36", "w-44"] },
+  { kind: "text", className: "min-w-[130px] pr-4", align: "right", widths: ["w-18", "w-20", "w-16", "w-22"] },
+];
+
+const PERMITS_SKELETON_COLUMNS: SkeletonColumn[] = [
+  { kind: "checkbox" },
+  { kind: "sticky-text", className: "min-w-[240px]", widths: ["w-36", "w-44", "w-32", "w-40"], subWidths: ["w-20", "w-24", "w-16", "w-20"] },
+  { kind: "text", className: "min-w-[300px]", widths: ["w-48", "w-56", "w-40", "w-52"] },
+  { kind: "text", className: "min-w-[260px]", widths: ["w-40", "w-48", "w-36", "w-44"] },
+  { kind: "text", className: "min-w-[240px]", widths: ["w-32", "w-40", "w-28", "w-36"] },
+  { kind: "text", className: "min-w-[180px]", widths: ["w-24", "w-28", "w-20", "w-24"] },
+  { kind: "pill", className: "min-w-[160px]", widths: ["w-20", "w-24", "w-18", "w-22"] },
+  { kind: "text", className: "min-w-[130px] pr-4", align: "right", widths: ["w-18", "w-20", "w-16", "w-22"] },
+];
 
 const SERVED_AREAS = [
   { city: "Dallas", label: "Dallas, TX" },
@@ -69,14 +98,14 @@ export default function PermitsPage() {
 
   // Accordion filter states matching Hot Sheet
   const [openSections, setOpenSections] = useState<Record<string, boolean>>({
-    jurisdiction: true,
-    contractor: true,
-    roof: true,
-    category: true,
-    status: true,
-    intelligence: true,
-    valuation: true,
-    hail: true,
+    jurisdiction: false,
+    contractor: false,
+    roof: false,
+    category: false,
+    status: false,
+    intelligence: false,
+    valuation: false,
+    hail: false,
   });
 
   const toggleSection = (key: string) => {
@@ -191,14 +220,11 @@ export default function PermitsPage() {
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="space-y-0.5">
             <div className="flex items-center gap-3">
-              <h1 className="text-xl font-bold tracking-tight text-foreground dark:text-white">Municipal Permits</h1>
+              <h1 className="text-xl font-bold tracking-tight text-foreground dark:text-white">Find Permits</h1>
               <span className="rounded-full bg-neutral-100 dark:bg-neutral-800/80 px-2 py-0.5 text-[11px] font-medium text-neutral-600 dark:text-neutral-400 border border-neutral-200 dark:border-neutral-700/50">
                 {place}
               </span>
             </div>
-            <p className="text-xs font-medium text-rose-600 dark:text-[#DE7272]">
-              Search and audit 30-year municipal building and reroof histories sourced directly from city inspection portals.
-            </p>
           </div>
 
           <div className="flex items-center gap-2">
@@ -718,7 +744,10 @@ export default function PermitsPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border/60 dark:divide-neutral-800/50">
-                  {jobs.data?.jobsites.map((j) => {
+                  {jobs.loading ? (
+                    <TableSkeletonRows columns={JOBSITES_SKELETON_COLUMNS} />
+                  ) : (
+                    jobs.data?.jobsites.map((j) => {
                     const isRowSelected = selectedRowIds.has(j.id);
                     return (
                     <tr
@@ -789,7 +818,8 @@ export default function PermitsPage() {
                       </td>
                     </tr>
                     );
-                  })}
+                    })
+                  )}
                 </tbody>
               </table>
             ) : view === "phases" ? (
@@ -821,7 +851,10 @@ export default function PermitsPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border/60 dark:divide-neutral-800/50">
-                  {phases.data?.campuses.map((c) => {
+                  {phases.loading ? (
+                    <TableSkeletonRows columns={PHASES_SKELETON_COLUMNS} />
+                  ) : (
+                    phases.data?.campuses.map((c) => {
                     const isRowSelected = selectedRowIds.has(c.id);
                     return (
                     <tr
@@ -874,7 +907,8 @@ export default function PermitsPage() {
                       </td>
                     </tr>
                     );
-                  })}
+                    })
+                  )}
                 </tbody>
               </table>
             ) : (
@@ -915,7 +949,10 @@ export default function PermitsPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border/60 dark:divide-neutral-800/50">
-                  {page.data?.permits.map((p) => {
+                  {page.loading ? (
+                    <TableSkeletonRows columns={PERMITS_SKELETON_COLUMNS} />
+                  ) : (
+                    page.data?.permits.map((p) => {
                     const isRowSelected = selectedRowIds.has(p.id);
                     return (
                     <tr
@@ -988,7 +1025,8 @@ export default function PermitsPage() {
                       </td>
                     </tr>
                     );
-                  })}
+                    })
+                  )}
                 </tbody>
               </table>
             )}
