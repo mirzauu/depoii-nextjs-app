@@ -346,8 +346,16 @@ export default function PublicSharedPropertyPage({ params }: { params: Promise<{
         {/* Header */}
         <header className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <DepoiiMark className="size-6 text-neutral-900" />
-            <span className="text-[15px] font-bold tracking-tight text-neutral-900">Depoii</span>
+            <a
+              href="https://depoii.com"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2.5 text-neutral-900 transition-opacity hover:opacity-80"
+              title="Visit depoii.com"
+            >
+              <DepoiiMark className="size-6 text-neutral-900" />
+              <span className="text-[15px] font-bold tracking-tight">Depoii</span>
+            </a>
             {share?.label && (
               <span className="rounded-full border border-neutral-300 bg-[#f4f3ef] px-2.5 py-0.5 text-[11px] font-semibold text-neutral-800">
                 {share.label}
@@ -448,21 +456,7 @@ export default function PublicSharedPropertyPage({ params }: { params: Promise<{
         <div className="mt-6 grid gap-7 md:grid-cols-[260px_minmax(0,1fr)]">
           {/* Left Column: Aerials & Property Photo */}
           <div className="space-y-4">
-            <div className="flex items-center justify-between gap-2">
-              <h2 className="text-[13px] font-bold text-neutral-900">Annual aerial imagery</h2>
-              <button
-                type="button"
-                onClick={() => {
-                  setLiveModalTab(parcel.lat && parcel.lng ? "map" : "satellite");
-                  setShowLiveModal(true);
-                }}
-                className="inline-flex h-6 items-center gap-1 rounded border border-neutral-300 bg-white px-2 text-[11px] font-medium text-neutral-800 transition-colors hover:border-neutral-900 hover:bg-neutral-50 cursor-pointer print:hidden"
-                title="Open live satellite & Google Maps view"
-              >
-                <Satellite className="size-3 text-neutral-600" />
-                <span>Live</span>
-              </button>
-            </div>
+            <h2 className="text-[13px] font-bold text-neutral-900">Annual aerial imagery</h2>
             <div className="space-y-3">
               {AERIAL_YEARS.map((year) => {
                 if (erroredYears[year]) return null;
@@ -605,7 +599,14 @@ export default function PublicSharedPropertyPage({ params }: { params: Promise<{
 
         {/* Page 1 Footer */}
         <footer className="mt-8 flex items-center justify-between border-t border-neutral-200 pt-3 text-[11px] text-neutral-500">
-          <span>depoii.com</span>
+          <a
+            href="https://depoii.com"
+            target="_blank"
+            rel="noreferrer"
+            className="hover:text-neutral-900 hover:underline"
+          >
+            depoii.com
+          </a>
           <span>
             {parcel.address}, {cityStateZip}
           </span>
@@ -619,10 +620,16 @@ export default function PublicSharedPropertyPage({ params }: { params: Promise<{
       <article className="mx-auto mt-6 max-w-[920px] break-before-page bg-white px-8 py-8 shadow-sm sm:px-11 sm:py-10 print:mt-0 print:max-w-none print:px-6 print:py-4 print:shadow-none">
         {/* Header */}
         <header className="flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2.5">
+          <a
+            href="https://depoii.com"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2.5 text-neutral-900 transition-opacity hover:opacity-80"
+            title="Visit depoii.com"
+          >
             <DepoiiMark className="size-6 text-neutral-900" />
-            <span className="text-[15px] font-bold tracking-tight text-neutral-900">Depoii</span>
-          </div>
+            <span className="text-[15px] font-bold tracking-tight">Depoii</span>
+          </a>
           <p className="text-xs text-neutral-500">Property Record, Contacts &amp; Location Links</p>
         </header>
 
@@ -948,15 +955,16 @@ export default function PublicSharedPropertyPage({ params }: { params: Promise<{
           </div>
         </section>
 
-        {/* Verification standard footnote */}
-        <p className="mt-5 text-[11px] leading-relaxed text-neutral-500">
-          Verification standard: Parcel valuations, ownership details, permit numbers, and occupant contacts in this brief
-          are sourced from county appraisal district records, municipal open data filings, and NOAA/NWS storm logs.
-        </p>
-
         {/* Page 2 Footer */}
         <footer className="mt-6 flex items-center justify-between border-t border-neutral-200 pt-3 text-[11px] text-neutral-500">
-          <span>depoii.com</span>
+          <a
+            href="https://depoii.com"
+            target="_blank"
+            rel="noreferrer"
+            className="hover:text-neutral-900 hover:underline"
+          >
+            depoii.com
+          </a>
           <span>
             {parcel.address}, {cityStateZip}
           </span>
